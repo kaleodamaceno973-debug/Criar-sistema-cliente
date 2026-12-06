@@ -1,0 +1,232 @@
+"use client";
+
+import { useMemo, useState } from "react";
+import { ESTADOS } from "@/lib/locais";
+import type { Lead } from "@/lib/filtro";
+
+type Abrangencia = "brasil" | "estado" | "cidade";
+
+const MENSAGEM_PADRAO =
+  "Olá, {nome}! Tudo bem? Vi o perfil de vocês e notei que ainda não têm um site. " +
+  "Eu crio sites profissionais que ajudam a aparecer no Google e trazer mais clientes. " +
+  "Posso te mostrar um exemplo de como ficaria o de vocês?";
+
+function locaisDaBusca(abr: Abrangencia, uf: string, cidade: string): string[] {
+  if (abr === "brasil") return ESTADOS.map((e) => `${e.capital}, ${e.uf}`);
+  const estado = ESTADOS.find((e) => e.uf === uf);
+  if (!estado) return [];
+  if (abr === "estado") return [estado.nome];
+  return cidade.trim() ? [`${cidade.trim()}, ${estado.uf}`] : [];
+}
+
+function baixarCsv(leads: Lead[]) {
+  const cab = ["Nome", "Categoria", "Telefone", "WhatsApp", "Instagram", "Nota", "Avaliações", "Endereço", "Google Maps"];
+  const esc = (v: string | number | null) => `"${String(v ?? "").replace(/"/g, '""')}"`;
+  const linhas = leads.map((l) =>
+    [l.nome, l.categoria, l.telefone, `https://wa.me/${l.whatsapp}`, l.instagram, l.nota, l.avaliacoes, l.endereco, l.mapa]
+      .map(esc)
+      .join(";")
+  );
+  const blob = new Blob(["﻿" + [cab.join(";"), ...linhas].join("\n")], { type: "text/csv;charset=utf-8" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = "leads-sem-site.csv";
+  a.click();
+  URL.revokeObjectURL(a.href);
+}
+
+export default function Pagina() {
+  const [nicho, setNicho] = useState("");
+  const [abr, setAbr] = useState<Abrangencia>("brasil");
+  const [uf, setUf] = useState("SP");
+  const [cidade, setCidade] = useState("");
+  const [mensagem, setMensagem] = useState(MENSAGEM_PADRAO);
+  const [soInstaConfirmado, setSoInstaConfirmado] = useState(true);
+
+  const [leads, setLeads] = useState<Lead[]>([]);
+  const [analisadas, setAnalisadas] = useState(0);
+  const [progresso, setProgresso] = useState({ feito: 0, total: 0 });
+  const [buscando, setBuscando] = useState(false);
+  const [erro, setErro] = useState("");
+
+  async function buscar(e: React.FormEvent) {
+    e.preventDefault();
+    const locais = locaisDaBusca(abr, uf, cidade);
+    if (!nicho.trim()) return setErro("Digite o nicho (ex.: barbearia).");
+    if (locais.length === 0) return setErro("Digite a cidade.");
+
+    setErro("");
+    setBuscando(true);
+    setLeads([]);
+    setAnalisadas(0);
+    setProgresso({ feito: 0, total: locais.length });
+
+    const vistos = new Set<string>();
+    for (let i = 0; i < locais.length; i++) {
+      try {
+        const resp = await fetch("/api/buscar", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ nicho, local: locais[i] }),
+        });
+        const dados = await resp.json();
+        if (!resp.ok) {
+          setErro(dados.erro ?? "Erro na busca.");
+          break;
+        }
+        const novos = (dados.leads as Lead[]).filter((l) => !vistos.has(l.id));
+        novos.forEach((l) => vistos.add(l.id));
+        setLeads((ant) => [...ant, ...novos]);
+        setAnalisadas((n) => n + (dados.analisadas as number));
+      } catch {
+        setErro("Falha de conexão com o servidor.");
+        break;
+      }
+      setProgresso({ feito: i + 1, total: locais.length });
+    }
+    setBuscando(false);
+  }
+
+  const visiveis = useMemo(
+    () => (soInstaConfirmado ? leads.filter((l) => l.instagram) : leads),
+    [leads, soInstaConfirmado]
+  );
+  const comInsta = leads.filter((l) => l.instagram).length;
+
+  function linkWhatsapp(l: Lead) {
+    return `https://wa.me/${l.whatsapp}?text=${encodeURIComponent(mensagem.replaceAll("{nome}", l.nome))}`;
+  }
+  function linkProcurarInsta(l: Lead) {
+    const cidadeLead = l.endereco.split(",").slice(-3, -2)[0]?.trim() ?? "";
+    return `https://www.google.com/search?q=${encodeURIComponent(`site:instagram.com "${l.nome}" ${cidadeLead}`)}`;
+  }
+
+  return (
+    <main>
+      <h1>Caçador de Clientes</h1>
+      <p className="sub">Empresas de todo o Brasil com WhatsApp e Instagram que ainda não têm site.</p>
+
+      <form className="painel" onSubmit={buscar}>
+        <div className="linha">
+          <label>
+            Nicho
+            <input value={nicho} onChange={(e) => setNicho(e.target.value)} placeholder="ex.: barbearia, pet shop, academia" />
+          </label>
+          <label>
+            Onde buscar
+            <select value={abr} onChange={(e) => setAbr(e.target.value as Abrangencia)}>
+              <option value="brasil">Todo o Brasil (27 capitais)</option>
+              <option value="estado">Um estado</option>
+              <option value="cidade">Uma cidade</option>
+            </select>
+          </label>
+          {abr !== "brasil" ? (
+            <label>
+              Estado
+              <select value={uf} onChange={(e) => setUf(e.target.value)}>
+                {ESTADOS.map((e) => (
+                  <option key={e.uf} value={e.uf}>
+                    {e.nome}
+                  </option>
+                ))}
+              </select>
+            </label>
+          ) : (
+            <div />
+          )}
+        </div>
+        {abr === "cidade" && (
+          <label>
+            Cidade
+            <input value={cidade} onChange={(e) => setCidade(e.target.value)} placeholder="ex.: Campinas" />
+          </label>
+        )}
+        <label>
+          Mensagem do WhatsApp (use {"{nome}"} para o nome da empresa)
+          <textarea value={mensagem} onChange={(e) => setMensagem(e.target.value)} />
+        </label>
+        <div className="acoes">
+          <button className="primario" type="submit" disabled={buscando}>
+            {buscando ? "Buscando..." : "Buscar clientes"}
+          </button>
+          {buscando && (
+            <span className="status">
+              {progresso.feito} de {progresso.total} locais
+            </span>
+          )}
+          {erro && <span className="erro">{erro}</span>}
+        </div>
+        {buscando && progresso.total > 1 && (
+          <div className="barra">
+            <div style={{ width: `${(progresso.feito / progresso.total) * 100}%` }} />
+          </div>
+        )}
+      </form>
+
+      {(leads.length > 0 || analisadas > 0) && (
+        <div className="resumo">
+          <span className="status">
+            {analisadas} empresas analisadas · {leads.length} sem site com WhatsApp · {comInsta} com Instagram confirmado
+          </span>
+          <div className="acoes">
+            <label className="check">
+              <input type="checkbox" checked={soInstaConfirmado} onChange={(e) => setSoInstaConfirmado(e.target.checked)} />
+              Só Instagram confirmado
+            </label>
+            <button className="secundario" type="button" onClick={() => baixarCsv(visiveis)} disabled={!visiveis.length}>
+              Baixar planilha (CSV)
+            </button>
+          </div>
+        </div>
+      )}
+
+      <div className="lista">
+        {visiveis.map((l) => (
+          <article className="lead" key={l.id}>
+            <div>
+              <h3>{l.nome}</h3>
+              <div className="meta">
+                <span>{l.categoria}</span>
+                <span>{l.endereco}</span>
+                <span>
+                  {l.telefone}
+                  {l.nota !== null && ` · ★ ${l.nota.toFixed(1)} (${l.avaliacoes} avaliações)`}
+                </span>
+              </div>
+              <div className="tags">
+                <span className="tag ok">Sem site</span>
+                <span className="tag ok">WhatsApp</span>
+                {l.instagram ? <span className="tag ok">Instagram</span> : <span className="tag aviso">Instagram a verificar</span>}
+              </div>
+            </div>
+            <div className="botoes">
+              <a className="botao wpp" href={linkWhatsapp(l)} target="_blank" rel="noreferrer">
+                Chamar no WhatsApp
+              </a>
+              {l.instagram ? (
+                <a className="botao insta" href={l.instagram} target="_blank" rel="noreferrer">
+                  Ver Instagram
+                </a>
+              ) : (
+                <a className="botao secundario" href={linkProcurarInsta(l)} target="_blank" rel="noreferrer">
+                  Procurar Instagram
+                </a>
+              )}
+              {l.mapa && (
+                <a className="botao secundario" href={l.mapa} target="_blank" rel="noreferrer">
+                  Ver no Google Maps
+                </a>
+              )}
+            </div>
+          </article>
+        ))}
+        {!buscando && analisadas > 0 && visiveis.length === 0 && (
+          <p className="vazio">
+            Nenhum lead encontrado com esses filtros.
+            {soInstaConfirmado && leads.length > 0 && " Desmarque “Só Instagram confirmado” para ver as empresas a verificar."}
+          </p>
+        )}
+      </div>
+    </main>
+  );
+}
