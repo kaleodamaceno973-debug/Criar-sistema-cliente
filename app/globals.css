@@ -83,3 +83,9 @@ button, .botao {
 .wpp { background: var(--green); color: #fff; justify-content: center; }
 .insta { background: var(--pink); color: #fff; justify-content: center; }
 .vazio { text-align: center; color: var(--muted); padding: 40px 0; }
+.paises { display: flex; gap: 8px; }
+.pais { background: #eef1f5; color: var(--text); }
+.pais.ativo { background: var(--text); color: #fff; }
+textarea.mensagem { min-height: 260px; line-height: 1.45; }
+.ajuda { font-size: 12px; font-weight: 400; color: var(--muted); }
+.link { background: none; padding: 0; color: var(--brand); font-size: 12px; font-weight: 600; text-decoration: underline; }

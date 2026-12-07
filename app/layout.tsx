@@ -3,7 +3,7 @@ import "./globals.css";
 
 export const metadata: Metadata = {
   title: "Caçador de Clientes",
-  description: "Empresas com WhatsApp e Instagram que ainda não têm site",
+  description: "Empresas do Brasil e de Portugal com WhatsApp e Instagram que ainda não têm site",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

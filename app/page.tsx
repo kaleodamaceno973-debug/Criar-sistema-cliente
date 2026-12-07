@@ -1,22 +1,19 @@
 "use client";
 
-import { useMemo, useState } from "react";
-import { ESTADOS } from "@/lib/locais";
+import { useEffect, useMemo, useState } from "react";
+import { PAISES, type CodigoPais } from "@/lib/locais";
 import type { Lead } from "@/lib/filtro";
+import { MENSAGENS_PADRAO, montarMensagem } from "@/lib/mensagem";
 
-type Abrangencia = "brasil" | "estado" | "cidade";
+type Abrangencia = "pais" | "regiao" | "cidade";
 
-const MENSAGEM_PADRAO =
-  "Olá, {nome}! Tudo bem? Vi o perfil de vocês e notei que ainda não têm um site. " +
-  "Eu crio sites profissionais que ajudam a aparecer no Google e trazer mais clientes. " +
-  "Posso te mostrar um exemplo de como ficaria o de vocês?";
-
-function locaisDaBusca(abr: Abrangencia, uf: string, cidade: string): string[] {
-  if (abr === "brasil") return ESTADOS.map((e) => `${e.capital}, ${e.uf}`);
-  const estado = ESTADOS.find((e) => e.uf === uf);
-  if (!estado) return [];
-  if (abr === "estado") return [estado.nome];
-  return cidade.trim() ? [`${cidade.trim()}, ${estado.uf}`] : [];
+function locaisDaBusca(codigo: CodigoPais, abr: Abrangencia, regiaoId: string, cidade: string): string[] {
+  const pais = PAISES[codigo];
+  if (abr === "pais") return pais.regioes.map(pais.buscaPais);
+  const regiao = pais.regioes.find((r) => r.id === regiaoId);
+  if (!regiao) return [];
+  if (abr === "regiao") return [pais.buscaRegiao(regiao)];
+  return cidade.trim() ? [pais.buscaCidade(cidade.trim(), regiao)] : [];
 }
 
 function baixarCsv(leads: Lead[]) {
@@ -36,11 +33,31 @@ function baixarCsv(leads: Lead[]) {
 }
 
 export default function Pagina() {
+  const [codigoPais, setCodigoPais] = useState<CodigoPais>("BR");
   const [nicho, setNicho] = useState("");
-  const [abr, setAbr] = useState<Abrangencia>("brasil");
-  const [uf, setUf] = useState("SP");
+  const [nichoBuscado, setNichoBuscado] = useState("");
+  const [abr, setAbr] = useState<Abrangencia>("pais");
+  const [regiaoId, setRegiaoId] = useState("SP");
   const [cidade, setCidade] = useState("");
-  const [mensagem, setMensagem] = useState(MENSAGEM_PADRAO);
+  const [mensagens, setMensagens] = useState(MENSAGENS_PADRAO);
+  const pais = PAISES[codigoPais];
+  const mensagem = mensagens[codigoPais];
+
+  // Guarda a mensagem editada no navegador
+  useEffect(() => {
+    const salvas = localStorage.getItem("mensagens");
+    if (salvas) setMensagens({ ...MENSAGENS_PADRAO, ...JSON.parse(salvas) });
+  }, []);
+  function editarMensagem(texto: string) {
+    const novas = { ...mensagens, [codigoPais]: texto };
+    setMensagens(novas);
+    localStorage.setItem("mensagens", JSON.stringify(novas));
+  }
+  function trocarPais(c: CodigoPais) {
+    setCodigoPais(c);
+    setRegiaoId(PAISES[c].regioes[0].id);
+    setCidade("");
+  }
   const [soInstaConfirmado, setSoInstaConfirmado] = useState(true);
 
   const [leads, setLeads] = useState<Lead[]>([]);
@@ -51,11 +68,12 @@ export default function Pagina() {
 
   async function buscar(e: React.FormEvent) {
     e.preventDefault();
-    const locais = locaisDaBusca(abr, uf, cidade);
+    const locais = locaisDaBusca(codigoPais, abr, regiaoId, cidade);
     if (!nicho.trim()) return setErro("Digite o nicho (ex.: barbearia).");
     if (locais.length === 0) return setErro("Digite a cidade.");
 
     setErro("");
+    setNichoBuscado(nicho);
     setBuscando(true);
     setLeads([]);
     setAnalisadas(0);
@@ -67,7 +85,7 @@ export default function Pagina() {
         const resp = await fetch("/api/buscar", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ nicho, local: locais[i] }),
+          body: JSON.stringify({ nicho, local: locais[i], pais: codigoPais }),
         });
         const dados = await resp.json();
         if (!resp.ok) {
@@ -94,7 +112,7 @@ export default function Pagina() {
   const comInsta = leads.filter((l) => l.instagram).length;
 
   function linkWhatsapp(l: Lead) {
-    return `https://wa.me/${l.whatsapp}?text=${encodeURIComponent(mensagem.replaceAll("{nome}", l.nome))}`;
+    return `https://wa.me/${l.whatsapp}?text=${encodeURIComponent(montarMensagem(mensagem, l, nichoBuscado))}`;
   }
   function linkProcurarInsta(l: Lead) {
     const cidadeLead = l.endereco.split(",").slice(-3, -2)[0]?.trim() ?? "";
@@ -104,9 +122,22 @@ export default function Pagina() {
   return (
     <main>
       <h1>Caçador de Clientes</h1>
-      <p className="sub">Empresas de todo o Brasil com WhatsApp e Instagram que ainda não têm site.</p>
+      <p className="sub">Empresas do Brasil e de Portugal com WhatsApp e Instagram que ainda não têm site.</p>
 
       <form className="painel" onSubmit={buscar}>
+        <div className="paises">
+          {(Object.keys(PAISES) as CodigoPais[]).map((c) => (
+            <button
+              key={c}
+              type="button"
+              className={c === codigoPais ? "pais ativo" : "pais"}
+              onClick={() => trocarPais(c)}
+              disabled={buscando}
+            >
+              {c === "BR" ? "🇧🇷" : "🇵🇹"} {PAISES[c].nome}
+            </button>
+          ))}
+        </div>
         <div className="linha">
           <label>
             Nicho
@@ -115,18 +146,20 @@ export default function Pagina() {
           <label>
             Onde buscar
             <select value={abr} onChange={(e) => setAbr(e.target.value as Abrangencia)}>
-              <option value="brasil">Todo o Brasil (27 capitais)</option>
-              <option value="estado">Um estado</option>
+              <option value="pais">
+                {codigoPais === "BR" ? "Todo o Brasil (27 capitais)" : "Todo Portugal (20 distritos e ilhas)"}
+              </option>
+              <option value="regiao">{codigoPais === "BR" ? "Um estado" : "Um distrito"}</option>
               <option value="cidade">Uma cidade</option>
             </select>
           </label>
-          {abr !== "brasil" ? (
+          {abr === "regiao" || (abr === "cidade" && codigoPais === "BR") ? (
             <label>
-              Estado
-              <select value={uf} onChange={(e) => setUf(e.target.value)}>
-                {ESTADOS.map((e) => (
-                  <option key={e.uf} value={e.uf}>
-                    {e.nome}
+              {pais.nomeRegiao}
+              <select value={regiaoId} onChange={(e) => setRegiaoId(e.target.value)}>
+                {pais.regioes.map((r) => (
+                  <option key={r.id} value={r.id}>
+                    {r.nome}
                   </option>
                 ))}
               </select>
@@ -138,12 +171,21 @@ export default function Pagina() {
         {abr === "cidade" && (
           <label>
             Cidade
-            <input value={cidade} onChange={(e) => setCidade(e.target.value)} placeholder="ex.: Campinas" />
+            <input value={cidade} onChange={(e) => setCidade(e.target.value)} placeholder={codigoPais === "BR" ? "ex.: Campinas" : "ex.: Guimarães"} />
           </label>
         )}
         <label>
-          Mensagem do WhatsApp (use {"{nome}"} para o nome da empresa)
-          <textarea value={mensagem} onChange={(e) => setMensagem(e.target.value)} />
+          Mensagem do WhatsApp ({pais.nome})
+          <textarea className="mensagem" value={mensagem} onChange={(e) => editarMensagem(e.target.value)} />
+          <span className="ajuda">
+            Preenchido automaticamente: {"{saudacao}"} bom dia/boa tarde · {"{nome}"} empresa · {"{nicho}"} o que você
+            buscou · {"{cidade}"} cidade · {"{elogio}"} cita a nota no Google, quando é boa.{" "}
+            {mensagem !== MENSAGENS_PADRAO[codigoPais] && (
+              <button type="button" className="link" onClick={() => editarMensagem(MENSAGENS_PADRAO[codigoPais])}>
+                Restaurar mensagem padrão
+              </button>
+            )}
+          </span>
         </label>
         <div className="acoes">
           <button className="primario" type="submit" disabled={buscando}>

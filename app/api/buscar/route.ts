@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { avaliarLugar, type Lead, type LugarGoogle } from "@/lib/filtro";
+import { PAISES, type CodigoPais } from "@/lib/locais";
 
 const CAMPOS = [
   "places.id",
@@ -27,7 +28,12 @@ export async function POST(req: Request) {
     );
   }
 
-  const { nicho, local } = (await req.json()) as { nicho?: string; local?: string };
+  const { nicho, local, pais: codigo } = (await req.json()) as {
+    nicho?: string;
+    local?: string;
+    pais?: CodigoPais;
+  };
+  const pais = PAISES[codigo ?? "BR"] ?? PAISES.BR;
   if (!nicho?.trim() || !local?.trim()) {
     return NextResponse.json({ erro: "Informe o nicho e o local." }, { status: 400 });
   }
@@ -46,8 +52,8 @@ export async function POST(req: Request) {
       },
       body: JSON.stringify({
         textQuery: `${nicho.trim()} em ${local.trim()}`,
-        languageCode: "pt-BR",
-        regionCode: "BR",
+        languageCode: pais.idioma,
+        regionCode: pais.codigo,
         pageSize: 20,
         ...(pageToken ? { pageToken } : {}),
       }),
@@ -64,8 +70,12 @@ export async function POST(req: Request) {
     const dados = (await resp.json()) as { places?: LugarGoogle[]; nextPageToken?: string };
     for (const lugar of dados.places ?? []) {
       analisadas++;
-      const lead = avaliarLugar(lugar);
-      if (lead) leads.push(lead);
+      const lead = avaliarLugar(lugar, pais.codigo);
+      if (lead) {
+        // Sem cidade no endereço: usa o local pesquisado
+        if (!lead.cidade) lead.cidade = local.split(",")[0].replace(/^(estado|distrito) de /, "").trim();
+        leads.push(lead);
+      }
     }
     pageToken = dados.nextPageToken;
     if (!pageToken) break;

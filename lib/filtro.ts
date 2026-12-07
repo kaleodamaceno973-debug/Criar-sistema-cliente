@@ -1,18 +1,22 @@
 // Regras que decidem se uma empresa é um lead:
 // sem site próprio + com WhatsApp + com Instagram.
 
+import type { CodigoPais } from "./locais";
+
 export type Lead = {
   id: string;
   nome: string;
   endereco: string;
   categoria: string;
   telefone: string;
-  whatsapp: string | null; // número no formato 55DDNNNNNNNNN
+  whatsapp: string | null; // número com código do país, só dígitos
   instagram: string | null; // link do perfil, quando o Google informa
   linkSite: string | null; // o que a empresa colocou como "site" no Google
   nota: number | null;
   avaliacoes: number;
   mapa: string;
+  cidade: string;
+  pais: CodigoPais;
 };
 
 // Domínios que NÃO são um site próprio (rede social, link de bio, WhatsApp).
@@ -32,6 +36,10 @@ const NAO_E_SITE = [
   "goo.gl",
   "g.page",
   "business.site",
+  "linkin.bio",
+  "taplink.cc",
+  "bit.ly",
+  "wa.link",
 ];
 
 function dominio(url: string): string {
@@ -58,22 +66,46 @@ export function extrairInstagram(url: string | undefined | null): string | null 
   return null;
 }
 
-// Celular no Brasil: DDD + 9 dígitos começando com 9. Quase todo celular
-// comercial tem WhatsApp. Links wa.me também contam.
+// Celular = quase sempre tem WhatsApp. Links wa.me também contam.
+// Brasil: DDD + 9 dígitos começando com 9  -> 55DD9XXXXXXXX
+// Portugal: 9 dígitos começando com 91/92/93/96 -> 3519XXXXXXXX
 export function extrairWhatsapp(
   telefone: string | undefined | null,
-  url: string | undefined | null
+  url: string | undefined | null,
+  pais: CodigoPais = "BR"
 ): string | null {
+  const ddi = pais === "PT" ? "351" : "55";
   if (url) {
-    const m = url.match(/(?:wa\.me\/|phone=)(\d{10,13})/);
-    if (m) return m[1].startsWith("55") ? m[1] : "55" + m[1];
+    const m = url.match(/(?:wa\.me\/|phone=)\+?(\d{9,13})/);
+    if (m) return m[1].startsWith(ddi) ? m[1] : ddi + m[1];
   }
   if (!telefone) return null;
   let d = telefone.replace(/\D/g, "");
+  if (d.startsWith("00")) d = d.slice(2);
+
+  if (pais === "PT") {
+    if (d.startsWith("351") && d.length === 12) d = d.slice(3);
+    if (d.length === 9 && /^9[1236]/.test(d)) return "351" + d;
+    return null;
+  }
+
   if (d.startsWith("55") && d.length >= 12) d = d.slice(2);
   if (d.startsWith("0")) d = d.slice(1);
   if (d.length === 11 && d[2] === "9") return "55" + d;
   return null;
+}
+
+// Tira a cidade do endereço do Google.
+// Brasil:   "Rua X, 10 - Centro, Campinas - SP, 13010-000, Brasil"
+// Portugal: "Rua X 10, 4700-001 Braga, Portugal"
+export function cidadeDoEndereco(endereco: string, pais: CodigoPais): string {
+  const partes = endereco.split(",").map((p) => p.trim());
+  if (pais === "PT") {
+    const comCep = [...partes].reverse().find((p) => /^\d{4}-\d{3}\s/.test(p));
+    return comCep ? comCep.replace(/^\d{4}-\d{3}\s+/, "") : "";
+  }
+  const comUf = [...partes].reverse().find((p) => / - [A-Z]{2}$/.test(p));
+  return comUf ? comUf.replace(/ - [A-Z]{2}$/, "") : "";
 }
 
 // Formato de um lugar devolvido pela Google Places API (New).
@@ -93,11 +125,11 @@ export type LugarGoogle = {
 
 // Devolve o lead se a empresa não tem site e tem WhatsApp; senão null.
 // O Instagram vem preenchido só quando o Google informa o link.
-export function avaliarLugar(p: LugarGoogle): Lead | null {
+export function avaliarLugar(p: LugarGoogle, pais: CodigoPais = "BR"): Lead | null {
   if (p.businessStatus && p.businessStatus !== "OPERATIONAL") return null;
   if (temSiteProprio(p.websiteUri)) return null;
   const telefone = p.nationalPhoneNumber || p.internationalPhoneNumber || "";
-  const whatsapp = extrairWhatsapp(telefone, p.websiteUri);
+  const whatsapp = extrairWhatsapp(telefone, p.websiteUri, pais);
   if (!whatsapp) return null;
   return {
     id: p.id,
@@ -111,5 +143,7 @@ export function avaliarLugar(p: LugarGoogle): Lead | null {
     nota: p.rating ?? null,
     avaliacoes: p.userRatingCount ?? 0,
     mapa: p.googleMapsUri ?? "",
+    cidade: cidadeDoEndereco(p.formattedAddress ?? "", pais),
+    pais,
   };
 }
