@@ -187,12 +187,18 @@ function setupHeader() {
   const header = $('#header');
   const burger = $('#burger');
   const nav = $('#nav');
-  let lastY = 0;
+  let lastY = 0, scrolled = null, hidden = null;
+  const bar = $('#scrollProgress');
   const onScroll = (y) => {
-    header.classList.toggle('is-scrolled', y > 30);
-    const hide = y > lastY && y > 400 && !nav.classList.contains('is-open');
-    header.classList.toggle('is-hidden', hide);
-    lastY = y;
+    const s = y > 30;
+    if (s !== scrolled) { scrolled = s; header.classList.toggle('is-scrolled', s); }
+    const delta = y - lastY;
+    if (Math.abs(delta) > 4) {
+      const h = delta > 0 && y > 400 && !nav.classList.contains('is-open');
+      if (h !== hidden) { hidden = h; header.classList.toggle('is-hidden', h); }
+      lastY = y;
+    }
+    if (bar) bar.style.transform = `scaleX(${Math.min(1, y / (document.documentElement.scrollHeight - innerHeight || 1))})`;
   };
   if (lenis) lenis.on('scroll', ({ scroll }) => onScroll(scroll));
   else addEventListener('scroll', () => onScroll(scrollY), { passive: true });
@@ -340,6 +346,28 @@ function setupTilt() {
   });
 }
 
+/* ---------------- Cursor dourado ---------------- */
+function setupCursor() {
+  if (!finePointer || !animate) return;
+  const el = $('#cursor');
+  root.classList.add('has-cursor');
+  gsap.set(el, { x: innerWidth / 2, y: innerHeight / 2 });
+  const xTo = gsap.quickTo(el, 'x', { duration: 0.35, ease: 'power3.out' });
+  const yTo = gsap.quickTo(el, 'y', { duration: 0.35, ease: 'power3.out' });
+  const ring = $('span', el);
+  addEventListener('pointermove', (e) => { xTo(e.clientX); yTo(e.clientY); }, { passive: true });
+  let hovering = false;
+  document.addEventListener('pointerover', (e) => {
+    const h = !!e.target.closest('a, button, summary, .compare__frame, .carousel__track');
+    if (h === hovering) return;
+    hovering = h;
+    el.classList.toggle('is-hover', h);
+    gsap.to(ring, { scale: h ? 1.8 : 1, duration: 0.45, ease: 'power3.out', overwrite: true });
+  });
+  document.addEventListener('pointerleave', () => gsap.to(el, { autoAlpha: 0, duration: 0.3 }));
+  document.addEventListener('pointerenter', () => gsap.to(el, { autoAlpha: 1, duration: 0.3 }));
+}
+
 /* ---------------- Marquee fluido ---------------- */
 function setupMarquee() {
   const track = $('#marquee');
@@ -347,14 +375,18 @@ function setupMarquee() {
   track.innerHTML += track.innerHTML; // duplica para loop contínuo
   if (!animate) return;
   const loop = gsap.to(track, { xPercent: -50, duration: 38, ease: 'none', repeat: -1 });
-  let tsTween;
+  // a velocidade do scroll acelera o letreiro; um único ticker suaviza de volta (sem criar tweens por frame)
+  let boost = 0;
+  const decay = () => {
+    boost *= 0.92;
+    loop.timeScale(1 + boost);
+    if (boost < 0.01) { boost = 0; loop.timeScale(1); gsap.ticker.remove(decay); }
+  };
   ScrollTrigger.create({
     trigger: '.marquee', start: 'top bottom', end: 'bottom top',
     onUpdate: (self) => {
-      const v = gsap.utils.clamp(-4, 4, self.getVelocity() / 400);
-      loop.timeScale(1 + Math.abs(v));
-      tsTween?.kill();
-      tsTween = gsap.to(loop, { timeScale: 1, duration: 1.2, ease: 'power2.out', delay: 0.1 });
+      const v = Math.min(4, Math.abs(self.getVelocity()) / 400);
+      if (v > boost) { boost = v; gsap.ticker.remove(decay); gsap.ticker.add(decay); }
     },
     onToggle: (self) => (self.isActive ? loop.play() : loop.pause())
   });
@@ -391,6 +423,12 @@ function setupReveals() {
     onEnter: (els) => gsap.to(els, { opacity: 1, y: 0, duration: 0.9, stagger: 0.07, ease: 'power3.out', overwrite: true })
   });
 
+  // eyebrows
+  ScrollTrigger.batch('.section .eyebrow, .location .eyebrow', {
+    start: 'top 92%', once: true,
+    onEnter: (els) => gsap.from(els, { opacity: 0, x: -24, duration: 0.9, ease: 'power3.out', stagger: 0.05 })
+  });
+
   // contadores
   $$('[data-count]').forEach((el) => {
     const end = Number(el.dataset.count);
@@ -410,7 +448,9 @@ let hero3D = null;
 function heroIntro() {
   if (!animate) return;
   const tl = gsap.timeline({ defaults: { ease: 'expo.out' } });
-  tl.from('.hero__title .line > span', { yPercent: 120, duration: 1.5, stagger: 0.11 })
+  tl.from('.hero__title .line:not(.line--script) > span', { yPercent: 120, duration: 1.5, stagger: 0.11 })
+    // "cuidado." é escrito da esquerda para a direita, como caligrafia
+    .fromTo('#heroScript', { clipPath: 'inset(-20% 100% -20% 0%)', x: -12 }, { clipPath: 'inset(-20% -6% -20% 0%)', x: 0, duration: 1.9, ease: 'power2.inOut' }, 0.55)
     .from('.hero__eyebrow', { opacity: 0, y: 20, duration: 1 }, 0.2)
     .from('.hero__photo', { opacity: 0, duration: 2.2, ease: 'power2.out' }, 0)
     .from('.hero__photo img', { scale: 1.3, xPercent: 4, duration: 2.8 }, 0)
@@ -617,6 +657,7 @@ async function boot() {
   setupCompare();
   setupCarousel($('#resultsCarousel'));
   setupTilt();
+  setupCursor();
   heroMotion();
 
   await runLoader();

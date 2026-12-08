@@ -97,13 +97,16 @@ const dustFrag = /* glsl */`
 export function initHero(canvas, { mobile = false } = {}) {
   let renderer;
   try {
-    renderer = new WebGLRenderer({ canvas, alpha: true, antialias: !mobile, powerPreference: 'high-performance', premultipliedAlpha: true });
+    // sem MSAA: com DPR >= 1.5 as linhas já ficam suaves e o custo de preenchimento cai bastante
+    renderer = new WebGLRenderer({ canvas, alpha: true, antialias: false, powerPreference: 'high-performance', premultipliedAlpha: true, stencil: false, depth: false });
   } catch (e) {
     return null;
   }
   if (!renderer.getContext()) return null;
 
-  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  // DPR máximo 2, começando em 1.5: o custo cresce com o quadrado do DPR
+  const maxDpr = Math.min(window.devicePixelRatio || 1, 2);
+  let dpr = Math.min(maxDpr, 1.5);
   renderer.setPixelRatio(dpr);
   renderer.setClearColor(0x000000, 0);
 
@@ -180,20 +183,32 @@ export function initHero(canvas, { mobile = false } = {}) {
   ro.observe(canvas);
   resize();
 
-  // ---- loop com pausa fora da tela ----
+  // ---- loop com pausa fora da tela + qualidade adaptativa ----
   let last = performance.now();
   let elapsed = 0;
   let running = false;
-  let raf = 0;
   const target = { x: 0, y: 0 };
   const pointer = uniforms.uPointer.value;
   let scrollTarget = 0;
+  // mede o tempo médio de frame; se passar do orçamento, reduz DPR e depois a quantidade de fios
+  let acc = 0, n = 0, level = 0;
+  const strandVerts = sGeo.attributes.position.count;
+  const dustCount = dGeo.attributes.position.count;
+  const degrade = () => {
+    level++;
+    if (level === 1 && dpr > 1) { dpr = 1; renderer.setPixelRatio(dpr); dUniforms.uDpr.value = dpr; resize(); }
+    else if (level === 2) { sGeo.setDrawRange(0, Math.floor(strandVerts * 0.55 / (SEGS * 2)) * SEGS * 2); dGeo.setDrawRange(0, Math.floor(dustCount * 0.5)); }
+    else if (level === 3) { sGeo.setDrawRange(0, Math.floor(strandVerts * 0.3 / (SEGS * 2)) * SEGS * 2); dGeo.setDrawRange(0, Math.floor(dustCount * 0.3)); }
+  };
 
-  const frame = () => {
-    raf = requestAnimationFrame(frame);
-    const now = performance.now();
-    const dt = Math.min((now - last) / 1000, 0.05);
+  const frame = (now) => {
+    const dtMs = now - last;
     last = now;
+    const dt = Math.min(dtMs / 1000, 0.05);
+    if (level < 3) {
+      acc += dtMs; n++;
+      if (n === 45) { if (acc / n > 24) degrade(); acc = 0; n = 0; }
+    }
     elapsed += dt;
     uniforms.uTime.value = elapsed;
     pointer.x += (target.x - pointer.x) * 0.045;
@@ -204,22 +219,29 @@ export function initHero(canvas, { mobile = false } = {}) {
     camera.lookAt(0, 0, 0);
     renderer.render(scene, camera);
   };
-  const start = () => { if (running) return; running = true; last = performance.now(); raf = requestAnimationFrame(frame); };
-  const stop = () => { running = false; cancelAnimationFrame(raf); };
+  const start = () => { if (running) return; running = true; last = performance.now(); acc = 0; n = 0; renderer.setAnimationLoop(frame); };
+  const stop = () => { if (!running) return; running = false; renderer.setAnimationLoop(null); };
 
   let inView = true;
-  const io = new IntersectionObserver(([en]) => { inView = en.isIntersecting; if (inView && !document.hidden) start(); else stop(); }, { threshold: 0 });
+  let scrolledAway = false;
+  const sync = () => { if (inView && !scrolledAway && !document.hidden) start(); else stop(); };
+  const io = new IntersectionObserver(([en]) => { inView = en.isIntersecting; sync(); }, { threshold: 0 });
   io.observe(canvas);
-  const onVis = () => { if (document.hidden) stop(); else if (inView) start(); };
+  const onVis = () => sync();
   document.addEventListener('visibilitychange', onVis);
 
   canvas.addEventListener('webglcontextlost', (e) => { e.preventDefault(); stop(); canvas.classList.remove('is-ready'); }, { once: true });
 
-  start();
+  sync();
 
   return {
     setPointer(x, y) { target.x = x; target.y = y; },
-    setScroll(p) { scrollTarget = p; },
+    setScroll(p) {
+      scrollTarget = p;
+      // quase fora da tela: para de renderizar antes do IntersectionObserver
+      const away = p > 0.7;
+      if (away !== scrolledAway) { scrolledAway = away; sync(); }
+    },
     dispose() {
       stop();
       io.disconnect();
