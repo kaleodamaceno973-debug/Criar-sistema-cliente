@@ -86,6 +86,13 @@ button, .botao {
 .paises { display: flex; gap: 8px; }
 .pais { background: #eef1f5; color: var(--text); }
 .pais.ativo { background: var(--text); color: #fff; }
-textarea.mensagem { min-height: 260px; line-height: 1.45; }
+textarea.mensagem { min-height: 340px; line-height: 1.45; }
 .ajuda { font-size: 12px; font-weight: 400; color: var(--muted); }
 .link { background: none; padding: 0; color: var(--brand); font-size: 12px; font-weight: 600; text-decoration: underline; }
+.roteiro { grid-column: 1 / -1; border-top: 1px solid var(--line); padding-top: 10px; }
+.roteiro summary { cursor: pointer; font-weight: 600; font-size: 14px; color: var(--brand); }
+.roteiro ul { list-style: none; padding: 0; margin: 12px 0 0; display: grid; gap: 10px; }
+.roteiro li { display: flex; gap: 12px; align-items: flex-start; justify-content: space-between; background: #f8f9fb; border-radius: 8px; padding: 10px 12px; }
+.roteiro strong { font-size: 13px; }
+.roteiro p { margin: 4px 0 0; font-size: 14px; line-height: 1.45; color: var(--text); }
+.roteiro button { flex-shrink: 0; padding: 6px 12px; font-size: 13px; }

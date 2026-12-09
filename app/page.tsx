@@ -3,7 +3,8 @@
 import { useEffect, useMemo, useState } from "react";
 import { PAISES, type CodigoPais } from "@/lib/locais";
 import type { Lead } from "@/lib/filtro";
-import { MENSAGENS_PADRAO, montarMensagem } from "@/lib/mensagem";
+import { MENSAGENS_PADRAO, montarMensagem, preencher } from "@/lib/mensagem";
+import { ROTEIRO } from "@/lib/roteiro";
 
 type Abrangencia = "pais" | "regiao" | "cidade";
 
@@ -40,18 +41,30 @@ export default function Pagina() {
   const [regiaoId, setRegiaoId] = useState("SP");
   const [cidade, setCidade] = useState("");
   const [mensagens, setMensagens] = useState(MENSAGENS_PADRAO);
+  const [meuNome, setMeuNome] = useState("");
+  const [copiado, setCopiado] = useState("");
   const pais = PAISES[codigoPais];
   const mensagem = mensagens[codigoPais];
 
-  // Guarda a mensagem editada no navegador
+  // Guarda a mensagem editada e o seu nome no navegador
   useEffect(() => {
-    const salvas = localStorage.getItem("mensagens");
+    const salvas = localStorage.getItem("mensagens_v2");
     if (salvas) setMensagens({ ...MENSAGENS_PADRAO, ...JSON.parse(salvas) });
+    setMeuNome(localStorage.getItem("meuNome") ?? "");
   }, []);
   function editarMensagem(texto: string) {
     const novas = { ...mensagens, [codigoPais]: texto };
     setMensagens(novas);
-    localStorage.setItem("mensagens", JSON.stringify(novas));
+    localStorage.setItem("mensagens_v2", JSON.stringify(novas));
+  }
+  function editarMeuNome(nome: string) {
+    setMeuNome(nome);
+    localStorage.setItem("meuNome", nome);
+  }
+  async function copiar(chave: string, texto: string) {
+    await navigator.clipboard.writeText(texto);
+    setCopiado(chave);
+    setTimeout(() => setCopiado((c) => (c === chave ? "" : c)), 1500);
   }
   function trocarPais(c: CodigoPais) {
     setCodigoPais(c);
@@ -112,7 +125,7 @@ export default function Pagina() {
   const comInsta = leads.filter((l) => l.instagram).length;
 
   function linkWhatsapp(l: Lead) {
-    return `https://wa.me/${l.whatsapp}?text=${encodeURIComponent(montarMensagem(mensagem, l, nichoBuscado))}`;
+    return `https://wa.me/${l.whatsapp}?text=${encodeURIComponent(montarMensagem(mensagem, l, nichoBuscado, meuNome))}`;
   }
   function linkProcurarInsta(l: Lead) {
     const cidadeLead = l.endereco.split(",").slice(-3, -2)[0]?.trim() ?? "";
@@ -175,11 +188,16 @@ export default function Pagina() {
           </label>
         )}
         <label>
-          Mensagem do WhatsApp ({pais.nome})
+          Seu nome (aparece na mensagem)
+          <input value={meuNome} onChange={(e) => editarMeuNome(e.target.value)} placeholder="ex.: Kaleo" />
+        </label>
+        <label>
+          Primeira mensagem do WhatsApp ({pais.nome})
           <textarea className="mensagem" value={mensagem} onChange={(e) => editarMensagem(e.target.value)} />
           <span className="ajuda">
-            Preenchido automaticamente: {"{saudacao}"} bom dia/boa tarde · {"{nome}"} empresa · {"{nicho}"} o que você
-            buscou · {"{cidade}"} cidade · {"{elogio}"} cita a nota no Google, quando é boa.{" "}
+            Cada empresa recebe uma das versões (separadas por ---), pra não ficar tudo igual. Preenchido sozinho:{" "}
+            {"{saudacao}"} bom dia/boa tarde · {"{meunome}"} seu nome · {"{nome}"} empresa · {"{nicho}"} o que você buscou ·{" "}
+            {"{cidade}"} cidade · {"{observacao}"} o que você notou no cliente (Instagram, nota e avaliações no Google).{" "}
             {mensagem !== MENSAGENS_PADRAO[codigoPais] && (
               <button type="button" className="link" onClick={() => editarMensagem(MENSAGENS_PADRAO[codigoPais])}>
                 Restaurar mensagem padrão
@@ -260,6 +278,26 @@ export default function Pagina() {
                 </a>
               )}
             </div>
+            <details className="roteiro">
+              <summary>Respostas prontas para a conversa</summary>
+              <ul>
+                {ROTEIRO[l.pais].map((r, i) => {
+                  const texto = preencher(r.texto, l, nichoBuscado, meuNome);
+                  const chave = `${l.id}-${i}`;
+                  return (
+                    <li key={chave}>
+                      <div>
+                        <strong>{r.quando}</strong>
+                        <p>{texto}</p>
+                      </div>
+                      <button type="button" className="secundario" onClick={() => copiar(chave, texto)}>
+                        {copiado === chave ? "Copiado!" : "Copiar"}
+                      </button>
+                    </li>
+                  );
+                })}
+              </ul>
+            </details>
           </article>
         ))}
         {!buscando && analisadas > 0 && visiveis.length === 0 && (
