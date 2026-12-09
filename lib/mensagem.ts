@@ -37,27 +37,15 @@ Posso te mostrar rapidinho como ficaria o de vocês? Sem compromisso nenhum.
 
 Tô te chamando porque faço sites pra negócios como o de vocês e vi que ainda não têm um. Faz sentido eu te mandar um exemplo de como ficaria?`,
 
-  PT: `{saudacao}, tudo bem? Fala o {meunome}.
-
-{observacao}
-
-Uma pergunta: têm site neste momento ou estão só no Instagram? Procurei "{nicho} em {cidade}" no Google e não encontrei o vosso site, só o de outros.
+  PT: `{saudacao}, tudo bem? Uma pergunta rápida: têm site ou trabalham só pelo Instagram?
 
 ---
 
-{saudacao}! Sou o {meunome}, faço sites para negócios.
-
-{observacao} Mas reparei que ainda não têm site, e quem procura no Google acaba por ir parar à concorrência.
-
-Posso mostrar-vos como ficaria o vosso? Sem compromisso nenhum.
+{saudacao}! Procurei "{nicho} em {cidade}" no Google e não encontrei o vosso site. Têm algum?
 
 ---
 
-{saudacao}, tudo bem por aí?
-
-{observacao}
-
-Estou a contactar porque faço sites para negócios como o vosso e vi que ainda não têm um. Faz sentido enviar-vos um exemplo de como ficaria?`,
+Olá, tudo bem? Só uma dúvida: {nome} tem site ou está só no Instagram?`,
 };
 
 function saudacao(pais: CodigoPais): string {
