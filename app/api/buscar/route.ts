@@ -19,6 +19,16 @@ const CAMPOS = [
 
 // Busca "<nicho> em <local>" no Google (até 3 páginas = 60 empresas)
 // e devolve só as que passam no filtro.
+// Traduz os erros do Google para algo que dá pra entender
+function mensagemDeErro(status: number, detalhe: string): string {
+  if (status === 429 || detalhe.includes("RESOURCE_EXHAUSTED"))
+    return "O Google bloqueou as buscas de hoje: o limite diário de consultas acabou. Volta a funcionar amanhã de manhã (por volta das 5h no Brasil / 8h em Portugal), ou aumente o limite no Google Cloud.";
+  if (status === 403 || status === 401)
+    return "O Google recusou a chave. Confira se a Places API (New) está ativada, se o faturamento (cartão) está ativo e se a chave não tem restrição de site.";
+  if (status === 400) return "O Google não entendeu a busca. Tente escrever o nicho ou a cidade de outro jeito.";
+  return `O Google respondeu com erro (${status}). Tente de novo em alguns minutos.`;
+}
+
 export async function POST(req: Request) {
   const chave = process.env.GOOGLE_PLACES_API_KEY;
   if (!chave) {
@@ -61,10 +71,8 @@ export async function POST(req: Request) {
 
     if (!resp.ok) {
       const detalhe = await resp.text();
-      return NextResponse.json(
-        { erro: `Erro da Google Places API (${resp.status}): ${detalhe.slice(0, 300)}` },
-        { status: 502 }
-      );
+      console.error("Google Places API", resp.status, detalhe.slice(0, 500));
+      return NextResponse.json({ erro: mensagemDeErro(resp.status, detalhe) }, { status: 502 });
     }
 
     const dados = (await resp.json()) as { places?: LugarGoogle[]; nextPageToken?: string };
