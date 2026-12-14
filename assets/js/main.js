@@ -244,10 +244,10 @@ function setupTilt() {
     });
     el.addEventListener('pointerleave', () => { rx(0); ry(0); });
   });
-  $$('.magnetic').forEach((el) => {
+  if (finePointer) $$('.magnetic').forEach((el) => {
     const xTo = gsap.quickTo(el, 'x', { duration: 0.5, ease: 'power3.out' });
     const yTo = gsap.quickTo(el, 'y', { duration: 0.5, ease: 'power3.out' });
-    el.addEventListener('pointermove', (e) => { const r = el.getBoundingClientRect(); xTo((e.clientX - r.left - r.width / 2) * 0.3); yTo((e.clientY - r.top - r.height / 2) * 0.4); });
+    el.addEventListener('pointermove', (e) => { if (e.pointerType !== 'mouse') return; const r = el.getBoundingClientRect(); xTo((e.clientX - r.left - r.width / 2) * 0.3); yTo((e.clientY - r.top - r.height / 2) * 0.4); });
     el.addEventListener('pointerleave', () => { xTo(0); yTo(0); });
   });
 }
