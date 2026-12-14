@@ -376,7 +376,7 @@ function heroMotion() {
   if (!animate) return;
   const heroEl = $('.hero');
   gsap.to('#heroPortrait', { yPercent: -10, ease: 'none', scrollTrigger: { trigger: heroEl, start: 'top top', end: 'bottom top', scrub: true } });
-  gsap.to('.hero__content', { yPercent: 18, opacity: 0.2, ease: 'none', scrollTrigger: { trigger: heroEl, start: 'top top', end: 'bottom top', scrub: true } });
+  if (innerWidth > 820) gsap.to('.hero__content', { yPercent: 10, ease: 'none', scrollTrigger: { trigger: heroEl, start: 'top top', end: 'bottom top', scrub: true } });
   ScrollTrigger.create({ trigger: heroEl, start: 'top top', end: 'bottom top', onUpdate: (s) => hero3D?.setScroll(s.progress) });
 
   if (finePointer) {
