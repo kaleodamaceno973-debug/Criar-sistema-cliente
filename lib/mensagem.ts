@@ -117,7 +117,8 @@ function versao(modelo: string, id: string): string {
 export function preencher(texto: string, l: Lead, nicho: string, meuNome: string): string {
   let t = texto;
   // Sem nome preenchido: tira a frase onde ele aparece
-  if (!meuNome.trim()) t = t.replace(/[^.!?\n]*\{meunome\}[^.!?\n]*[.!?]?[ \t]*/g, "");
+  if (!meuNome.trim())
+    t = t.replace(/(^|[.!?\n])[^.!?\n]*\{meunome\}[^.!?\n]*[.!?]?/gm, "$1").replace(/^[ \t]+/gm, "");
   return t
     .replaceAll("{saudacao}", saudacao(l.pais))
     .replaceAll("{meunome}", meuNome.trim())
