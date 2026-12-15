@@ -15,27 +15,23 @@ import type { Lead } from "./filtro";
 export const SEPARADOR = /\n\s*---\s*\n/;
 
 export const MENSAGENS_PADRAO: Record<CodigoPais, string> = {
-  BR: `{saudacao}, tudo bem? Aqui é o {meunome}.
+  BR: `{saudacao}, tudo bem? Pesquisei "{nicho} em {cidade}" no Google e vocês não aparecem, só a concorrência. Quem precisa pesquisa no Google e fecha com quem acha primeiro.
 
-{observacao}
-
-Uma dúvida: vocês têm site hoje ou tão só no Instagram mesmo? Pesquisei "{nicho} em {cidade}" no Google e não achei o site de vocês, só o de outros lugares.
+Eu sou o {meunome}. Faço criação de sites que colocam vocês nessa pesquisa. Posso te mostrar como ficaria o de vocês?
 
 ---
 
-{saudacao}! Sou o {meunome}, trabalho com criação de sites.
+{saudacao}! Sou o {meunome}. Faço criação de sites.
 
-{observacao} Mas reparei que vocês ainda não têm site, e aí quem pesquisa no Google acaba caindo em quem tem.
+Vi que vocês ainda não têm site, e hoje quem pesquisa "{nicho} em {cidade}" no Google acaba fechando com a concorrência. Um cliente a mais já paga o site.
 
-Posso te mostrar rapidinho como ficaria o de vocês? Sem compromisso nenhum.
+Quer ver como ficaria o de vocês? Sem compromisso.
 
 ---
 
-{saudacao}, tudo certo por aí?
+{saudacao}, tudo bem? {observacao}
 
-{observacao}
-
-Tô te chamando porque faço sites pra negócios como o de vocês e vi que ainda não têm um. Faz sentido eu te mandar um exemplo de como ficaria?`,
+Mas notei que vocês ainda não têm site, e quem pesquisa "{nicho} em {cidade}" no Google acaba indo pra concorrência. Eu sou o {meunome}. Crio sites pra negócios como o de vocês. Posso te mandar um exemplo de como ficaria?`,
 
   PT: `{saudacao}, tudo bem? Uma pergunta rápida: têm site ou trabalham só pelo Instagram?
 

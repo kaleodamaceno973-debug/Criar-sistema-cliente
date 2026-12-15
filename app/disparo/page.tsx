@@ -99,7 +99,7 @@ export default function Disparo() {
     try {
       setLeads(JSON.parse(localStorage.getItem(CHAVE_LEADS) ?? "[]"));
       setStatus(JSON.parse(localStorage.getItem(CHAVE_STATUS) ?? "{}"));
-      const salvas = localStorage.getItem("mensagens_v2");
+      const salvas = localStorage.getItem("mensagens_v3");
       if (salvas) setMensagens({ ...MENSAGENS_PADRAO, ...JSON.parse(salvas) });
       const h = JSON.parse(localStorage.getItem(CHAVE_HOJE) ?? "null");
       if (h && h.dia === hojeStr()) setHoje(h.n);

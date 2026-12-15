@@ -48,14 +48,14 @@ export default function Pagina() {
 
   // Guarda a mensagem editada e o seu nome no navegador
   useEffect(() => {
-    const salvas = localStorage.getItem("mensagens_v2");
+    const salvas = localStorage.getItem("mensagens_v3");
     if (salvas) setMensagens({ ...MENSAGENS_PADRAO, ...JSON.parse(salvas) });
     setMeuNome(localStorage.getItem("meuNome") ?? "");
   }, []);
   function editarMensagem(texto: string) {
     const novas = { ...mensagens, [codigoPais]: texto };
     setMensagens(novas);
-    localStorage.setItem("mensagens_v2", JSON.stringify(novas));
+    localStorage.setItem("mensagens_v3", JSON.stringify(novas));
   }
   function editarMeuNome(nome: string) {
     setMeuNome(nome);
