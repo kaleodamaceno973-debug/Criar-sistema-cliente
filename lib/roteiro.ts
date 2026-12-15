@@ -99,4 +99,48 @@ export const ROTEIRO: Record<CodigoPais, Resposta[]> = {
         "Olá, tudo bem? Só para saber se viu a minha mensagem. Se não for o momento, não há problema, é só dizer 🙂",
     },
   ],
+  ES: [
+    {
+      quando: "Disse que só tem Instagram",
+      texto:
+        'Entiendo. ¿Y cuando alguien busca "{nicho} en {cidade}" en Google, os encuentra? Normalmente quien no aparece pierde clientes con quien tiene web, sin darse cuenta. Ayudo a negocios como el vuestro a resolver justo eso. ¿Te enseño cómo quedaría?',
+    },
+    {
+      quando: "Aceitou ver como ficaria",
+      texto:
+        "¡Genial! Preparo una vista previa de vuestra web y te la mando por aquí. Solo para acertar: ¿qué queréis que el cliente vea primero? ¿Los servicios, los precios o las fotos de los trabajos?",
+    },
+    {
+      quando: '"No tengo dinero" (não tenho dinheiro)',
+      texto:
+        "Te entiendo, nadie quiere gastar por gastar. ¿Puedo preguntarte una cosa? ¿Cuántos clientes crees que pierdes al mes con quien aparece antes en Google? Normalmente 2 o 3 clientes ya pagan la web en el primer o segundo mes. ¿Tiene sentido que te enseñe un plan que encaje con vuestro momento?",
+    },
+    {
+      quando: '"No tengo dinero" (insistiu)',
+      texto:
+        "Entiendo. Tengo una opción con una entrada más baja y el resto a plazos, así ya empezáis a recibir clientes por la web mientras pagáis. ¿Preferís empezar solo con las páginas principales, más sencillo, o ya la versión completa?",
+    },
+    {
+      quando: '"Me lo pienso" (vou pensar)',
+      texto:
+        "Claro, es una decisión importante. Solo para ayudarte mejor: ¿qué te quieres pensar? ¿El precio, el plazo o si de verdad va a traer resultados?",
+    },
+    {
+      quando: '"Ya tengo web" (já tenho site)',
+      texto:
+        "¡Qué bien que ya os hayáis preocupado por eso! Por curiosidad: ¿esa web os está trayendo clientes ahora mismo o está más bien parada? Si funciona bien, no insisto, puedo ayudaros solo a aparecer mejor en Google.",
+    },
+    {
+      quando: "Fechamento: escolher o pacote",
+      texto: "¡Perfecto! Para empezar ya esta semana: ¿prefieres el paquete con blog integrado o solo las páginas principales?",
+    },
+    {
+      quando: "Fechamento: pagamento",
+      texto: "¡Hecho! Te mando el contrato ahora. ¿Prefieres pagar por Bizum o transferencia de una vez, o a plazos?",
+    },
+    {
+      quando: "Não respondeu (2 dias depois)",
+      texto: "Hola, ¿qué tal? Solo quería saber si viste mi mensaje. Si no es el momento, no pasa nada, dímelo sin problema 🙂",
+    },
+  ],
 };

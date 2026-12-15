@@ -1,4 +1,4 @@
-export type CodigoPais = "BR" | "PT";
+export type CodigoPais = "BR" | "PT" | "ES";
 
 export type Regiao = {
   id: string;
@@ -12,6 +12,10 @@ export type Pais = {
   idioma: string; // languageCode da Google Places API
   ddi: string; // código do país no WhatsApp
   nomeRegiao: string; // "Estado" ou "Distrito"
+  bandeira: string;
+  opcaoPais: string; // texto da opção "país inteiro"
+  opcaoRegiao: string; // texto da opção "uma região"
+  exemploCidade: string;
   regioes: Regiao[];
   // Textos de busca enviados ao Google para cada tipo de abrangência
   buscaPais: (r: Regiao) => string;
@@ -72,6 +76,26 @@ const DISTRITOS: Regiao[] = [
   { id: "MAD", nome: "Madeira", capital: "Funchal" },
 ];
 
+const COMUNIDADES: Regiao[] = [
+  { id: "AND", nome: "Andalucía", capital: "Sevilla" },
+  { id: "ARA", nome: "Aragón", capital: "Zaragoza" },
+  { id: "AST", nome: "Asturias", capital: "Oviedo" },
+  { id: "BAL", nome: "Islas Baleares", capital: "Palma" },
+  { id: "CAN", nome: "Canarias", capital: "Las Palmas de Gran Canaria" },
+  { id: "CNT", nome: "Cantabria", capital: "Santander" },
+  { id: "CLM", nome: "Castilla-La Mancha", capital: "Toledo" },
+  { id: "CYL", nome: "Castilla y León", capital: "Valladolid" },
+  { id: "CAT", nome: "Cataluña", capital: "Barcelona" },
+  { id: "VAL", nome: "Comunidad Valenciana", capital: "Valencia" },
+  { id: "EXT", nome: "Extremadura", capital: "Badajoz" },
+  { id: "GAL", nome: "Galicia", capital: "Vigo" },
+  { id: "MAD", nome: "Comunidad de Madrid", capital: "Madrid" },
+  { id: "MUR", nome: "Región de Murcia", capital: "Murcia" },
+  { id: "NAV", nome: "Navarra", capital: "Pamplona" },
+  { id: "PVA", nome: "País Vasco", capital: "Bilbao" },
+  { id: "RIO", nome: "La Rioja", capital: "Logroño" },
+];
+
 export const PAISES: Record<CodigoPais, Pais> = {
   BR: {
     codigo: "BR",
@@ -79,6 +103,10 @@ export const PAISES: Record<CodigoPais, Pais> = {
     idioma: "pt-BR",
     ddi: "55",
     nomeRegiao: "Estado",
+    bandeira: "🇧🇷",
+    opcaoPais: "Todo o Brasil (27 capitais)",
+    opcaoRegiao: "Um estado",
+    exemploCidade: "ex.: Campinas",
     regioes: ESTADOS,
     buscaPais: (r) => `${r.capital}, ${r.id}`,
     buscaRegiao: (r) => `estado de ${r.nome}`,
@@ -90,10 +118,29 @@ export const PAISES: Record<CodigoPais, Pais> = {
     idioma: "pt-PT",
     ddi: "351",
     nomeRegiao: "Distrito",
+    bandeira: "🇵🇹",
+    opcaoPais: "Todo Portugal (20 distritos e ilhas)",
+    opcaoRegiao: "Um distrito",
+    exemploCidade: "ex.: Guimarães",
     regioes: DISTRITOS,
     buscaPais: (r) => `${r.capital}, Portugal`,
     buscaRegiao: (r) =>
       r.id === "ACO" || r.id === "MAD" ? `${r.nome}, Portugal` : `distrito de ${r.nome}, Portugal`,
     buscaCidade: (c) => `${c}, Portugal`,
+  },
+  ES: {
+    codigo: "ES",
+    nome: "Espanha",
+    idioma: "es",
+    ddi: "34",
+    nomeRegiao: "Comunidade",
+    bandeira: "🇪🇸",
+    opcaoPais: "Toda a Espanha (17 comunidades)",
+    opcaoRegiao: "Uma comunidade",
+    exemploCidade: "ex.: Valencia",
+    regioes: COMUNIDADES,
+    buscaPais: (r) => `${r.capital}, España`,
+    buscaRegiao: (r) => `${r.nome}, España`,
+    buscaCidade: (c) => `${c}, España`,
   },
 };

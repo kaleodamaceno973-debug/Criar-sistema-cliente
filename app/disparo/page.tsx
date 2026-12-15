@@ -60,8 +60,9 @@ function csvParaLeads(texto: string): Lead[] {
     const numero = (pega(l, iWpp).match(/\d{10,}/)?.[0] ?? pega(l, iTel).replace(/\D/g, "")) || "";
     if (numero.length < 10 || vistos.has(numero)) continue;
     vistos.add(numero);
-    const pais = numero.startsWith("351") ? "PT" : "BR";
-    const whatsapp = numero.startsWith("55") || numero.startsWith("351") ? numero : "55" + numero;
+    // Portugal 351 + 9 dígitos; Espanha 34 + 9 dígitos (começa com 6 ou 7); o resto é Brasil
+    const pais = numero.startsWith("351") ? "PT" : /^34[67]\d{8}$/.test(numero) ? "ES" : "BR";
+    const whatsapp = pais !== "BR" || numero.startsWith("55") ? numero : "55" + numero;
     const endereco = pega(l, iEnd);
     const nota = parseFloat(pega(l, iNota).replace(",", "."));
     leads.push({

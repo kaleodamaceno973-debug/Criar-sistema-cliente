@@ -42,13 +42,37 @@ Mas notei que vocês ainda não têm site, e quem pesquisa "{nicho} em {cidade}"
 ---
 
 Olá, tudo bem? Só uma dúvida: {nome} tem site ou está só no Instagram?`,
+
+  ES: `{saudacao}, ¿qué tal? He buscado "{nicho} en {cidade}" en Google y no aparecéis, solo la competencia. Quien necesita algo lo busca en Google y se queda con el primero que encuentra.
+
+Soy {meunome}. Hago páginas web que os ponen en esa búsqueda. ¿Te enseño cómo quedaría la vuestra?
+
+---
+
+¡{saudacao}! Soy {meunome}. Me dedico a crear páginas web.
+
+He visto que todavía no tenéis web, y hoy quien busca "{nicho} en {cidade}" en Google acaba yendo a la competencia. Con un cliente más ya se paga la web.
+
+¿Quieres ver cómo quedaría la vuestra? Sin compromiso.
+
+---
+
+{saudacao}, ¿qué tal? {observacao}
+
+Pero he visto que todavía no tenéis web, y quien busca "{nicho} en {cidade}" en Google acaba en la competencia. Soy {meunome}. Hago webs para negocios como el vuestro. ¿Te mando un ejemplo de cómo quedaría?`,
 };
 
 function saudacao(pais: CodigoPais): string {
-  const fuso = pais === "PT" ? "Europe/Lisbon" : "America/Sao_Paulo";
+  const fuso = pais === "PT" ? "Europe/Lisbon" : pais === "ES" ? "Europe/Madrid" : "America/Sao_Paulo";
   const h = Number(
     new Intl.DateTimeFormat("pt-BR", { hour: "numeric", hourCycle: "h23", timeZone: fuso }).format(new Date())
   );
+  if (pais === "ES") {
+    // Na Espanha a "tarde" vai até umas 21h
+    if (h < 14) return "Buenos días";
+    if (h < 21) return "Buenas tardes";
+    return "Buenas noches";
+  }
   if (h < 12) return "Bom dia";
   if (h < 19) return "Boa tarde";
   return "Boa noite";
@@ -63,48 +87,60 @@ const escolher = (opcoes: string[], id: string) => opcoes[hash(id + "obs") % opc
 
 // O que você "notou" no cliente, escrito como uma pessoa falaria.
 // Tem mais de um jeito de dizer cada coisa, pra não repetir igual em todas.
+// Só fala de Instagram quando a empresa tem Instagram.
+type Frases = { instaNota: string[]; nota: string[]; insta: string[]; maps: string };
+function frases(pais: CodigoPais, n: string, a: number): Frases {
+  if (pais === "PT")
+    return {
+      instaNota: [
+        `Estive a ver o vosso Instagram e depois fui ao Google: nota ${n} com ${a} avaliações. Nota-se que os clientes gostam mesmo do vosso trabalho.`,
+        `Vi o vosso Instagram e fiquei curioso, fui ao Google e vi ${a} avaliações com nota ${n}. Está muito bem conseguido.`,
+        `Dei com o vosso Instagram e depois vi que têm nota ${n} no Google, com ${a} avaliações. Isso diz muito do vosso trabalho.`,
+      ],
+      nota: [
+        `Vi-vos no Google, nota ${n} com ${a} avaliações. Não é qualquer um que consegue isso.`,
+        `Encontrei-vos no Google e reparei na nota, ${n} com ${a} avaliações. Muito bom.`,
+      ],
+      insta: [`Estive a ver o vosso Instagram, o trabalho está muito bem feito.`, `Vi o vosso Instagram, gostei muito do trabalho.`],
+      maps: `Encontrei-vos pelo Google Maps.`,
+    };
+  if (pais === "ES")
+    return {
+      instaNota: [
+        `Estuve viendo vuestro Instagram y luego os busqué en Google: un ${n} con ${a} reseñas. Se nota que a la gente le gusta mucho vuestro trabajo.`,
+        `Vi vuestro Instagram y me picó la curiosidad, os busqué en Google y vi ${a} reseñas con un ${n}. Muy buen trabajo.`,
+        `Di con vuestro Instagram y luego vi que tenéis un ${n} en Google con ${a} reseñas. Eso dice mucho de vuestro trabajo.`,
+      ],
+      nota: [
+        `Os vi en Google, un ${n} con ${a} reseñas. No todo el mundo lo consigue.`,
+        `Os encontré en Google y me fijé en la nota, un ${n} con ${a} reseñas. Muy bien.`,
+      ],
+      insta: [`Estuve viendo vuestro Instagram, el trabajo está muy bien hecho.`, `Vi vuestro Instagram, me gustó mucho el trabajo.`],
+      maps: `Os encontré por Google Maps.`,
+    };
+  return {
+    instaNota: [
+      `Tava vendo o Instagram de vocês e depois fui no Google: nota ${n} com ${a} avaliações. Dá pra ver que o pessoal gosta mesmo do trabalho de vocês.`,
+      `Vi o Instagram de vocês e fiquei curioso, fui no Google e vi ${a} avaliações com nota ${n}. Mandaram muito bem.`,
+      `Caí no Instagram de vocês e depois vi que vocês têm nota ${n} no Google, com ${a} avaliações. Isso fala muito do trabalho de vocês.`,
+    ],
+    nota: [
+      `Vi vocês no Google, nota ${n} com ${a} avaliações. Não é qualquer um que tem isso.`,
+      `Achei vocês no Google e reparei na nota, ${n} com ${a} avaliações. Muito bom mesmo.`,
+    ],
+    insta: [`Tava vendo o Instagram de vocês, o trabalho tá muito bem feito.`, `Vi o Instagram de vocês, curti muito o trabalho.`],
+    maps: `Achei vocês aqui pelo Google Maps.`,
+  };
+}
+
 export function observacao(l: Lead): string {
   const n = l.nota !== null ? l.nota.toFixed(1).replace(".", ",") : "";
-  const a = l.avaliacoes;
-  const notaBoa = l.nota !== null && l.nota >= 4.5 && a >= 15;
-  const pt = l.pais === "PT";
-
-  if (l.instagram && notaBoa)
-    return escolher(
-      pt
-        ? [
-            `Estive a ver o vosso Instagram e depois fui ao Google: nota ${n} com ${a} avaliações. Nota-se que os clientes gostam mesmo do vosso trabalho.`,
-            `Vi o vosso Instagram e fiquei curioso, fui ao Google e vi ${a} avaliações com nota ${n}. Está muito bem conseguido.`,
-            `Dei com o vosso Instagram e depois vi que têm nota ${n} no Google, com ${a} avaliações. Isso diz muito do vosso trabalho.`,
-          ]
-        : [
-            `Tava vendo o Instagram de vocês e depois fui no Google: nota ${n} com ${a} avaliações. Dá pra ver que o pessoal gosta mesmo do trabalho de vocês.`,
-            `Vi o Instagram de vocês e fiquei curioso, fui no Google e vi ${a} avaliações com nota ${n}. Mandaram muito bem.`,
-            `Caí no Instagram de vocês e depois vi que vocês têm nota ${n} no Google, com ${a} avaliações. Isso fala muito do trabalho de vocês.`,
-          ],
-      l.id
-    );
-  if (notaBoa)
-    return escolher(
-      pt
-        ? [
-            `Vi-vos no Google, nota ${n} com ${a} avaliações. Não é qualquer um que consegue isso.`,
-            `Encontrei-vos no Google e reparei na nota, ${n} com ${a} avaliações. Muito bom.`,
-          ]
-        : [
-            `Vi vocês no Google, nota ${n} com ${a} avaliações. Não é qualquer um que tem isso.`,
-            `Achei vocês no Google e reparei na nota, ${n} com ${a} avaliações. Muito bom mesmo.`,
-          ],
-      l.id
-    );
-  if (l.instagram)
-    return escolher(
-      pt
-        ? [`Estive a ver o vosso Instagram, o trabalho está muito bem feito.`, `Vi o vosso Instagram, gostei muito do trabalho.`]
-        : [`Tava vendo o Instagram de vocês, o trabalho tá muito bem feito.`, `Vi o Instagram de vocês, curti muito o trabalho.`],
-      l.id
-    );
-  return pt ? `Encontrei-vos pelo Google Maps.` : `Achei vocês aqui pelo Google Maps.`;
+  const notaBoa = l.nota !== null && l.nota >= 4.5 && l.avaliacoes >= 15;
+  const f = frases(l.pais, n, l.avaliacoes);
+  if (l.instagram && notaBoa) return escolher(f.instaNota, l.id);
+  if (notaBoa) return escolher(f.nota, l.id);
+  if (l.instagram) return escolher(f.insta, l.id);
+  return f.maps;
 }
 
 // Escolhe sempre a mesma versão para a mesma empresa

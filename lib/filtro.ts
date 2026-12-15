@@ -69,12 +69,13 @@ export function extrairInstagram(url: string | undefined | null): string | null 
 // Celular = quase sempre tem WhatsApp. Links wa.me também contam.
 // Brasil: DDD + 9 dígitos começando com 9  -> 55DD9XXXXXXXX
 // Portugal: 9 dígitos começando com 91/92/93/96 -> 3519XXXXXXXX
+// Espanha: 9 dígitos começando com 6 ou 7 -> 34XXXXXXXXX
 export function extrairWhatsapp(
   telefone: string | undefined | null,
   url: string | undefined | null,
   pais: CodigoPais = "BR"
 ): string | null {
-  const ddi = pais === "PT" ? "351" : "55";
+  const ddi = pais === "PT" ? "351" : pais === "ES" ? "34" : "55";
   if (url) {
     const m = url.match(/(?:wa\.me\/|phone=)\+?(\d{9,13})/);
     if (m) return m[1].startsWith(ddi) ? m[1] : ddi + m[1];
@@ -82,6 +83,12 @@ export function extrairWhatsapp(
   if (!telefone) return null;
   let d = telefone.replace(/\D/g, "");
   if (d.startsWith("00")) d = d.slice(2);
+
+  if (pais === "ES") {
+    if (d.startsWith("34") && d.length === 11) d = d.slice(2);
+    if (d.length === 9 && /^[67]/.test(d)) return "34" + d;
+    return null;
+  }
 
   if (pais === "PT") {
     if (d.startsWith("351") && d.length === 12) d = d.slice(3);
@@ -98,8 +105,13 @@ export function extrairWhatsapp(
 // Tira a cidade do endereço do Google.
 // Brasil:   "Rua X, 10 - Centro, Campinas - SP, 13010-000, Brasil"
 // Portugal: "Rua X 10, 4700-001 Braga, Portugal"
+// Espanha:  "Calle X, 10, 46001 Valencia, España"
 export function cidadeDoEndereco(endereco: string, pais: CodigoPais): string {
   const partes = endereco.split(",").map((p) => p.trim());
+  if (pais === "ES") {
+    const comCp = [...partes].reverse().find((p) => /^\d{5}\s/.test(p));
+    return comCp ? comCp.replace(/^\d{5}\s+/, "") : "";
+  }
   if (pais === "PT") {
     const comCep = [...partes].reverse().find((p) => /^\d{4}-\d{3}\s/.test(p));
     return comCep ? comCep.replace(/^\d{4}-\d{3}\s+/, "") : "";

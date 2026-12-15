@@ -135,7 +135,7 @@ export default function Pagina() {
   return (
     <main>
       <h1>Caçador de Clientes</h1>
-      <p className="sub">Empresas do Brasil e de Portugal com WhatsApp e Instagram que ainda não têm site.</p>
+      <p className="sub">Empresas do Brasil, Portugal e Espanha com WhatsApp e Instagram que ainda não têm site.</p>
       <p className="sub"><a className="link" href="/disparo">📤 Já tem um CSV? Disparar mensagens para a lista →</a></p>
 
       <form className="painel" onSubmit={buscar}>
@@ -148,7 +148,7 @@ export default function Pagina() {
               onClick={() => trocarPais(c)}
               disabled={buscando}
             >
-              {c === "BR" ? "🇧🇷" : "🇵🇹"} {PAISES[c].nome}
+              {PAISES[c].bandeira} {PAISES[c].nome}
             </button>
           ))}
         </div>
@@ -160,10 +160,8 @@ export default function Pagina() {
           <label>
             Onde buscar
             <select value={abr} onChange={(e) => setAbr(e.target.value as Abrangencia)}>
-              <option value="pais">
-                {codigoPais === "BR" ? "Todo o Brasil (27 capitais)" : "Todo Portugal (20 distritos e ilhas)"}
-              </option>
-              <option value="regiao">{codigoPais === "BR" ? "Um estado" : "Um distrito"}</option>
+              <option value="pais">{pais.opcaoPais}</option>
+              <option value="regiao">{pais.opcaoRegiao}</option>
               <option value="cidade">Uma cidade</option>
             </select>
           </label>
@@ -185,7 +183,7 @@ export default function Pagina() {
         {abr === "cidade" && (
           <label>
             Cidade
-            <input value={cidade} onChange={(e) => setCidade(e.target.value)} placeholder={codigoPais === "BR" ? "ex.: Campinas" : "ex.: Guimarães"} />
+            <input value={cidade} onChange={(e) => setCidade(e.target.value)} placeholder={pais.exemploCidade} />
           </label>
         )}
         <label>
