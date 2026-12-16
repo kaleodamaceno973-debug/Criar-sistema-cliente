@@ -165,7 +165,8 @@ export const PAISES: Record<CodigoPais, Pais> = {
     buscaPais: (r) => `${r.capital}, España`,
     buscaRegiao: (r) => `${r.nome}, España`,
     buscaCidade: (c) => `${c}, España`,
-  },  GB: {
+  },
+  GB: {
     codigo: "GB",
     nome: "Reino Unido",
     idioma: "en-GB",
