@@ -61,7 +61,7 @@ export async function POST(req: Request) {
         "X-Goog-FieldMask": CAMPOS,
       },
       body: JSON.stringify({
-        textQuery: `${nicho.trim()} em ${local.trim()}`,
+        textQuery: `${nicho.trim()} ${pais.conector} ${local.trim()}`,
         languageCode: pais.idioma,
         regionCode: pais.codigo,
         pageSize: 20,

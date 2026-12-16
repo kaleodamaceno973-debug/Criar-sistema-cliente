@@ -75,7 +75,7 @@ export function extrairWhatsapp(
   url: string | undefined | null,
   pais: CodigoPais = "BR"
 ): string | null {
-  const ddi = pais === "PT" ? "351" : pais === "ES" ? "34" : "55";
+  const ddi = pais === "PT" ? "351" : pais === "ES" ? "34" : pais === "GB" ? "44" : "55";
   if (url) {
     const m = url.match(/(?:wa\.me\/|phone=)\+?(\d{9,13})/);
     if (m) return m[1].startsWith(ddi) ? m[1] : ddi + m[1];
@@ -83,6 +83,14 @@ export function extrairWhatsapp(
   if (!telefone) return null;
   let d = telefone.replace(/\D/g, "");
   if (d.startsWith("00")) d = d.slice(2);
+
+  if (pais === "GB") {
+    // Celular britânico: 07xxx xxxxxx (070 e 076 não são celular)
+    if (d.startsWith("44") && d.length === 12) d = d.slice(2);
+    if (d.startsWith("0")) d = d.slice(1);
+    if (d.length === 10 && /^7[1-57-9]/.test(d)) return "44" + d;
+    return null;
+  }
 
   if (pais === "ES") {
     if (d.startsWith("34") && d.length === 11) d = d.slice(2);
@@ -106,8 +114,16 @@ export function extrairWhatsapp(
 // Brasil:   "Rua X, 10 - Centro, Campinas - SP, 13010-000, Brasil"
 // Portugal: "Rua X 10, 4700-001 Braga, Portugal"
 // Espanha:  "Calle X, 10, 46001 Valencia, España"
+// Reino Unido: "10 High St, Manchester M1 1AA, UK"
 export function cidadeDoEndereco(endereco: string, pais: CodigoPais): string {
   const partes = endereco.split(",").map((p) => p.trim());
+  if (pais === "GB") {
+    const cp = /\s*[A-Z]{1,2}\d[A-Z\d]?\s*\d[A-Z]{2}$/;
+    const i = partes.findLastIndex((p) => cp.test(p));
+    if (i < 0) return "";
+    const resto = partes[i].replace(cp, "").trim();
+    return resto || (i > 0 ? partes[i - 1] : "");
+  }
   if (pais === "ES") {
     const comCp = [...partes].reverse().find((p) => /^\d{5}\s/.test(p));
     return comCp ? comCp.replace(/^\d{5}\s+/, "") : "";

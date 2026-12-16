@@ -1,4 +1,4 @@
-export type CodigoPais = "BR" | "PT" | "ES";
+export type CodigoPais = "BR" | "PT" | "ES" | "GB";
 
 export type Regiao = {
   id: string;
@@ -16,6 +16,7 @@ export type Pais = {
   opcaoPais: string; // texto da opção "país inteiro"
   opcaoRegiao: string; // texto da opção "uma região"
   exemploCidade: string;
+  conector: string; // "em" / "en" / "in" no texto da busca
   regioes: Regiao[];
   // Textos de busca enviados ao Google para cada tipo de abrangência
   buscaPais: (r: Regiao) => string;
@@ -96,6 +97,25 @@ const COMUNIDADES: Regiao[] = [
   { id: "RIO", nome: "La Rioja", capital: "Logroño" },
 ];
 
+const CIDADES_UK: Regiao[] = [
+  { id: "LON", nome: "London", capital: "London" },
+  { id: "BIR", nome: "Birmingham", capital: "Birmingham" },
+  { id: "MAN", nome: "Manchester", capital: "Manchester" },
+  { id: "LDS", nome: "Leeds", capital: "Leeds" },
+  { id: "LIV", nome: "Liverpool", capital: "Liverpool" },
+  { id: "SHF", nome: "Sheffield", capital: "Sheffield" },
+  { id: "BRS", nome: "Bristol", capital: "Bristol" },
+  { id: "NCL", nome: "Newcastle upon Tyne", capital: "Newcastle upon Tyne" },
+  { id: "NOT", nome: "Nottingham", capital: "Nottingham" },
+  { id: "LEI", nome: "Leicester", capital: "Leicester" },
+  { id: "SOU", nome: "Southampton", capital: "Southampton" },
+  { id: "BRI", nome: "Brighton", capital: "Brighton" },
+  { id: "CDF", nome: "Cardiff (Wales)", capital: "Cardiff" },
+  { id: "GLA", nome: "Glasgow (Scotland)", capital: "Glasgow" },
+  { id: "EDI", nome: "Edinburgh (Scotland)", capital: "Edinburgh" },
+  { id: "BEL", nome: "Belfast (N. Ireland)", capital: "Belfast" },
+];
+
 export const PAISES: Record<CodigoPais, Pais> = {
   BR: {
     codigo: "BR",
@@ -107,6 +127,7 @@ export const PAISES: Record<CodigoPais, Pais> = {
     opcaoPais: "Todo o Brasil (27 capitais)",
     opcaoRegiao: "Um estado",
     exemploCidade: "ex.: Campinas",
+    conector: "em",
     regioes: ESTADOS,
     buscaPais: (r) => `${r.capital}, ${r.id}`,
     buscaRegiao: (r) => `estado de ${r.nome}`,
@@ -122,6 +143,7 @@ export const PAISES: Record<CodigoPais, Pais> = {
     opcaoPais: "Todo Portugal (20 distritos e ilhas)",
     opcaoRegiao: "Um distrito",
     exemploCidade: "ex.: Guimarães",
+    conector: "em",
     regioes: DISTRITOS,
     buscaPais: (r) => `${r.capital}, Portugal`,
     buscaRegiao: (r) =>
@@ -138,9 +160,25 @@ export const PAISES: Record<CodigoPais, Pais> = {
     opcaoPais: "Toda a Espanha (17 comunidades)",
     opcaoRegiao: "Uma comunidade",
     exemploCidade: "ex.: Valencia",
+    conector: "en",
     regioes: COMUNIDADES,
     buscaPais: (r) => `${r.capital}, España`,
     buscaRegiao: (r) => `${r.nome}, España`,
     buscaCidade: (c) => `${c}, España`,
+  },  GB: {
+    codigo: "GB",
+    nome: "Reino Unido",
+    idioma: "en-GB",
+    ddi: "44",
+    nomeRegiao: "Cidade grande",
+    bandeira: "🇬🇧",
+    opcaoPais: "Todo o Reino Unido (16 cidades grandes)",
+    opcaoRegiao: "Uma cidade grande da lista",
+    exemploCidade: "ex.: Reading",
+    conector: "in",
+    regioes: CIDADES_UK,
+    buscaPais: (r) => `${r.capital}, UK`,
+    buscaRegiao: (r) => `${r.capital}, UK`,
+    buscaCidade: (c) => `${c}, UK`,
   },
 };

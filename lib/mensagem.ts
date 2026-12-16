@@ -60,13 +60,26 @@ He visto que todavía no tenéis web, y hoy quien busca "{nicho} en {cidade}" en
 {saudacao}, ¿qué tal? {observacao}
 
 Pero he visto que todavía no tenéis web, y quien busca "{nicho} en {cidade}" en Google acaba en la competencia. Soy {meunome}. Hago webs para negocios como el vuestro. ¿Te mando un ejemplo de cómo quedaría?`,
+
+  // Reino Unido: só descobre quem decide. A oferta vem depois, nas respostas prontas.
+  GB: `Hi! Hope you're doing well.
+
+Could you please tell me who is responsible for managing the business or making decisions about its website and online presence?
+
+Thank you!`,
 };
 
 function saudacao(pais: CodigoPais): string {
-  const fuso = pais === "PT" ? "Europe/Lisbon" : pais === "ES" ? "Europe/Madrid" : "America/Sao_Paulo";
+  const fuso =
+    pais === "PT" ? "Europe/Lisbon" : pais === "ES" ? "Europe/Madrid" : pais === "GB" ? "Europe/London" : "America/Sao_Paulo";
   const h = Number(
     new Intl.DateTimeFormat("pt-BR", { hour: "numeric", hourCycle: "h23", timeZone: fuso }).format(new Date())
   );
+  if (pais === "GB") {
+    if (h < 12) return "Good morning";
+    if (h < 18) return "Good afternoon";
+    return "Good evening";
+  }
   if (pais === "ES") {
     // Na Espanha a "tarde" vai até umas 21h
     if (h < 14) return "Buenos días";
@@ -103,6 +116,19 @@ function frases(pais: CodigoPais, n: string, a: number): Frases {
       ],
       insta: [`Estive a ver o vosso Instagram, o trabalho está muito bem feito.`, `Vi o vosso Instagram, gostei muito do trabalho.`],
       maps: `Encontrei-vos pelo Google Maps.`,
+    };
+  if (pais === "GB")
+    return {
+      instaNota: [
+        `I came across your Instagram and then saw your Google reviews: ${n} stars from ${a} reviews. Your customers clearly love what you do.`,
+        `I saw your Instagram and your ${n}-star rating on Google with ${a} reviews. Really impressive work.`,
+      ],
+      nota: [
+        `I saw you on Google, ${n} stars from ${a} reviews. That's not easy to get.`,
+        `I came across you on Google and noticed your rating, ${n} stars from ${a} reviews. Great job.`,
+      ],
+      insta: [`I had a look at your Instagram, the work looks great.`, `I saw your Instagram and really liked your work.`],
+      maps: `I came across you on Google Maps.`,
     };
   if (pais === "ES")
     return {

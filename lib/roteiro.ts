@@ -142,5 +142,55 @@ export const ROTEIRO: Record<CodigoPais, Resposta[]> = {
       quando: "Não respondeu (2 dias depois)",
       texto: "Hola, ¿qué tal? Solo quería saber si viste mi mensaje. Si no es el momento, no pasa nada, dímelo sin problema 🙂",
     },
+  ],  GB: [
+    {
+      quando: "Disse que é o dono / que é ele(a) quem decide",
+      texto:
+        "Great, thanks for getting back to me! I build websites for local businesses like yours. Right now, when people search for \"{nicho} in {cidade}\" on Google, the businesses with a proper website are the ones getting the calls. I'd love to show you what a site for your business could look like. No cost to see it. Would that be okay?",
+    },
+    {
+      quando: "Passou o contato de outra pessoa",
+      texto:
+        "Thank you so much, I really appreciate it! I'll reach out to them. Have a lovely day.",
+    },
+    {
+      quando: "Perguntou do que se trata / quem é você",
+      texto:
+        "Of course! I design websites for small businesses. I noticed yours doesn't have a website yet, and that usually means missing out on customers who search on Google before they call anyone. I can put together a quick preview of what yours could look like, with no obligation. Would you like to see it?",
+    },
+    {
+      quando: "Topou ver como ficaria",
+      texto:
+        "Brilliant! I'll put a preview together and send it over here. Just so I get it right: what would you like customers to see first? Your services, your prices or photos of your work?",
+    },
+    {
+      quando: '"How much is it?" (quanto custa?)',
+      texto:
+        "It depends on what you need, but most of my clients start with a simple, professional site with everything a customer needs to get in touch. Once you've seen the preview, I'll give you a clear price with no hidden fees. Usually just one or two new customers pay for the whole website.",
+    },
+    {
+      quando: '"It\'s too expensive" (está caro)',
+      texto:
+        "I completely understand. Can I ask you something? How many customers do you think you lose each month to businesses that show up first on Google? Usually one or two new customers cover the cost. I can also split the payment so it's easier on your cash flow. Would that help?",
+    },
+    {
+      quando: '"I\'ll think about it" (vou pensar)',
+      texto:
+        "Of course, it's an important decision. Just so I can help: is it the price, the timing, or whether it will actually bring you customers?",
+    },
+    {
+      quando: '"We don\'t need a website" / "Facebook is enough"',
+      texto:
+        "That's fair, a lot of businesses do well with Facebook. The thing is, many people check Google before they call, and a website makes you look more trustworthy than a social page. It also works for you 24/7. Happy to show you a quick example, no pressure at all.",
+    },
+    {
+      quando: "Fechamento: pagamento",
+      texto:
+        "Perfect! I'll send you the details now. I take 50% upfront to get started and the rest when the site is live. You can pay by bank transfer, I'll send you my UK account details.",
+    },
+    {
+      quando: "Não respondeu (2 dias depois)",
+      texto: "Hi, just checking you saw my message. If now isn't a good time, no worries at all 🙂",
+    },
   ],
 };

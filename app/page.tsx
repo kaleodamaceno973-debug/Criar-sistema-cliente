@@ -135,7 +135,7 @@ export default function Pagina() {
   return (
     <main>
       <h1>Caçador de Clientes</h1>
-      <p className="sub">Empresas do Brasil, Portugal e Espanha com WhatsApp e Instagram que ainda não têm site.</p>
+      <p className="sub">Empresas do Brasil, Portugal, Espanha e Reino Unido com WhatsApp e Instagram que ainda não têm site.</p>
       <p className="sub"><a className="link" href="/disparo">📤 Já tem um CSV? Disparar mensagens para a lista →</a></p>
 
       <form className="painel" onSubmit={buscar}>
