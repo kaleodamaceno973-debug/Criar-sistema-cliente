@@ -160,7 +160,7 @@ function frases(pais: CodigoPais, n: string, a: number): Frases {
 }
 
 export function observacao(l: Lead): string {
-  const n = l.nota !== null ? l.nota.toFixed(1).replace(".", ",") : "";
+  const n = l.nota === null ? "" : l.pais === "GB" ? l.nota.toFixed(1) : l.nota.toFixed(1).replace(".", ",");
   const notaBoa = l.nota !== null && l.nota >= 4.5 && l.avaliacoes >= 15;
   const f = frases(l.pais, n, l.avaliacoes);
   if (l.instagram && notaBoa) return escolher(f.instaNota, l.id);
