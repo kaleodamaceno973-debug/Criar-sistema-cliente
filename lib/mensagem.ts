@@ -43,23 +43,12 @@ Mas notei que vocês ainda não têm site, e quem pesquisa "{nicho} em {cidade}"
 
 Olá, tudo bem? Só uma dúvida: {nome} tem site ou está só no Instagram?`,
 
-  ES: `{saudacao}, ¿qué tal? He buscado "{nicho} en {cidade}" en Google y no aparecéis, solo la competencia. Quien necesita algo lo busca en Google y se queda con el primero que encuentra.
+  // Espanha: só descobre quem decide. A oferta vem depois, nas respostas prontas.
+  ES: `¡Hola! ¿Qué tal?
 
-Soy {meunome}. Hago páginas web que os ponen en esa búsqueda. ¿Te enseño cómo quedaría la vuestra?
+¿Podrías decirme quién es la persona encargada del negocio o de decidir sobre su página web y su presencia en internet?
 
----
-
-¡{saudacao}! Soy {meunome}. Me dedico a crear páginas web.
-
-He visto que todavía no tenéis web, y hoy quien busca "{nicho} en {cidade}" en Google acaba yendo a la competencia. Con un cliente más ya se paga la web.
-
-¿Quieres ver cómo quedaría la vuestra? Sin compromiso.
-
----
-
-{saudacao}, ¿qué tal? {observacao}
-
-Pero he visto que todavía no tenéis web, y quien busca "{nicho} en {cidade}" en Google acaba en la competencia. Soy {meunome}. Hago webs para negocios como el vuestro. ¿Te mando un ejemplo de cómo quedaría?`,
+¡Muchas gracias!`,
 
   // Reino Unido: só descobre quem decide. A oferta vem depois, nas respostas prontas.
   GB: `Hi! Hope you're doing well.
@@ -195,4 +184,17 @@ export function preencher(texto: string, l: Lead, nicho: string, meuNome: string
 
 export function montarMensagem(modelo: string, l: Lead, nicho: string, meuNome: string): string {
   return preencher(versao(modelo, l.id), l, nicho, meuNome);
+}
+
+// Mensagens editadas na versão anterior: mantém tudo menos a da Espanha,
+// que mudou de abordagem.
+export function semEspanhaAntiga(json: string | null): string | null {
+  if (!json) return null;
+  try {
+    const m = JSON.parse(json);
+    delete m.ES;
+    return JSON.stringify(m);
+  } catch {
+    return null;
+  }
 }

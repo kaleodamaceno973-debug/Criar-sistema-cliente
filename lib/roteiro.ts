@@ -101,6 +101,20 @@ export const ROTEIRO: Record<CodigoPais, Resposta[]> = {
   ],
   ES: [
     {
+      quando: "Disse que é o dono / que é ele(a) quem decide",
+      texto:
+        '¡Genial, gracias por responder! Me dedico a crear páginas web para negocios como el vuestro. Hoy, cuando alguien busca "{nicho} en {cidade}" en Google, los que tienen una web profesional son los que se llevan las llamadas. Me encantaría enseñarte cómo quedaría la vuestra, sin ningún compromiso. ¿Te parece bien?',
+    },
+    {
+      quando: "Passou o contato de outra pessoa",
+      texto: "¡Muchas gracias, te lo agradezco! Le escribo entonces. ¡Que tengas un buen día!",
+    },
+    {
+      quando: "Perguntou do que se trata / quem é você",
+      texto:
+        "¡Claro! Diseño páginas web para pequeños negocios. He visto que todavía no tenéis web, y eso suele hacer que se pierdan clientes que buscan en Google antes de llamar a nadie. Puedo prepararte una vista previa de cómo quedaría la vuestra, sin compromiso. ¿Te gustaría verla?",
+    },
+    {
       quando: "Disse que só tem Instagram",
       texto:
         'Entiendo. ¿Y cuando alguien busca "{nicho} en {cidade}" en Google, os encuentra? Normalmente quien no aparece pierde clientes con quien tiene web, sin darse cuenta. Ayudo a negocios como el vuestro a resolver justo eso. ¿Te enseño cómo quedaría?',

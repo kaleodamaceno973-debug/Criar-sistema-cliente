@@ -3,7 +3,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { PAISES, type CodigoPais } from "@/lib/locais";
 import type { Lead } from "@/lib/filtro";
-import { MENSAGENS_PADRAO, montarMensagem, preencher } from "@/lib/mensagem";
+import { semEspanhaAntiga, MENSAGENS_PADRAO, montarMensagem, preencher } from "@/lib/mensagem";
 import { ROTEIRO } from "@/lib/roteiro";
 
 type Abrangencia = "pais" | "regiao" | "cidade";
@@ -48,14 +48,14 @@ export default function Pagina() {
 
   // Guarda a mensagem editada e o seu nome no navegador
   useEffect(() => {
-    const salvas = localStorage.getItem("mensagens_v3");
+    const salvas = localStorage.getItem("mensagens_v4") ?? semEspanhaAntiga(localStorage.getItem("mensagens_v3"));
     if (salvas) setMensagens({ ...MENSAGENS_PADRAO, ...JSON.parse(salvas) });
     setMeuNome(localStorage.getItem("meuNome") ?? "");
   }, []);
   function editarMensagem(texto: string) {
     const novas = { ...mensagens, [codigoPais]: texto };
     setMensagens(novas);
-    localStorage.setItem("mensagens_v3", JSON.stringify(novas));
+    localStorage.setItem("mensagens_v4", JSON.stringify(novas));
   }
   function editarMeuNome(nome: string) {
     setMeuNome(nome);

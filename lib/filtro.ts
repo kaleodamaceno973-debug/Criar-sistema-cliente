@@ -40,6 +40,15 @@ const NAO_E_SITE = [
   "taplink.cc",
   "bit.ly",
   "wa.link",
+  // páginas de agendamento (comuns em salões e estética)
+  "booksy.com",
+  "fresha.com",
+  "treatwell.es",
+  "treatwell.co.uk",
+  "treatwell.pt",
+  "treatwell.com",
+  "setmore.com",
+  "calendly.com",
 ];
 
 function dominio(url: string): string {

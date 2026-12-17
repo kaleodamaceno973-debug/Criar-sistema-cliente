@@ -3,7 +3,7 @@
 import { useEffect, useMemo, useState } from "react";
 import type { Lead } from "@/lib/filtro";
 import { cidadeDoEndereco } from "@/lib/filtro";
-import { MENSAGENS_PADRAO, montarMensagem } from "@/lib/mensagem";
+import { semEspanhaAntiga, MENSAGENS_PADRAO, montarMensagem } from "@/lib/mensagem";
 
 // Página para mandar a primeira mensagem a todos os leads de um CSV,
 // um por um, marcando quem já foi chamado. Tudo fica salvo no navegador.
@@ -107,7 +107,7 @@ export default function Disparo() {
     try {
       setLeads(JSON.parse(localStorage.getItem(CHAVE_LEADS) ?? "[]"));
       setStatus(JSON.parse(localStorage.getItem(CHAVE_STATUS) ?? "{}"));
-      const salvas = localStorage.getItem("mensagens_v3");
+      const salvas = localStorage.getItem("mensagens_v4") ?? semEspanhaAntiga(localStorage.getItem("mensagens_v3"));
       if (salvas) setMensagens({ ...MENSAGENS_PADRAO, ...JSON.parse(salvas) });
       const h = JSON.parse(localStorage.getItem(CHAVE_HOJE) ?? "null");
       if (h && h.dia === hojeStr()) setHoje(h.n);
