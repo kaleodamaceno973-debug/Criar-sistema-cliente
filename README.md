@@ -38,3 +38,12 @@ py scripts/scrape.py "padarias em Campinas SP" --city "Campinas, SP" --lang pt -
 - `--no-website`: só quem não tem site próprio (Instagram, Linktree, wa.me etc. não contam)
 - `--has-phone`: só quem tem telefone; `--whatsapp`: só quem tem celular
 - `--out`: nome do CSV (padrão: `leads-<busca>.csv`)
+
+## Links do WhatsApp com mensagem pronta (scripts/links_whatsapp.py)
+Para cada loja de um CSV, troca `[NOME DA LOJA]`, `[LINK DO SITE]`, `[SEU NOME]`, `[SUA CIDADE]` e `[VALOR]` na mensagem modelo e monta o link `https://wa.me/55DDDNUMERO?text=...`. Não envia nada: grava uma planilha nova com nome da loja, telefone, link do site e link do WhatsApp para você clicar.
+
+```
+py scripts/links_whatsapp.py leads.csv --mensagem mensagem.txt --site "https://meusite.com/{slug}" --nome "Seu Nome" --cidade "Sua Cidade" --valor "300"
+```
+
+O link do site vem de uma coluna "Link do site" do CSV ou do modelo `--site` (`{slug}` = nome da loja sem acento, com hífens). Telefones fixos ficam marcados na coluna "Observação".
