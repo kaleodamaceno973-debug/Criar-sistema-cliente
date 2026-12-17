@@ -24,3 +24,17 @@ Rodar localmente:
 npm install
 npm run dev
 ```
+
+## Busca pelo terminal (scripts/scrape.py)
+Faz a mesma consulta ao Google Maps sem abrir o site e salva um CSV que pode ser carregado na página `/disparo`. Só usa Python 3.9+ (sem instalar nada). A chave vem da variável `GOOGLE_PLACES_API_KEY` ou do arquivo `.env.local`.
+
+```
+py scripts/scrape.py "padarias em Campinas SP" --city "Campinas, SP" --lang pt --country br --depth 5 --no-website --has-phone
+```
+
+- `--city`: mantém só empresas com essa cidade (e UF) no endereço
+- `--lang` / `--country`: idioma e país (`br`, `pt`, `es`, `gb`)
+- `--depth`: páginas de 20 resultados; o Google entrega no máximo 3 (60 empresas)
+- `--no-website`: só quem não tem site próprio (Instagram, Linktree, wa.me etc. não contam)
+- `--has-phone`: só quem tem telefone; `--whatsapp`: só quem tem celular
+- `--out`: nome do CSV (padrão: `leads-<busca>.csv`)
