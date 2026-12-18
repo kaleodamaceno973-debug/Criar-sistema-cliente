@@ -199,7 +199,7 @@ export default function Disparo() {
         </div>
         <span className="ajuda">
           A mensagem usada é a mesma da página de busca (se você editou lá, vale aqui também). Os contatos ficam em ordem de
-          quem tem mais avaliações no Google.
+          chance de fechar: 🔥 cidade pequena, nota alta e muitas avaliações primeiro.
         </span>
         {aviso && <span className="status">{aviso}</span>}
       </div>
