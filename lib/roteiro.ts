@@ -9,6 +9,20 @@ export type Resposta = { quando: string; texto: string };
 export const ROTEIRO: Record<CodigoPais, Resposta[]> = {
   BR: [
     {
+      quando: "Disse que é o dono / que é ele(a) quem decide",
+      texto:
+        'Que ótimo, obrigado por responder! Eu trabalho com criação de sites para negócios como o de vocês. Hoje, quando alguém pesquisa "{nicho} em {cidade}" no Google, quem tem um site profissional é quem recebe as ligações e os orçamentos. Posso te mostrar como ficaria o site de vocês, sem compromisso nenhum?',
+    },
+    {
+      quando: "Passou o contato de outra pessoa",
+      texto: "Muito obrigado, ajudou bastante! Vou falar com ele(a) então. Tenha um ótimo dia!",
+    },
+    {
+      quando: "Perguntou do que se trata / quem é você",
+      texto:
+        "Claro! Eu sou o {meunome} e crio sites para pequenos negócios. Vi que vocês ainda não têm site, e isso costuma fazer perder clientes que pesquisam no Google antes de chamar alguém. Posso preparar uma prévia de como ficaria o de vocês, sem compromisso. Quer ver?",
+    },
+    {
       quando: "Disse que só tem Instagram",
       texto:
         'Entendi. E quando alguém pesquisa "{nicho} em {cidade}" no Google, aparece alguma coisa de vocês? Porque normalmente quem não aparece acaba perdendo cliente pra quem tem site, sem nem saber. Eu ajudo negócios como o de vocês a resolver exatamente isso. Posso te mostrar como ficaria?',

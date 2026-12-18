@@ -15,23 +15,13 @@ import type { Lead } from "./filtro";
 export const SEPARADOR = /\n\s*---\s*\n/;
 
 export const MENSAGENS_PADRAO: Record<CodigoPais, string> = {
-  BR: `{saudacao}, tudo bem? Pesquisei "{nicho} em {cidade}" no Google e vocês não aparecem, só a concorrência. Quem precisa pesquisa no Google e fecha com quem acha primeiro.
+  // Brasil: mesma estratégia da Espanha. Só descobre quem decide; a oferta vem
+  // depois, nas respostas prontas.
+  BR: `{saudacao}, tudo bem?
 
-Eu sou o {meunome}. Faço criação de sites que colocam vocês nessa pesquisa. Posso te mostrar como ficaria o de vocês?
+Por gentileza, poderia me informar quem é o responsável pela empresa ou pelas decisões sobre o site e a presença dela na internet?
 
----
-
-{saudacao}! Sou o {meunome}. Faço criação de sites.
-
-Vi que vocês ainda não têm site, e hoje quem pesquisa "{nicho} em {cidade}" no Google acaba fechando com a concorrência. Um cliente a mais já paga o site.
-
-Quer ver como ficaria o de vocês? Sem compromisso.
-
----
-
-{saudacao}, tudo bem? {observacao}
-
-Mas notei que vocês ainda não têm site, e quem pesquisa "{nicho} em {cidade}" no Google acaba indo pra concorrência. Eu sou o {meunome}. Crio sites pra negócios como o de vocês. Posso te mandar um exemplo de como ficaria?`,
+Desde já, agradeço!`,
 
   PT: `{saudacao}, tudo bem? Uma pergunta rápida: têm site ou trabalham só pelo Instagram?
 
@@ -186,13 +176,14 @@ export function montarMensagem(modelo: string, l: Lead, nicho: string, meuNome: 
   return preencher(versao(modelo, l.id), l, nicho, meuNome);
 }
 
-// Mensagens editadas na versão anterior: mantém tudo menos a da Espanha,
-// que mudou de abordagem.
+// Mensagens editadas na versão anterior: mantém tudo menos as do Brasil e da
+// Espanha, que mudaram para a abordagem de perguntar quem é o responsável.
 export function semEspanhaAntiga(json: string | null): string | null {
   if (!json) return null;
   try {
     const m = JSON.parse(json);
     delete m.ES;
+    delete m.BR;
     return JSON.stringify(m);
   } catch {
     return null;
@@ -202,11 +193,7 @@ export function semEspanhaAntiga(json: string | null): string | null {
 // Primeira abordagem do disparo: só pergunta quem é o responsável (o gerente/dono)
 // pelo negócio e pelo site. Curta e sem dizer que a empresa "não aparece".
 export const ABORDAGEM_GERENTE: Record<CodigoPais, string> = {
-  BR: `Olá! Tudo bem?
-
-Você poderia me dizer quem é a pessoa responsável pelo negócio ou por decidir sobre o site e a presença na internet?
-
-Muito obrigado!`,
+  BR: MENSAGENS_PADRAO.BR,
   PT: `Olá! Tudo bem?
 
 Poderia dizer-me quem é a pessoa responsável pelo negócio ou por decidir sobre o site e a presença online?
