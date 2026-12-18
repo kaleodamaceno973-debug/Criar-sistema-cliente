@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useState } from "react";
 import type { Lead } from "@/lib/filtro";
 import { cidadeDoEndereco } from "@/lib/filtro";
+import { chanceDeFechar, ordenarPorChance } from "@/lib/chance";
 import { semEspanhaAntiga, MENSAGENS_PADRAO, montarMensagem } from "@/lib/mensagem";
 
 // Página para mandar a primeira mensagem a todos os leads de um CSV,
@@ -88,7 +89,7 @@ function csvParaLeads(texto: string): Lead[] {
       pais,
     });
   }
-  return leads.sort((a, b) => b.avaliacoes - a.avaliacoes);
+  return ordenarPorChance(leads);
 }
 
 const hojeStr = () => new Date().toLocaleDateString("pt-BR");
@@ -168,7 +169,7 @@ export default function Disparo() {
     for (const l of leads) c[st(l)]++;
     return c;
   }, [leads, status]); // eslint-disable-line react-hooks/exhaustive-deps
-  const visiveis = leads.filter((l) => filtro === "todos" || st(l) === filtro);
+  const visiveis = ordenarPorChance(leads.filter((l) => filtro === "todos" || st(l) === filtro));
   const proximo = leads.find((l) => st(l) === "pendente");
   const feitos = contagem.enviado + contagem.respondeu;
 
@@ -246,6 +247,15 @@ export default function Disparo() {
             {visiveis.map((l) => (
               <div className="lead" key={l.id}>
                 <div>
+                  {(() => {
+                    const ch = chanceDeFechar(l);
+                    return (
+                      <div className={`chance ${ch.nivel}`}>
+                        {ch.nivel === "alta" ? "🔥 Alta chance" : ch.nivel === "boa" ? "👍 Boa chance" : "Chance baixa"} · {ch.pontos}/100
+                        {ch.motivos.length > 0 && <span> — {ch.motivos.join(", ")}</span>}
+                      </div>
+                    );
+                  })()}
                   <h3>{l.nome}</h3>
                   <div className="meta">
                     <span>{l.cidade || l.endereco}</span>

@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { PAISES, type CodigoPais } from "@/lib/locais";
 import type { Lead } from "@/lib/filtro";
+import { chanceDeFechar, ordenarPorChance } from "@/lib/chance";
 import { semEspanhaAntiga, MENSAGENS_PADRAO, montarMensagem, preencher } from "@/lib/mensagem";
 import { ROTEIRO } from "@/lib/roteiro";
 
@@ -18,10 +19,10 @@ function locaisDaBusca(codigo: CodigoPais, abr: Abrangencia, regiaoId: string, c
 }
 
 function baixarCsv(leads: Lead[]) {
-  const cab = ["Nome", "Categoria", "Telefone", "WhatsApp", "Instagram", "Nota", "Avaliações", "Endereço", "Google Maps"];
+  const cab = ["Nome", "Categoria", "Telefone", "WhatsApp", "Instagram", "Nota", "Avaliações", "Endereço", "Google Maps", "Chance de fechar"];
   const esc = (v: string | number | null) => `"${String(v ?? "").replace(/"/g, '""')}"`;
   const linhas = leads.map((l) =>
-    [l.nome, l.categoria, l.telefone, `https://wa.me/${l.whatsapp}`, l.instagram, l.nota, l.avaliacoes, l.endereco, l.mapa]
+    [l.nome, l.categoria, l.telefone, `https://wa.me/${l.whatsapp}`, l.instagram, l.nota, l.avaliacoes, l.endereco, l.mapa, `${chanceDeFechar(l).pontos}/100`]
       .map(esc)
       .join(";")
   );
@@ -71,7 +72,8 @@ export default function Pagina() {
     setRegiaoId(PAISES[c].regioes[0].id);
     setCidade("");
   }
-  const [soInstaConfirmado, setSoInstaConfirmado] = useState(true);
+  const [soInstaConfirmado, setSoInstaConfirmado] = useState(false);
+  const [soMelhores, setSoMelhores] = useState(false);
 
   const [leads, setLeads] = useState<Lead[]>([]);
   const [analisadas, setAnalisadas] = useState(0);
@@ -119,10 +121,14 @@ export default function Pagina() {
   }
 
   const visiveis = useMemo(
-    () => (soInstaConfirmado ? leads.filter((l) => l.instagram) : leads),
-    [leads, soInstaConfirmado]
+    () =>
+      ordenarPorChance(leads).filter(
+        (l) => (!soInstaConfirmado || l.instagram) && (!soMelhores || chanceDeFechar(l).nivel === "alta")
+      ),
+    [leads, soInstaConfirmado, soMelhores]
   );
   const comInsta = leads.filter((l) => l.instagram).length;
+  const altaChance = leads.filter((l) => chanceDeFechar(l).nivel === "alta").length;
 
   function linkWhatsapp(l: Lead) {
     return `https://wa.me/${l.whatsapp}?text=${encodeURIComponent(montarMensagem(mensagem, l, nichoBuscado, meuNome))}`;
@@ -225,9 +231,13 @@ export default function Pagina() {
       {(leads.length > 0 || analisadas > 0) && (
         <div className="resumo">
           <span className="status">
-            {analisadas} empresas analisadas · {leads.length} sem site com WhatsApp · {comInsta} com Instagram confirmado
+            {analisadas} empresas analisadas · {leads.length} sem site com WhatsApp · {comInsta} com Instagram confirmado · <b>{altaChance} com alta chance de fechar</b>
           </span>
           <div className="acoes">
+            <label className="check">
+              <input type="checkbox" checked={soMelhores} onChange={(e) => setSoMelhores(e.target.checked)} />
+              Só os melhores (alta chance)
+            </label>
             <label className="check">
               <input type="checkbox" checked={soInstaConfirmado} onChange={(e) => setSoInstaConfirmado(e.target.checked)} />
               Só Instagram confirmado
@@ -240,9 +250,15 @@ export default function Pagina() {
       )}
 
       <div className="lista">
-        {visiveis.map((l) => (
-          <article className="lead" key={l.id}>
+        {visiveis.map((l) => {
+          const ch = chanceDeFechar(l);
+          return (
+          <article className={`lead chance-${ch.nivel}`} key={l.id}>
             <div>
+              <div className={`chance ${ch.nivel}`}>
+                {ch.nivel === "alta" ? "🔥 Alta chance" : ch.nivel === "boa" ? "👍 Boa chance" : "Chance baixa"} de fechar · {ch.pontos}/100
+                {ch.motivos.length > 0 && <span> — {ch.motivos.join(", ")}</span>}
+              </div>
               <h3>{l.nome}</h3>
               <div className="meta">
                 <span>{l.categoria}</span>
@@ -298,11 +314,12 @@ export default function Pagina() {
               </ul>
             </details>
           </article>
-        ))}
+          );
+        })}
         {!buscando && analisadas > 0 && visiveis.length === 0 && (
           <p className="vazio">
             Nenhum lead encontrado com esses filtros.
-            {soInstaConfirmado && leads.length > 0 && " Desmarque “Só Instagram confirmado” para ver as empresas a verificar."}
+            {(soInstaConfirmado || soMelhores) && leads.length > 0 && " Desmarque os filtros acima para ver todas as empresas."}
           </p>
         )}
       </div>
