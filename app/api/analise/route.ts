@@ -39,6 +39,20 @@ export async function GET(req: Request) {
     return NextResponse.json(await r.json(), { status: r.status });
   }
 
+  // Detalhe de uma empresa (fotos), quando a busca não traz as fotos
+  const detalhe = url.searchParams.get("detalhe");
+  if (detalhe) {
+    if (!/^[\w-]+$/.test(detalhe)) return NextResponse.json({ erro: "id inválido" }, { status: 400 });
+    const r = await fetch(`https://places.googleapis.com/v1/places/${detalhe}`, {
+      headers: { "X-Goog-Api-Key": chave, "X-Goog-FieldMask": "id,displayName,photos" },
+    });
+    const d = await r.json();
+    return NextResponse.json(
+      { nome: d.displayName?.text, fotos: (d.photos ?? []).map((f: { name: string; widthPx: number; heightPx: number }) => ({ name: f.name, w: f.widthPx, h: f.heightPx })), erro: d.error },
+      { status: r.status }
+    );
+  }
+
   const nicho = url.searchParams.get("nicho")?.trim();
   const cidade = url.searchParams.get("cidade")?.trim();
   const codigo = (url.searchParams.get("pais") ?? "ES") as CodigoPais;
@@ -66,6 +80,7 @@ export async function GET(req: Request) {
       analisadas++;
       const lead = avaliarLugar(p, pais.codigo);
       empresas.push({
+        id: p.id,
         nome: p.displayName?.text,
         categoria: p.primaryTypeDisplayName?.text,
         cidade: lead?.cidade ?? "",
