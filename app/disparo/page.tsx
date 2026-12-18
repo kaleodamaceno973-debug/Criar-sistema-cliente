@@ -3,8 +3,11 @@
 import { useEffect, useMemo, useState } from "react";
 import type { Lead } from "@/lib/filtro";
 import { cidadeDoEndereco } from "@/lib/filtro";
-import { chanceDeFechar, ordenarPorChance } from "@/lib/chance";
-import { semEspanhaAntiga, MENSAGENS_PADRAO, montarMensagem } from "@/lib/mensagem";
+import { chanceDeFechar, ordenarPorChance, porteDaCidade } from "@/lib/chance";
+
+// Os que valem a pena: alta chance de fechar e numa cidade pequena.
+const eMelhor = (l: Lead) => chanceDeFechar(l).nivel === "alta" && porteDaCidade(l.cidade, l.pais) === "pequena";
+import { ABORDAGEM_GERENTE, montarMensagem } from "@/lib/mensagem";
 
 // Página para mandar a primeira mensagem a todos os leads de um CSV,
 // um por um, marcando quem já foi chamado. Tudo fica salvo no navegador.
@@ -99,7 +102,7 @@ export default function Disparo() {
   const [status, setStatus] = useState<Record<string, Status>>({});
   const [nicho, setNicho] = useState("harmonização facial");
   const [meuNome, setMeuNome] = useState("");
-  const [mensagens, setMensagens] = useState(MENSAGENS_PADRAO);
+  const [soMelhores, setSoMelhores] = useState(true);
   const [filtro, setFiltro] = useState<Filtro>("pendente");
   const [hoje, setHoje] = useState(0);
   const [aviso, setAviso] = useState("");
@@ -108,8 +111,6 @@ export default function Disparo() {
     try {
       setLeads(JSON.parse(localStorage.getItem(CHAVE_LEADS) ?? "[]"));
       setStatus(JSON.parse(localStorage.getItem(CHAVE_STATUS) ?? "{}"));
-      const salvas = localStorage.getItem("mensagens_v4") ?? semEspanhaAntiga(localStorage.getItem("mensagens_v3"));
-      if (salvas) setMensagens({ ...MENSAGENS_PADRAO, ...JSON.parse(salvas) });
       const h = JSON.parse(localStorage.getItem(CHAVE_HOJE) ?? "null");
       if (h && h.dia === hojeStr()) setHoje(h.n);
     } catch {}
@@ -133,7 +134,7 @@ export default function Disparo() {
     }
     // Junta com a lista que já existe, sem repetir quem já estava
     const ids = new Set(leads.map((l) => l.id));
-    const juntos = [...leads, ...novos.filter((l) => !ids.has(l.id))].sort((a, b) => b.avaliacoes - a.avaliacoes);
+    const juntos = [...leads, ...novos.filter((l) => !ids.has(l.id))]; 
     setLeads(juntos);
     localStorage.setItem(CHAVE_LEADS, JSON.stringify(juntos));
     setAviso(`${juntos.length - leads.length} contatos novos carregados (${novos.length - (juntos.length - leads.length)} já estavam na lista).`);
@@ -149,7 +150,7 @@ export default function Disparo() {
   }
 
   function link(l: Lead) {
-    const texto = montarMensagem(mensagens[l.pais], l, nicho, meuNome);
+    const texto = montarMensagem(ABORDAGEM_GERENTE[l.pais], l, nicho, meuNome);
     return `https://wa.me/${l.whatsapp}?text=${encodeURIComponent(texto)}`;
   }
 
@@ -164,13 +165,15 @@ export default function Disparo() {
   }
 
   const st = (l: Lead): Status => status[l.id] ?? "pendente";
+  const base = soMelhores ? leads.filter(eMelhor) : leads;
+  const melhores = leads.filter(eMelhor).length;
   const contagem = useMemo(() => {
     const c = { pendente: 0, enviado: 0, respondeu: 0 };
-    for (const l of leads) c[st(l)]++;
+    for (const l of base) c[st(l)]++;
     return c;
-  }, [leads, status]); // eslint-disable-line react-hooks/exhaustive-deps
-  const visiveis = ordenarPorChance(leads.filter((l) => filtro === "todos" || st(l) === filtro));
-  const proximo = leads.find((l) => st(l) === "pendente");
+  }, [base, status]); // eslint-disable-line react-hooks/exhaustive-deps
+  const visiveis = ordenarPorChance(base.filter((l) => filtro === "todos" || st(l) === filtro));
+  const proximo = ordenarPorChance(base).find((l) => st(l) === "pendente");
   const feitos = contagem.enviado + contagem.respondeu;
 
   return (
@@ -197,20 +200,31 @@ export default function Disparo() {
             <input value={meuNome} placeholder="ex.: Kaleo" onChange={(e) => { setMeuNome(e.target.value); localStorage.setItem("meuNome", e.target.value); }} />
           </label>
         </div>
+        <label className="check">
+          <input type="checkbox" checked={soMelhores} onChange={(e) => setSoMelhores(e.target.checked)} />
+          Só os melhores: 🔥 alta chance de fechar e em cidade pequena
+          {leads.length > 0 && ` (${melhores} de ${leads.length})`}
+        </label>
         <span className="ajuda">
-          A mensagem usada é a mesma da página de busca (se você editou lá, vale aqui também). Os contatos ficam em ordem de
-          chance de fechar: 🔥 cidade pequena, nota alta e muitas avaliações primeiro.
+          Abordagem pronta: a primeira mensagem só pergunta quem é o responsável (o gerente ou dono) pelo negócio e pelo
+          site, no idioma do país do número. Os contatos ficam em ordem de chance de fechar.
         </span>
+        <details className="roteiro">
+          <summary>Ver a mensagem que vai ser enviada</summary>
+          {(["ES", "GB", "PT", "BR"] as const).map((p) => (
+            <pre key={p} className="mensagem-previa">{ABORDAGEM_GERENTE[p]}</pre>
+          ))}
+        </details>
         {aviso && <span className="status">{aviso}</span>}
       </div>
 
       {leads.length > 0 && (
         <>
           <div className="painel">
-            <div className="barra"><div style={{ width: `${(feitos / leads.length) * 100}%` }} /></div>
+            <div className="barra"><div style={{ width: `${(feitos / Math.max(base.length, 1)) * 100}%` }} /></div>
             <div className="resumo" style={{ margin: 0 }}>
               <span>
-                <strong>{feitos}</strong> de {leads.length} chamados · {contagem.respondeu} responderam · {hoje} hoje
+                <strong>{feitos}</strong> de {base.length} chamados · {contagem.respondeu} responderam · {hoje} hoje
               </span>
               {proximo ? (
                 <button className="botao wpp" onClick={() => enviar(proximo)}>
@@ -235,7 +249,7 @@ export default function Disparo() {
               {(["pendente", "enviado", "respondeu", "todos"] as Filtro[]).map((f) => (
                 <button key={f} type="button" className={`pais${filtro === f ? " ativo" : ""}`} onClick={() => setFiltro(f)}>
                   {{ pendente: "Falta chamar", enviado: "Chamados", respondeu: "Responderam", todos: "Todos" }[f]} (
-                  {f === "todos" ? leads.length : contagem[f]})
+                  {f === "todos" ? base.length : contagem[f]})
                 </button>
               ))}
             </div>
@@ -243,7 +257,11 @@ export default function Disparo() {
           </div>
 
           <div className="lista">
-            {visiveis.length === 0 && <p className="vazio">Nada aqui.</p>}
+            {visiveis.length === 0 && (
+              <p className="vazio">
+                Nada aqui.{soMelhores && leads.length > melhores && " Desmarque “Só os melhores” lá em cima para ver todos os contatos."}
+              </p>
+            )}
             {visiveis.map((l) => (
               <div className="lead" key={l.id}>
                 <div>

@@ -198,3 +198,20 @@ export function semEspanhaAntiga(json: string | null): string | null {
     return null;
   }
 }
+
+// Primeira abordagem do disparo: só pergunta quem é o responsável (o gerente/dono)
+// pelo negócio e pelo site. Curta e sem dizer que a empresa "não aparece".
+export const ABORDAGEM_GERENTE: Record<CodigoPais, string> = {
+  BR: `Olá! Tudo bem?
+
+Você poderia me dizer quem é a pessoa responsável pelo negócio ou por decidir sobre o site e a presença na internet?
+
+Muito obrigado!`,
+  PT: `Olá! Tudo bem?
+
+Poderia dizer-me quem é a pessoa responsável pelo negócio ou por decidir sobre o site e a presença online?
+
+Muito obrigado!`,
+  ES: MENSAGENS_PADRAO.ES,
+  GB: MENSAGENS_PADRAO.GB,
+};

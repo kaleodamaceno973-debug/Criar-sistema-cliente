@@ -101,3 +101,4 @@ textarea.mensagem { min-height: 340px; line-height: 1.45; }
 .chance.alta { background: #ffe9d6; color: #a03d00; }
 .chance.boa { background: #e3f6ec; color: var(--green); }
 .lead.chance-alta { border-color: #f5a25d; box-shadow: 0 0 0 1px #f5a25d inset; }
+.mensagem-previa { white-space: pre-wrap; font-family: inherit; font-size: 14px; background: #f6f8fa; border-radius: 8px; padding: 10px; margin: 8px 0 0; }
