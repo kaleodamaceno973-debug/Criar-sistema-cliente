@@ -8,6 +8,7 @@ import { chanceDeFechar, ordenarPorChance, porteDaCidade } from "@/lib/chance";
 // Os que valem a pena: alta chance de fechar e numa cidade pequena.
 const eMelhor = (l: Lead) => chanceDeFechar(l).nivel === "alta" && porteDaCidade(l.cidade, l.pais) === "pequena";
 import { ABORDAGEM_GERENTE, montarMensagem } from "@/lib/mensagem";
+import { LINHA_DEMO, linkDemo, linkDirect } from "@/lib/demo";
 
 // Página para mandar a primeira mensagem a todos os leads de um CSV,
 // um por um, marcando quem já foi chamado. Tudo fica salvo no navegador.
@@ -55,7 +56,7 @@ function csvParaLeads(texto: string): Lead[] {
   const col = (nome: string) => cab.findIndex((c) => norm(c) === nome);
   const iNome = col("nome"), iCat = col("categoria"), iTel = col("telefone"), iWpp = col("whatsapp");
   const iInsta = col("instagram"), iNota = col("nota"), iAval = col("avaliacoes"), iEnd = col("endereco");
-  const iMapa = col("google maps");
+  const iMapa = col("google maps"), iId = col("id google");
   const pega = (l: string[], i: number) => (i >= 0 ? (l[i] ?? "").trim() : "");
 
   const vistos = new Set<string>();
@@ -90,6 +91,7 @@ function csvParaLeads(texto: string): Lead[] {
       mapa: pega(l, iMapa),
       cidade: cidadeDoEndereco(endereco, pais),
       pais,
+      placeId: pega(l, iId) || undefined,
     });
   }
   return ordenarPorChance(leads);
@@ -152,6 +154,32 @@ export default function Disparo() {
   function link(l: Lead) {
     const texto = montarMensagem(ABORDAGEM_GERENTE[l.pais], l, nicho, meuNome);
     return `https://wa.me/${l.whatsapp}?text=${encodeURIComponent(texto)}`;
+  }
+
+  const [copiado, setCopiado] = useState("");
+  async function copiar(chave: string, texto: string) {
+    await navigator.clipboard.writeText(texto);
+    setCopiado(chave);
+    setTimeout(() => setCopiado((c) => (c === chave ? "" : c)), 2000);
+  }
+  const demo = (l: Lead) => linkDemo(l, nicho, meuNome, window.location.origin);
+  // Instagram: copia a mensagem (com o link do site demo) e abre o Direct.
+  async function mandarInstagram(l: Lead) {
+    const texto =
+      montarMensagem(ABORDAGEM_GERENTE[l.pais], l, nicho, meuNome) + "\n\n" + LINHA_DEMO[l.pais].replace("{link}", demo(l));
+    const cidade = l.cidade || l.endereco.split(",").slice(-2, -1)[0]?.trim() || "";
+    window.open(
+      linkDirect(l.instagram) ??
+        `https://www.google.com/search?q=${encodeURIComponent(`site:instagram.com "${l.nome}" ${cidade}`)}`,
+      "_blank"
+    );
+    await copiar(`insta-${l.id}`, texto);
+    if (!status[l.id]) {
+      mudarStatus(l.id, "enviado");
+      const n = hoje + 1;
+      setHoje(n);
+      localStorage.setItem(CHAVE_HOJE, JSON.stringify({ dia: hojeStr(), n }));
+    }
   }
 
   function enviar(l: Lead) {
@@ -290,9 +318,13 @@ export default function Disparo() {
                   <button className="botao wpp" onClick={() => enviar(l)}>
                     {st(l) === "pendente" ? "Chamar no WhatsApp" : "Abrir conversa de novo"}
                   </button>
-                  {l.instagram && (
-                    <a className="botao insta" href={l.instagram} target="_blank" rel="noreferrer">Ver Instagram</a>
-                  )}
+                  <button className="botao insta" onClick={() => mandarInstagram(l)}>
+                    {copiado === `insta-${l.id}` ? "Copiada! Cole no Direct" : l.instagram ? "Mandar no Instagram" : "Achar Instagram e mandar"}
+                  </button>
+                  <button className="botao secundario" onClick={() => window.open(demo(l), "_blank")}>🌐 Site demo</button>
+                  <button className="botao secundario" onClick={() => copiar(`demo-${l.id}`, demo(l))}>
+                    {copiado === `demo-${l.id}` ? "Link copiado!" : "Copiar link do demo"}
+                  </button>
                   {st(l) === "enviado" && (
                     <button className="botao secundario" onClick={() => mudarStatus(l.id, "respondeu")}>Marcar que respondeu</button>
                   )}

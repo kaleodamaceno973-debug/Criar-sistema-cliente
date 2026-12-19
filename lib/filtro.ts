@@ -17,6 +17,7 @@ export type Lead = {
   mapa: string;
   cidade: string;
   pais: CodigoPais;
+  placeId?: string; // ID do Google (para o link curto do site demo)
 };
 
 // Domínios que NÃO são um site próprio (rede social, link de bio, WhatsApp).
@@ -182,5 +183,6 @@ export function avaliarLugar(p: LugarGoogle, pais: CodigoPais = "BR"): Lead | nu
     mapa: p.googleMapsUri ?? "",
     cidade: cidadeDoEndereco(p.formattedAddress ?? "", pais),
     pais,
+    placeId: p.id,
   };
 }

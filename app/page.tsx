@@ -6,6 +6,7 @@ import type { Lead } from "@/lib/filtro";
 import { chanceDeFechar, ordenarPorChance } from "@/lib/chance";
 import { semEspanhaAntiga, MENSAGENS_PADRAO, montarMensagem, preencher } from "@/lib/mensagem";
 import { ROTEIRO } from "@/lib/roteiro";
+import { LINHA_DEMO, linkDemo, linkDirect } from "@/lib/demo";
 
 type Abrangencia = "pais" | "regiao" | "cidade";
 
@@ -19,10 +20,10 @@ function locaisDaBusca(codigo: CodigoPais, abr: Abrangencia, regiaoId: string, c
 }
 
 function baixarCsv(leads: Lead[]) {
-  const cab = ["Nome", "Categoria", "Telefone", "WhatsApp", "Instagram", "Nota", "Avaliações", "Endereço", "Google Maps", "Chance de fechar"];
+  const cab = ["Nome", "Categoria", "Telefone", "WhatsApp", "Instagram", "Nota", "Avaliações", "Endereço", "Google Maps", "Chance de fechar", "ID Google"];
   const esc = (v: string | number | null) => `"${String(v ?? "").replace(/"/g, '""')}"`;
   const linhas = leads.map((l) =>
-    [l.nome, l.categoria, l.telefone, `https://wa.me/${l.whatsapp}`, l.instagram, l.nota, l.avaliacoes, l.endereco, l.mapa, `${chanceDeFechar(l).pontos}/100`]
+    [l.nome, l.categoria, l.telefone, `https://wa.me/${l.whatsapp}`, l.instagram, l.nota, l.avaliacoes, l.endereco, l.mapa, `${chanceDeFechar(l).pontos}/100`, l.placeId ?? l.id]
       .map(esc)
       .join(";")
   );
@@ -132,6 +133,18 @@ export default function Pagina() {
 
   function linkWhatsapp(l: Lead) {
     return `https://wa.me/${l.whatsapp}?text=${encodeURIComponent(montarMensagem(mensagem, l, nichoBuscado, meuNome))}`;
+  }
+  function demo(l: Lead) {
+    return linkDemo(l, nichoBuscado, meuNome, window.location.origin);
+  }
+  // Instagram não deixa abrir o Direct com o texto pronto: copia a mensagem
+  // (com o link do site demo no fim) e abre o Direct da empresa para colar.
+  async function mandarInstagram(l: Lead) {
+    const texto =
+      montarMensagem(mensagens[l.pais], l, nichoBuscado, meuNome) + "\n\n" + LINHA_DEMO[l.pais].replace("{link}", demo(l));
+    const destino = linkDirect(l.instagram) ?? linkProcurarInsta(l);
+    window.open(destino, "_blank");
+    await copiar(`insta-${l.id}`, texto);
   }
   function linkProcurarInsta(l: Lead) {
     const cidadeLead = l.endereco.split(",").slice(-3, -2)[0]?.trim() ?? "";
@@ -278,15 +291,19 @@ export default function Pagina() {
               <a className="botao wpp" href={linkWhatsapp(l)} target="_blank" rel="noreferrer">
                 Chamar no WhatsApp
               </a>
-              {l.instagram ? (
-                <a className="botao insta" href={l.instagram} target="_blank" rel="noreferrer">
-                  Ver Instagram
-                </a>
-              ) : (
-                <a className="botao secundario" href={linkProcurarInsta(l)} target="_blank" rel="noreferrer">
-                  Procurar Instagram
-                </a>
-              )}
+              <button type="button" className="botao insta" onClick={() => mandarInstagram(l)}>
+                {copiado === `insta-${l.id}`
+                  ? "Mensagem copiada! Cole no Direct"
+                  : l.instagram
+                    ? "Mandar no Instagram"
+                    : "Achar Instagram e mandar"}
+              </button>
+              <button type="button" className="botao secundario" onClick={() => window.open(demo(l), "_blank")}>
+                🌐 Ver site demo
+              </button>
+              <button type="button" className="botao secundario" onClick={() => copiar(`demo-${l.id}`, demo(l))}>
+                {copiado === `demo-${l.id}` ? "Link copiado!" : "Copiar link do demo"}
+              </button>
               {l.mapa && (
                 <a className="botao secundario" href={l.mapa} target="_blank" rel="noreferrer">
                   Ver no Google Maps
