@@ -97,7 +97,7 @@ footer{padding:32px 0;font-size:14px;color:var(--mute)}
       <h1>Venda sites para os negócios da sua cidade, pelo WhatsApp, usando IA</h1>
       <p class="lead">Um guia passo a passo para quem está começando do zero: como achar quem precisa de site, criar o site com inteligência artificial e conversar até fechar, com todas as mensagens prontas.</p>
       <div class="preco">
-        <a class="btn" href="LINK_DO_CHECKOUT">Quero começar por R$ 27</a>
+        <a class="btn" href="#oferta" data-checkout>Quero começar por R$ 27</a>
         <small>E-book em PDF + planilha bônus<br>Acesso imediato · Garantia de 7 dias</small>
       </div>
     </div>
@@ -156,7 +156,7 @@ footer{padding:32px 0;font-size:14px;color:var(--mute)}
       <s>De R$ 47</s>
       <div class="v">R$ 27</div>
       <p style="margin:0">Preço de lançamento, pagamento único.</p>
-      <a class="btn" href="LINK_DO_CHECKOUT">Quero o guia agora</a>
+      <a class="btn" href="#oferta" data-checkout>Quero o guia agora</a>
       <small>Pix, cartão ou boleto. O acesso chega no seu e-mail logo após o pagamento.</small>
     </div>
   </div>
@@ -185,7 +185,7 @@ footer{padding:32px 0;font-size:14px;color:var(--mute)}
   <div class="w">
     <h2>As suas primeiras 20 mensagens podem sair hoje</h2>
     <p style="max-width:34em;margin:0 auto 28px">O método inteiro, os roteiros e a planilha, por menos do que custa uma pizza.</p>
-    <a class="btn" href="LINK_DO_CHECKOUT">Quero começar por R$ 27</a>
+    <a class="btn" href="#oferta" data-checkout>Quero começar por R$ 27</a>
   </div>
 </section>
 
@@ -193,6 +193,13 @@ footer{padding:32px 0;font-size:14px;color:var(--mute)}
 
 <script>
 {
+// Cole aqui o link de pagamento da Kiwify/Hotmart/Zuptos, entre as aspas:
+const CHECKOUT="";
+
+document.querySelectorAll('[data-checkout]').forEach(a=>{
+ if(CHECKOUT){a.href=CHECKOUT}
+ else if(a.closest('.caixa')){a.textContent='Vendas abrem em breve';a.removeAttribute('href');a.style.opacity='.6'}
+});
 const $=id=>document.getElementById(id);
 const esc=s=>s.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const li=a=>a.map(t=>`<li>${t}</li>`).join('');
