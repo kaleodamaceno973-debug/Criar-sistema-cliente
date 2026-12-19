@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Do Zero ao Primeiro Cliente</title>
+<meta name="claude:search" content="Página de vendas de um e-book em português que ensina a vender sites para negócios locais pelo WhatsApp usando inteligência artificial. Mostra o método em cinco passos, uma conversa de WhatsApp de exemplo, o conteúdo do guia, os bônus, o preço, a garantia e as perguntas frequentes. Visual preto, branco e cinza-concreto com destaque amarelo, no estilo de uma landing page de infoproduto.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#1a1a19);--ink:light-dark(#1a1a19,#f1f1ee);--mute:light-dark(#5c5c57,#b5b5ae);--plane:light-dark(#d8d8d4,#2a2a28);--y:#ffe600;--dark:#1a1a19}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.05;font-weight:600;margin:0 0 .5em}
+h1{font-size:clamp(36px,6vw,58px);letter-spacing:-.02em}
+h2{font-size:clamp(30px,4.4vw,46px);letter-spacing:-.015em}
+h3{font-size:20px;line-height:1.2}
+p{margin:0 0 1em}
+a{color:inherit}
+.w{max-width:1240px;margin:0 auto;padding:0 clamp(16px,4vw,40px)}
+section{padding:clamp(56px,9vw,110px) 0}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:0 28px;background:var(--y);color:var(--dark);font-weight:700;font-size:18px;text-decoration:none;border:2px solid var(--dark);transition:transform .15s}
+.btn:hover{transform:translateY(-2px)}
+.btn:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+nav{border-bottom:1px solid var(--plane)}
+nav .w{display:flex;justify-content:space-between;align-items:center;min-height:64px;gap:16px}
+nav b{font-weight:600}
+nav a{font-weight:600;text-decoration:none;border-bottom:2px solid var(--y)}
+.hero .w{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(32px,5vw,72px);align-items:center}
+.hero p.lead{font-size:20px;color:var(--mute);max-width:34em}
+.hero .preco{margin-top:28px;display:flex;flex-wrap:wrap;gap:16px;align-items:center}
+.hero small{color:var(--mute);font-size:14px}
+.cena{background:var(--plane);padding:clamp(20px,3vw,36px);position:relative}
+.livro{background:var(--dark);color:#fff;width:52%;aspect-ratio:3/4;padding:7%;display:flex;flex-direction:column;justify-content:space-between;box-shadow:14px 14px 0 var(--y);position:relative;z-index:1}
+.livro span{background:var(--y);color:var(--dark);font-size:11px;font-weight:700;padding:3px 7px;align-self:flex-start}
+.livro strong{font-size:clamp(20px,2.6vw,30px);line-height:1.05}
+.livro i{font-style:normal;font-size:12px;color:#bbb}
+.zap{position:absolute;right:clamp(14px,3vw,32px);bottom:clamp(14px,3vw,32px);width:58%;background:#efe7dc;border:2px solid var(--dark);border-radius:18px;padding:12px;z-index:2;font-size:13px;line-height:1.4;color:#1a1a19}
+.zap header{display:flex;align-items:center;gap:8px;font-weight:700;margin-bottom:8px;font-size:13px}
+.zap header::before{content:"";width:26px;height:26px;border-radius:50%;background:#7fb069}
+.m{background:#fff;padding:7px 9px;border-radius:9px;margin:6px 0;max-width:88%}
+.m.eu{background:#d9fdd3;margin-left:auto}
+.faixa{background:var(--dark);color:#fff}
+.faixa .w{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;padding-block:36px}
+.faixa b{display:block;font-size:clamp(30px,4vw,44px);color:var(--y);line-height:1}
+.faixa span{font-size:15px;color:#d8d8d4}
+.passos{display:grid;gap:0;margin-top:40px;counter-reset:p}
+.passo{display:grid;grid-template-columns:72px minmax(0,1fr) minmax(0,1.3fr);gap:24px;padding:26px 0;border-top:1px solid var(--plane);align-items:baseline}
+.passo::before{counter-increment:p;content:counter(p);font-size:44px;font-weight:600;line-height:1}
+.passo:nth-child(4)::before{background:var(--y);color:var(--dark);width:56px;text-align:center}
+.passo p{margin:0;color:var(--mute)}
+.concreto{background:var(--plane)}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,5vw,72px)}
+ul.lista{list-style:none;padding:0;margin:0}
+ul.lista li{padding:14px 0 14px 34px;border-bottom:1px solid color-mix(in srgb,var(--ink) 15%,transparent);position:relative}
+ul.lista li::before{content:"";position:absolute;left:0;top:20px;width:16px;height:16px;background:var(--y);border:2px solid var(--dark)}
+.publico .w>div{background:var(--bg);padding:28px}
+.oferta{background:var(--dark);color:#fff}
+.oferta .w{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(32px,5vw,72px);align-items:center}
+.oferta ul.lista li{border-color:#3a3a38}
+.oferta ul.lista li em{font-style:normal;color:#b5b5ae;font-size:15px;display:block}
+.caixa{background:#fff;color:var(--dark);padding:clamp(24px,4vw,40px);border:3px solid var(--y)}
+.caixa s{color:#777;font-size:20px}
+.caixa .v{font-size:clamp(56px,8vw,84px);font-weight:700;line-height:1;margin:8px 0}
+.caixa .btn{width:100%;margin:18px 0 12px}
+.caixa small{display:block;color:#555;font-size:14px}
+.garantia{display:grid;grid-template-columns:auto minmax(0,1fr);gap:28px;align-items:center;max-width:860px}
+.selo{width:120px;height:120px;border-radius:50%;background:var(--y);color:var(--dark);display:grid;place-items:center;text-align:center;font-weight:700;line-height:1.05;border:3px solid var(--dark);font-size:15px}
+.selo b{font-size:40px;display:block}
+details{border-top:1px solid var(--plane);padding:18px 0}
+details:last-child{border-bottom:1px solid var(--plane)}
+summary{cursor:pointer;font-weight:600;font-size:19px;min-height:44px;display:flex;align-items:center}
+details p{margin:8px 0 0;color:var(--mute)}
+.final{background:var(--y);color:var(--dark);text-align:center}
+.final .btn{background:var(--dark);color:#fff}
+footer{padding:32px 0;font-size:14px;color:var(--mute)}
+@media(max-width:860px){
+ .hero .w,.grid2,.oferta .w{grid-template-columns:minmax(0,1fr)}
+ .faixa .w{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .passo{grid-template-columns:56px minmax(0,1fr)}
+ .passo p{grid-column:2}
+ .livro{width:60%}
+ .zap{width:66%}
+}
+@media(max-width:480px){.garantia{grid-template-columns:minmax(0,1fr)}.zap{position:relative;width:100%;right:auto;bottom:auto;margin-top:-30%}.livro{width:70%}}
+@media(prefers-reduced-motion:reduce){.btn{transition:none}}
+</style>
+</head>
+<body>
+
+<nav><div class="w"><b>Do Zero ao Primeiro Cliente</b><a href="#oferta">Quero o guia</a></div></nav>
+
+<section class="hero">
+  <div class="w">
+    <div>
+      <h1>Venda sites para os negócios da sua cidade, pelo WhatsApp, usando IA</h1>
+      <p class="lead">Um guia passo a passo para quem está começando do zero: como achar quem precisa de site, criar o site com inteligência artificial e conversar até fechar, com todas as mensagens prontas.</p>
+      <div class="preco">
+        <a class="btn" href="LINK_DO_CHECKOUT">Quero começar por R$ 27</a>
+        <small>E-book em PDF + planilha bônus<br>Acesso imediato · Garantia de 7 dias</small>
+      </div>
+    </div>
+    <div class="cena" aria-hidden="true">
+      <div class="livro"><span>Guia + roteiros</span><strong>Do Zero ao Primeiro Cliente</strong><i>Sites para negócios locais com IA</i></div>
+      <div class="zap">
+        <header>Pet Shop da Praça</header>
+        <div class="m eu">Boa tarde, tudo bem? Poderia me informar quem é o responsável pelas decisões sobre o site da empresa?</div>
+        <div class="m">Sou eu, o dono. Pode falar!</div>
+        <div class="m eu">Montei uma prévia de como ficaria o site de vocês, quer ver?</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="faixa"><div class="w" id="numeros"></div></div>
+
+<section>
+  <div class="w">
+    <h2>O método em 5 passos</h2>
+    <p style="color:var(--mute);max-width:40em">Você não precisa saber programar nem ter experiência com vendas. Cada passo tem um roteiro pronto para seguir.</p>
+    <div class="passos" id="passos"></div>
+  </div>
+</section>
+
+<section class="concreto publico">
+  <div class="w grid2">
+    <div>
+      <h2>Para quem é</h2>
+      <ul class="lista" id="para"></ul>
+    </div>
+    <div>
+      <h2>Para quem não é</h2>
+      <ul class="lista" id="naopara"></ul>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="w grid2">
+    <div>
+      <h2>O que tem dentro do guia</h2>
+      <p style="color:var(--mute)">São 11 capítulos diretos ao ponto, mais um apêndice com checklists e prompts para copiar e colar.</p>
+    </div>
+    <ul class="lista" id="caps"></ul>
+  </div>
+</section>
+
+<section class="oferta" id="oferta">
+  <div class="w">
+    <div>
+      <h2>Tudo o que você recebe</h2>
+      <ul class="lista" id="itens"></ul>
+    </div>
+    <div class="caixa">
+      <s>De R$ 47</s>
+      <div class="v">R$ 27</div>
+      <p style="margin:0">Preço de lançamento, pagamento único.</p>
+      <a class="btn" href="LINK_DO_CHECKOUT">Quero o guia agora</a>
+      <small>Pix, cartão ou boleto. O acesso chega no seu e-mail logo após o pagamento.</small>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="w">
+    <div class="garantia">
+      <div class="selo"><span><b>7</b>dias de garantia</span></div>
+      <div>
+        <h2 style="font-size:clamp(26px,3.4vw,36px)">Leia, teste e decida sem risco</h2>
+        <p style="color:var(--mute);margin:0">Se em até 7 dias você achar que o guia não é para você, é só pedir o reembolso pela plataforma de pagamento e devolvemos 100% do valor, sem perguntas.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="concreto">
+  <div class="w" style="max-width:900px">
+    <h2>Perguntas frequentes</h2>
+    <div id="faq"></div>
+  </div>
+</section>
+
+<section class="final">
+  <div class="w">
+    <h2>As suas primeiras 20 mensagens podem sair hoje</h2>
+    <p style="max-width:34em;margin:0 auto 28px">O método inteiro, os roteiros e a planilha, por menos do que custa uma pizza.</p>
+    <a class="btn" href="LINK_DO_CHECKOUT">Quero começar por R$ 27</a>
+  </div>
+</section>
+
+<footer><div class="w">Do Zero ao Primeiro Cliente · Produto digital (e-book em PDF). Os resultados dependem da dedicação de cada pessoa; este guia não garante ganhos.</div></footer>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>s.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const li=a=>a.map(t=>`<li>${t}</li>`).join('');
+
+$('numeros').innerHTML=[["19","páginas de método direto ao ponto"],["20+","mensagens de WhatsApp prontas"],["5","prompts de IA para copiar e colar"],["30","dias de plano, semana a semana"]]
+ .map(([n,t])=>`<div><b>${n}</b><span>${t}</span></div>`).join('');
+
+$('passos').innerHTML=[
+ ["Encontre quem precisa","No Google Maps, use o filtro dos 4 sinais para achar negócios que já vendem bem, mas ainda não têm site."],
+ ["Crie o site com IA","Cole o prompt pronto no assistente de IA, revise com o checklist e publique de graça."],
+ ["Chame o responsável","Mande a primeira mensagem, curta e educada, feita para chegar até quem decide."],
+ ["Mostre a prévia e responda às objeções","Use os roteiros para \"não tenho dinheiro\", \"vou pensar\" e \"o Instagram já basta\"."],
+ ["Feche e cobre todo mês","Faça o fechamento por escolha, monte um contrato simples e ofereça a manutenção mensal."]
+].map(([t,d])=>`<div class="passo"><h3>${t}</h3><p>${d}</p></div>`).join('');
+
+$('para').innerHTML=li(["Quem quer uma renda extra trabalhando pelo celular ou pelo computador","Quem está começando do zero, sem saber programar","Quem prefere seguir um roteiro pronto a ficar inventando","Quem pode dedicar de 1 a 2 horas por dia"]);
+$('naopara').innerHTML=li(["Quem procura dinheiro fácil, sem trabalho","Quem quer disparar mensagens em massa para milhares de números","Quem não está disposto a conversar com donos de negócio"]);
+
+$('caps').innerHTML=li(["Por que esse negócio funciona","O que vender e quanto cobrar","Seu kit de trabalho, quase todo grátis","Como criar um site com IA (prompt pronto)","Como encontrar os clientes certos","A primeira mensagem que leva até o dono","Da resposta até a prévia","Quebrando as objeções","Fechamento, contrato e pagamento","Entrega e renda todo mês","Plano de 30 dias, semana a semana"]);
+
+$('itens').innerHTML=[
+ ["E-book Do Zero ao Primeiro Cliente","O método completo em PDF, para ler no celular ou imprimir"],
+ ["Bônus: planilha de prospecção","Controle cada negócio por etapa, com um resumo automático"],
+ ["Roteiros de WhatsApp","Da primeira mensagem ao pedido de indicação"],
+ ["Prompts de IA","Para criar o site, adaptar as mensagens e montar a proposta"]
+].map(([t,d])=>`<li>${t}<em>${d}</em></li>`).join('');
+
+$('faq').innerHTML=[
+ ["Preciso saber programar?","Não. Você descreve o site em português para a IA, e o guia traz o prompt pronto e um checklist para revisar o resultado."],
+ ["Preciso gastar com ferramentas?","Para começar, não. As ferramentas usadas têm planos grátis. O domínio do site (cerca de R$ 40 por ano) é pago pelo seu cliente."],
+ ["Quanto vou ganhar?","Depende de quantos negócios você aborda, da sua constância e da sua cidade. O guia mostra faixas de preço de mercado e como montar uma renda mensal com manutenção, mas não promete nenhum valor."],
+ ["Como recebo o guia?","Logo depois da confirmação do pagamento, o acesso chega no seu e-mail. No Pix e no cartão, é na hora."],
+ ["Serve para quem mora em cidade pequena?","Sim. O trabalho é todo pelo WhatsApp, e o guia explica por que cidades pequenas e médias costumam ter menos concorrência."],
+ ["E se eu não gostar?","Você tem 7 dias de garantia. Peça o reembolso pela plataforma e recebe 100% do valor de volta."]
+].map(([q,a])=>`<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('');
+}
+</script>
+</body>
+</html>

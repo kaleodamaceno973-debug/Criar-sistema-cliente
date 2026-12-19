@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Do Zero ao Primeiro Cliente</title>
+<style>
+@page{size:A4;margin:22mm 20mm 24mm}
+@page:first{margin:0}
+*{box-sizing:border-box}
+body{margin:0;font:11pt/1.6 Inter,"DejaVu Sans",sans-serif;color:#1a1a19}
+h1,h2,h3{font-family:"Inter Display",Inter,sans-serif;line-height:1.1;font-weight:600}
+h2{font-size:26pt;margin:0 0 6mm;break-before:page}
+h2 small{display:block;font-size:10pt;font-weight:500;color:#6b6b66;margin-bottom:3mm}
+h3{font-size:14pt;margin:8mm 0 2mm}
+p,li{orphans:3;widows:3}
+ul,ol{padding-left:6mm}
+li{margin:1.2mm 0}
+strong{font-weight:600}
+.capa{height:297mm;background:#1a1a19;color:#fff;padding:28mm 22mm;display:flex;flex-direction:column;justify-content:space-between;break-after:page}
+.capa .faixa{background:#ffe600;color:#1a1a19;display:inline-block;padding:2mm 4mm;font-weight:600;font-size:10pt}
+.capa h1{font-size:46pt;margin:10mm 0 6mm;color:#fff}
+.capa p{font-size:15pt;color:#d8d8d4;max-width:150mm;line-height:1.4}
+.capa .desenho{border:1px solid #444;padding:6mm;font-size:10pt;color:#d8d8d4}
+.capa .desenho div{display:flex;gap:4mm;align-items:center;margin:2mm 0}
+.capa .desenho b{background:#ffe600;color:#1a1a19;width:8mm;height:8mm;display:inline-flex;align-items:center;justify-content:center;border-radius:50%;flex:none}
+.box{background:#f1f1ee;border-left:3mm solid #ffe600;padding:4mm 5mm;margin:5mm 0;break-inside:avoid}
+.box.aviso{border-color:#1a1a19}
+.msg{background:#e7f6dc;border-radius:3mm;padding:4mm 5mm;margin:3mm 0 5mm;white-space:pre-line;font-size:10.5pt;break-inside:avoid}
+.msg .q{display:block;font-size:9pt;font-weight:600;color:#3b6b1f;margin-bottom:1.5mm;white-space:normal}
+.prompt{background:#1a1a19;color:#f1f1ee;border-radius:2mm;padding:4mm 5mm;font:9.5pt/1.55 "DejaVu Sans Mono",monospace;white-space:pre-wrap;break-inside:avoid;margin:3mm 0 5mm}
+table{width:100%;border-collapse:collapse;margin:4mm 0;font-size:10pt;break-inside:avoid}
+th,td{border-bottom:1px solid #d8d8d4;padding:2mm 2.5mm;text-align:left;vertical-align:top}
+th{background:#1a1a19;color:#fff;font-weight:600}
+.sum li{display:flex;justify-content:space-between;border-bottom:1px dotted #bbb;padding:1.5mm 0;margin:0}
+.sum{list-style:none;padding:0}
+.check li{list-style:none;margin-left:-6mm}
+.check li::before{content:"☐  ";font-size:12pt}
+.semana{break-inside:avoid;margin:4mm 0}
+.semana h3{margin-top:4mm}
+</style>
+</head>
+<body>
+
+<section class="capa">
+  <div>
+    <span class="faixa">Guia prático + roteiros prontos</span>
+    <h1>Do Zero ao Primeiro Cliente</h1>
+    <p>Como vender sites para os negócios da sua cidade pelo WhatsApp, usando inteligência artificial, mesmo sem saber programar e sem ter experiência com vendas.</p>
+  </div>
+  <div class="desenho">
+    <div><b>1</b> Encontre negócios sem site no Google Maps</div>
+    <div><b>2</b> Crie um site com IA em uma tarde</div>
+    <div><b>3</b> Chame o responsável pelo WhatsApp</div>
+    <div><b>4</b> Mostre a prévia, quebre as objeções e feche</div>
+    <div><b>5</b> Cobre manutenção todo mês</div>
+  </div>
+</section>
+
+<h2><small>Antes de começar</small>Sumário</h2>
+<ul class="sum">
+  <li><span>1. Por que esse negócio funciona</span></li>
+  <li><span>2. O que você vai vender e quanto cobrar</span></li>
+  <li><span>3. Seu kit de trabalho (quase tudo grátis)</span></li>
+  <li><span>4. Como criar um site com IA</span></li>
+  <li><span>5. Como encontrar os clientes certos</span></li>
+  <li><span>6. A primeira mensagem</span></li>
+  <li><span>7. Da resposta até a prévia</span></li>
+  <li><span>8. Quebrando as objeções</span></li>
+  <li><span>9. Fechamento, contrato e pagamento</span></li>
+  <li><span>10. Entrega e renda todo mês</span></li>
+  <li><span>11. Seu plano de 30 dias</span></li>
+  <li><span>Apêndice: checklists e modelos</span></li>
+</ul>
+
+<div class="box aviso">
+  <strong>Um combinado honesto.</strong> Este guia mostra um método de trabalho, não uma promessa de dinheiro. Quanto você vai ganhar depende de quantos negócios você aborda, da sua constância e da sua cidade. Os valores citados são referências de mercado para você ajustar à sua realidade. Quem segue o plano com disciplina tem muito mais chance de fechar o primeiro cliente, mas ninguém pode garantir isso para você.
+</div>
+
+<!-- 1 -->
+<h2><small>Capítulo 1</small>Por que esse negócio funciona</h2>
+<p>Pense na barbearia, na clínica de estética, no pet shop, na oficina ou no restaurante do seu bairro. A maioria tem WhatsApp e Instagram, atende bem e tem clientes fiéis. Mas, quando alguém de fora pesquisa <strong>"barbearia em [sua cidade]"</strong> no Google, quem aparece com site profissional, fotos, preços e botão de WhatsApp leva a ligação.</p>
+<p>O dono desse negócio está ocupado atendendo. Ele não tem tempo de aprender a fazer site, e muitas vezes nem sabe por onde começar. É aí que você entra.</p>
+<h3>Três motivos para começar por aqui</h3>
+<ol>
+  <li><strong>O problema é fácil de ver.</strong> Você pesquisa no Google e descobre em segundos quem não tem site. Não precisa adivinhar quem precisa do seu serviço.</li>
+  <li><strong>A IA fez o trabalho técnico ficar simples.</strong> Hoje você descreve o site em português e a IA escreve o código e os textos. Você revisa, ajusta e publica.</li>
+  <li><strong>Dá para cobrar todo mês.</strong> Depois de entregar, você cobra uma taxa mensal pequena para manter o site no ar e fazer alterações. Com alguns clientes, isso vira uma renda que se repete.</li>
+</ol>
+<h3>O que você <em>não</em> precisa</h3>
+<ul>
+  <li>Faculdade ou curso de programação.</li>
+  <li>Empresa aberta para começar (você pode abrir um MEI depois do primeiro cliente).</li>
+  <li>Dinheiro para anúncios: a prospecção deste método é feita com o Google Maps e o WhatsApp.</li>
+  <li>Experiência com vendas: você vai usar roteiros prontos.</li>
+</ul>
+<div class="box">O que você precisa de verdade é de um celular ou computador, internet e de 1 a 2 horas por dia, todos os dias, durante 30 dias.</div>
+
+<!-- 2 -->
+<h2><small>Capítulo 2</small>O que você vai vender e quanto cobrar</h2>
+<p>Não venda "um site". Venda um jeito de o negócio <strong>receber mais clientes pelo Google</strong>. O site é a ferramenta. Para facilitar a decisão do cliente, ofereça só dois pacotes:</p>
+<table>
+  <tr><th>Pacote</th><th>O que inclui</th><th>Referência de preço*</th></tr>
+  <tr><td><strong>Essencial</strong></td><td>Página única com serviços, fotos, avaliações, mapa, horário e botão de WhatsApp. Publicado com domínio próprio.</td><td>R$ 400 a R$ 800</td></tr>
+  <tr><td><strong>Completo</strong></td><td>Tudo do Essencial + páginas separadas por serviço, galeria de trabalhos, blog e configuração do Perfil da Empresa no Google.</td><td>R$ 900 a R$ 1.800</td></tr>
+  <tr><td><strong>Manutenção</strong></td><td>Site no ar, até 2 alterações por mês (preços, fotos, promoções) e suporte pelo WhatsApp.</td><td>R$ 50 a R$ 150 por mês</td></tr>
+</table>
+<p style="font-size:9pt;color:#6b6b66">*Faixas comuns no mercado de sites para pequenos negócios. Em cidades pequenas, comece pela parte de baixo; em capitais e em nichos como clínicas e advocacia, dá para cobrar mais.</p>
+<h3>Por que dois pacotes</h3>
+<p>Com uma opção só, o cliente decide entre "sim" e "não". Com duas, ele tende a decidir entre "este" e "aquele". O roteiro de fechamento do Capítulo 9 usa exatamente isso.</p>
+<h3>Facilite o pagamento</h3>
+<ul>
+  <li>50% de entrada e 50% na entrega, no Pix.</li>
+  <li>Ou parcelado no cartão por um link de pagamento (Mercado Pago, InfinitePay, PagSeguro ou similar).</li>
+  <li>Para quem diz que está sem dinheiro: entrada menor e o resto parcelado (veja o Capítulo 8).</li>
+</ul>
+
+<!-- 3 -->
+<h2><small>Capítulo 3</small>Seu kit de trabalho</h2>
+<table>
+  <tr><th>Ferramenta</th><th>Para quê</th><th>Custo</th></tr>
+  <tr><td>WhatsApp Business</td><td>Número de trabalho, perfil com foto, descrição e respostas rápidas</td><td>Grátis</td></tr>
+  <tr><td>Um assistente de IA (Claude, ChatGPT ou Gemini)</td><td>Escrever o código do site, os textos e adaptar as mensagens</td><td>Grátis para começar</td></tr>
+  <tr><td>Hospedagem (Vercel, Netlify ou GitHub Pages)</td><td>Deixar o site no ar</td><td>Grátis para sites simples</td></tr>
+  <tr><td>Domínio .com.br (registro.br)</td><td>O endereço do site, pago pelo cliente</td><td>Cerca de R$ 40 por ano</td></tr>
+  <tr><td>Google Maps</td><td>Encontrar os negócios</td><td>Grátis</td></tr>
+  <tr><td>Planilha (Google Planilhas ou Excel)</td><td>Controlar quem você abordou e em que etapa está</td><td>Grátis</td></tr>
+</table>
+<h3>Monte seu perfil profissional no WhatsApp Business</h3>
+<ul>
+  <li><strong>Foto:</strong> seu rosto, com fundo limpo. Logo genérico passa menos confiança.</li>
+  <li><strong>Nome:</strong> "Seu Nome | Sites para negócios".</li>
+  <li><strong>Descrição:</strong> "Crio sites que ajudam negócios locais a aparecer no Google e receber clientes pelo WhatsApp."</li>
+  <li><strong>Catálogo:</strong> coloque os dois pacotes e os sites de exemplo.</li>
+</ul>
+<h3>Seu portfólio: 3 sites de exemplo antes do primeiro cliente</h3>
+<p>Ninguém compra um site de quem não tem nenhum site para mostrar. Antes de abordar alguém, crie <strong>três sites de demonstração</strong> para nichos diferentes, por exemplo barbearia, pet shop e clínica de estética, usando o método do próximo capítulo. Deixe claro que são exemplos ("site demonstrativo"). Nunca use o nome ou a marca de uma empresa real sem autorização.</p>
+
+<!-- 4 -->
+<h2><small>Capítulo 4</small>Como criar um site com IA</h2>
+<p>Você não vai escrever código. Você vai <strong>descrever o site</strong> para a IA, revisar o resultado e publicar.</p>
+<h3>O que todo site de negócio local precisa ter</h3>
+<ol>
+  <li>Topo com o nome, o que o negócio faz, a cidade e um botão grande "Chamar no WhatsApp".</li>
+  <li>Lista de serviços, com preços quando o cliente aceitar mostrar.</li>
+  <li>Fotos reais do trabalho (peça ao cliente ou use as do Instagram dele, com permissão).</li>
+  <li>Avaliações do Google, copiadas com o nome e a nota de quem avaliou.</li>
+  <li>Endereço, mapa e horário de funcionamento.</li>
+  <li>Botão de WhatsApp fixo no canto da tela, visível no celular.</li>
+</ol>
+<h3>Prompt pronto para criar o site</h3>
+<p>Copie, troque o que está entre chaves e cole no assistente de IA:</p>
+<div class="prompt">Crie um site de uma página, em um único arquivo HTML com CSS embutido, para {nome do negócio}, {tipo de negócio} em {cidade}.
+
+Público: pessoas da cidade que pesquisam no Google pelo celular.
+Seções, nesta ordem:
+1. Topo com o nome, a frase "{frase principal}" e um botão "Chamar no WhatsApp" que abre https://wa.me/55{DDD+número}
+2. Serviços: {lista de serviços e preços}
+3. Galeria com espaço para 6 fotos
+4. Avaliações de clientes: {cole 3 avaliações reais do Google}
+5. Endereço {endereço}, mapa do Google e horário {horário}
+6. Rodapé com Instagram {@perfil}
+
+Regras: visual moderno nas cores {cores do negócio}, texto grande e fácil de ler no celular, botão de WhatsApp fixo no canto inferior direito, carregamento rápido, títulos pensados para o Google ("{tipo de negócio} em {cidade}").</div>
+<h3>Revisando o resultado</h3>
+<ul class="check">
+  <li>Abri no celular e tudo está legível, sem nada cortado.</li>
+  <li>O botão de WhatsApp abre a conversa com o número certo.</li>
+  <li>Nome, endereço, telefone e horário estão iguais aos do Google.</li>
+  <li>Não tem texto inventado (prêmios, anos de experiência, números que o cliente não informou).</li>
+  <li>O título da página tem o tipo de negócio e a cidade.</li>
+</ul>
+<p>Se algo ficou estranho, peça à IA em português: "deixe o topo mais escuro", "aumente o botão", "troque a fonte por uma mais elegante". Repita até ficar bom.</p>
+<h3>Publicando</h3>
+<p>Nas hospedagens gratuitas, como Vercel ou Netlify, você cria uma conta, arrasta a pasta com o arquivo do site e recebe um link na hora. Para a prévia do cliente, esse link já basta. Depois que ele fechar, registre o domínio no nome dele no registro.br e ligue ao site seguindo o passo a passo da hospedagem. Se travar em algum passo, peça à IA: "me explique como ligar meu domínio do registro.br na Vercel, passo a passo, para iniciante".</p>
+
+<!-- 5 -->
+<h2><small>Capítulo 5</small>Como encontrar os clientes certos</h2>
+<p>Abordar qualquer um é perder tempo. Você quer negócios que <strong>já vendem bem, mas ainda não têm site</strong>. Eles têm dinheiro para investir e entendem o valor de receber mais clientes.</p>
+<h3>O filtro dos 4 sinais</h3>
+<table>
+  <tr><th>Sinal</th><th>Como conferir</th><th>Por quê</th></tr>
+  <tr><td>Não tem site</td><td>No Google Maps, o campo "Website" está vazio ou só leva ao Instagram, Linktree ou WhatsApp</td><td>É exatamente o que você resolve</td></tr>
+  <tr><td>Tem WhatsApp</td><td>O telefone é um celular (começa com 9 depois do DDD)</td><td>É por onde você vai conversar</td></tr>
+  <tr><td>Tem Instagram ativo</td><td>Postou nas últimas semanas</td><td>O dono se importa com a imagem do negócio</td></tr>
+  <tr><td>Nota boa no Google</td><td>Nota 4,5 ou mais com pelo menos 15 avaliações</td><td>O negócio funciona e tem clientes reais</td></tr>
+</table>
+<h3>Comece por cidades pequenas e médias</h3>
+<p>Nas capitais, os donos de negócio recebem ofertas de site toda semana. Em cidades com menos de 100 mil habitantes, a concorrência é bem menor e uma mensagem educada se destaca. Você não precisa morar na cidade: o trabalho é todo feito pelo WhatsApp.</p>
+<h3>Nichos que costumam dar certo</h3>
+<p>Barbearias, salões e clínicas de estética, pet shops e clínicas veterinárias, dentistas, psicólogos e nutricionistas, academias e estúdios de pilates, oficinas mecânicas e autoelétricas, marmorarias, vidraçarias e serralherias, buffets e confeitarias, escolas de idiomas e autoescolas.</p>
+<h3>Passo a passo no Google Maps</h3>
+<ol>
+  <li>Pesquise "<strong>[nicho] em [cidade]</strong>", por exemplo "pet shop em Itajubá".</li>
+  <li>Abra cada resultado e confira os 4 sinais.</li>
+  <li>Anote na planilha os que passarem: nome, telefone, Instagram, nota, número de avaliações e cidade.</li>
+  <li>Junte de 20 a 30 negócios por dia.</li>
+</ol>
+<h3>Sua planilha de controle</h3>
+<table>
+  <tr><th>Empresa</th><th>WhatsApp</th><th>Instagram</th><th>Nota</th><th>Etapa</th><th>Próximo passo</th></tr>
+  <tr><td>Pet Shop Exemplo</td><td>(35) 9xxxx-xxxx</td><td>@petexemplo</td><td>4,8 (62)</td><td>Abordado</td><td>Cobrar em 2 dias</td></tr>
+</table>
+<p>Etapas: <strong>Abordado → Respondeu → Falando com o dono → Viu a prévia → Proposta enviada → Fechado / Perdido</strong>.</p>
+
+<!-- 6 -->
+<h2><small>Capítulo 6</small>A primeira mensagem</h2>
+<p>O erro mais comum é mandar um textão com a oferta logo de cara. Quem lê costuma ser um funcionário, que ignora ou responde "não temos interesse". A primeira mensagem deste método tem um objetivo só: <strong>descobrir quem decide</strong>.</p>
+<div class="msg"><span class="q">Primeira mensagem</span>Boa tarde, tudo bem?
+
+Por gentileza, poderia me informar quem é o responsável pela empresa ou pelas decisões sobre o site e a presença dela na internet?
+
+Desde já, agradeço!</div>
+<h3>Por que ela funciona</h3>
+<ul>
+  <li>É curta e educada, parece uma pergunta de verdade, não um anúncio.</li>
+  <li>Não critica o negócio nem diz que "vocês não aparecem no Google".</li>
+  <li>Quem responde já te leva até o dono, que é quem pode dizer sim.</li>
+</ul>
+<h3>Regras para não ser bloqueado</h3>
+<ul>
+  <li>Envie <strong>uma por uma</strong>, à mão. Nada de programas de disparo em massa: o WhatsApp bane números que fazem isso.</li>
+  <li>Comece com 20 a 30 mensagens por dia e aumente aos poucos.</li>
+  <li>Use "Bom dia", "Boa tarde" ou "Boa noite" de acordo com o horário, e mande só em horário comercial.</li>
+  <li>Se a pessoa disser que não tem interesse, agradeça e não insista. Respeitar o "não" protege o seu número e a sua reputação.</li>
+  <li>Use apenas dados que a própria empresa deixou públicos no Google, para falar sobre o serviço que você oferece.</li>
+</ul>
+
+<!-- 7 -->
+<h2><small>Capítulo 7</small>Da resposta até a prévia</h2>
+<p>Agora sim você apresenta a oferta, mas sempre terminando com uma pergunta fácil de responder. Salve estas mensagens como <strong>respostas rápidas</strong> no WhatsApp Business.</p>
+<div class="msg"><span class="q">Disse que é o dono ou quem decide</span>Que ótimo, obrigado por responder! Eu trabalho com criação de sites para negócios como o de vocês. Hoje, quando alguém pesquisa "{nicho} em {cidade}" no Google, quem tem um site profissional é quem recebe as ligações e os orçamentos. Posso te mostrar como ficaria o site de vocês, sem compromisso nenhum?</div>
+<div class="msg"><span class="q">Passou o contato de outra pessoa</span>Muito obrigado, ajudou bastante! Vou falar com ele(a) então. Tenha um ótimo dia!</div>
+<div class="msg"><span class="q">Perguntou do que se trata ou quem é você</span>Claro! Eu sou o {seu nome} e crio sites para pequenos negócios. Vi que vocês ainda não têm site, e isso costuma fazer perder clientes que pesquisam no Google antes de chamar alguém. Posso preparar uma prévia de como ficaria o de vocês, sem compromisso. Quer ver?</div>
+<div class="msg"><span class="q">Disse que só tem Instagram</span>Entendi. E quando alguém pesquisa "{nicho} em {cidade}" no Google, aparece alguma coisa de vocês? Porque normalmente quem não aparece acaba perdendo cliente pra quem tem site, sem nem saber. Eu ajudo negócios como o de vocês a resolver exatamente isso. Posso te mostrar como ficaria?</div>
+<div class="msg"><span class="q">Topou ver como ficaria</span>Show! Vou montar uma prévia do site de vocês e te mando aqui. Só pra eu acertar: o que vocês mais querem que o cliente veja primeiro? Os serviços, os preços ou as fotos dos trabalhos?</div>
+<h3>A prévia é a sua arma principal</h3>
+<p>Use o prompt do Capítulo 4 com as informações públicas do negócio (nome, serviços, avaliações, endereço) e mande o link no mesmo dia, ou no dia seguinte. Ver o próprio negócio com um site bonito convence muito mais do que qualquer argumento. Deixe claro que é uma prévia e que nada vai ao ar sem a aprovação dele.</p>
+<div class="msg"><span class="q">Enviando a prévia</span>Prontinho, montei uma prévia de como ficaria o site de vocês: {link}
+
+Dá uma olhada pelo celular, que é como os clientes vão ver. Depois me conta o que achou e o que você mudaria!</div>
+
+<!-- 8 -->
+<h2><small>Capítulo 8</small>Quebrando as objeções</h2>
+<p>Objeção não é "não". Quase sempre é uma dúvida que ainda não foi respondida. A técnica é sempre a mesma: <strong>concorde, faça uma pergunta e ofereça um caminho</strong>.</p>
+<div class="msg"><span class="q">"Não tenho dinheiro"</span>Super entendo, ninguém quer gastar à toa. Posso te perguntar uma coisa? Hoje, quantos clientes você acha que perde por mês pra quem aparece antes no Google? Porque geralmente uns 2 ou 3 clientes já pagam o site no primeiro ou segundo mês. Faz sentido eu te mostrar um plano que caiba no seu momento agora?</div>
+<div class="msg"><span class="q">"Não tenho dinheiro" (insistiu)</span>Entendi. Tenho uma opção com entrada menor e o resto parcelado, aí você já começa a receber cliente pelo site enquanto paga. Prefere começar só com as páginas principais, mais leve, ou já a versão completa?</div>
+<div class="msg"><span class="q">"Vou pensar"</span>Claro, decisão importante mesmo. Só pra eu te ajudar melhor: o que você quer pensar? O valor, o prazo ou se vai trazer resultado mesmo?</div>
+<div class="msg"><span class="q">"Já tenho site" ou "já tenho alguém que faz"</span>Ah, que bom que vocês já se preocuparam com isso! Só uma curiosidade: esse site tá trazendo cliente de verdade hoje ou tá mais parado lá? Se tiver funcionando bem, nem vou insistir, posso só te ajudar a aparecer melhor no Google.</div>
+<div class="msg"><span class="q">"O Instagram já basta"</span>O Instagram é ótimo pra quem já conhece vocês. O site é pra quem ainda não conhece e está pesquisando no Google agora, procurando onde ir. Um não substitui o outro: o site leva gente nova pro seu WhatsApp e pro seu Instagram.</div>
+<div class="msg"><span class="q">Não respondeu (2 dias depois)</span>Oi, tudo bem? Passando só pra ver se você viu minha mensagem. Se não for o momento, sem problema, é só me falar 🙂</div>
+<div class="box">Mande no máximo uma mensagem de acompanhamento. Se a pessoa não responder, mude para "Perdido" na planilha e siga para o próximo. Volume e constância vencem a insistência.</div>
+
+<!-- 9 -->
+<h2><small>Capítulo 9</small>Fechamento, contrato e pagamento</h2>
+<p>Quando o cliente gostou da prévia e as dúvidas acabaram, não pergunte "e aí, vamos fechar?". Pergunte <strong>qual opção ele prefere</strong>.</p>
+<div class="msg"><span class="q">Escolher o pacote</span>Perfeito! Pra eu já começar essa semana: você prefere o pacote com blog integrado ou só as páginas principais?</div>
+<div class="msg"><span class="q">Pagamento</span>Fechado! Vou te mandar o contrato agora. Prefere pagar no Pix à vista ou parcelado no cartão?</div>
+<h3>O que o contrato simples precisa ter</h3>
+<ul class="check">
+  <li>Nome e CPF ou CNPJ das duas partes.</li>
+  <li>O que está incluído (páginas, seções, número de rodadas de ajustes) e o que não está.</li>
+  <li>Valor, forma de pagamento e datas.</li>
+  <li>Prazo de entrega, contado a partir do envio das fotos e informações pelo cliente.</li>
+  <li>De quem é o domínio (do cliente) e o que acontece se a manutenção for cancelada.</li>
+  <li>Valor e regras da manutenção mensal.</li>
+</ul>
+<p>Peça à IA: "escreva um contrato simples de prestação de serviço de criação de site, com estes dados: ...". Para valores maiores, vale mostrar a um advogado ou contador uma vez e usar o modelo aprovado depois.</p>
+<h3>Formalize quando começar a vender</h3>
+<p>Depois dos primeiros clientes, abra um MEI. É rápido, tem custo mensal baixo e permite emitir nota fiscal, o que passa mais confiança e abre portas para clientes maiores. Confirme as atividades permitidas e os valores atuais no Portal do Empreendedor (gov.br/mei).</p>
+
+<!-- 10 -->
+<h2><small>Capítulo 10</small>Entrega e renda todo mês</h2>
+<h3>Entrega em 5 passos</h3>
+<ol>
+  <li>Receba as fotos, o logo e as informações finais do cliente.</li>
+  <li>Ajuste a prévia com o material real.</li>
+  <li>Registre o domínio no nome do cliente e ligue ao site.</li>
+  <li>Teste tudo no celular: botões, WhatsApp, mapa, telefone.</li>
+  <li>Envie o link com uma mensagem de parabéns e receba os 50% finais.</li>
+</ol>
+<h3>Bônus que fideliza: o Perfil da Empresa no Google</h3>
+<p>Ajude o cliente a colocar o link do site no Perfil da Empresa no Google (o cadastro que aparece no Maps), com fotos e horário atualizados. Isso é rápido e faz diferença em como o negócio aparece nas buscas.</p>
+<h3>A manutenção é o seu salário</h3>
+<p>Ofereça a manutenção na entrega, como continuação natural: "pra você não se preocupar com nada, eu cuido do site todo mês: troco preços, coloco promoções e mantenho tudo funcionando". Veja como ela se soma ao longo do tempo:</p>
+<table>
+  <tr><th>Clientes com manutenção</th><th>R$ 80 por mês cada</th></tr>
+  <tr><td>5 clientes</td><td>R$ 400 por mês</td></tr>
+  <tr><td>15 clientes</td><td>R$ 1.200 por mês</td></tr>
+  <tr><td>30 clientes</td><td>R$ 2.400 por mês</td></tr>
+</table>
+<p style="font-size:9pt;color:#6b6b66">Conta ilustrativa, só para mostrar como a manutenção se acumula. Não é uma previsão de ganho.</p>
+<h3>Peça indicação</h3>
+<div class="msg"><span class="q">Pedido de indicação (1 semana depois da entrega)</span>Oi, {nome}! O site tá rodando certinho? Fico muito feliz de ter feito parte disso. Se você conhecer algum outro dono de negócio que também precise aparecer no Google, eu agradeço muito a indicação!</div>
+
+<!-- 11 -->
+<h2><small>Capítulo 11</small>Seu plano de 30 dias</h2>
+<div class="semana"><h3>Semana 1: preparação</h3>
+<ul class="check">
+  <li>Instalar o WhatsApp Business e montar o perfil profissional.</li>
+  <li>Criar os 3 sites de demonstração e publicar.</li>
+  <li>Definir os preços dos dois pacotes e da manutenção.</li>
+  <li>Escolher 2 nichos e 3 cidades para começar.</li>
+  <li>Salvar todas as mensagens deste guia como respostas rápidas.</li>
+</ul></div>
+<div class="semana"><h3>Semana 2: primeiras abordagens</h3>
+<ul class="check">
+  <li>Montar uma lista de 100 negócios que passam nos 4 sinais.</li>
+  <li>Enviar 20 primeiras mensagens por dia, de segunda a sexta.</li>
+  <li>Responder no mesmo dia todos que retornarem.</li>
+  <li>Enviar pelo menos 3 prévias.</li>
+</ul></div>
+<div class="semana"><h3>Semana 3: prévias e propostas</h3>
+<ul class="check">
+  <li>Subir para 30 abordagens por dia.</li>
+  <li>Mandar a mensagem de acompanhamento para quem não respondeu.</li>
+  <li>Enviar proposta para todos que gostaram da prévia.</li>
+  <li>Anotar as objeções que mais aparecem e ajustar as respostas.</li>
+</ul></div>
+<div class="semana"><h3>Semana 4: fechamento</h3>
+<ul class="check">
+  <li>Usar o fechamento por escolha com todos que receberam proposta.</li>
+  <li>Entregar o primeiro site e oferecer a manutenção.</li>
+  <li>Pedir indicação e um depoimento real ao cliente.</li>
+  <li>Revisar os números do mês: abordagens, respostas, prévias, fechamentos.</li>
+</ul></div>
+<h3>Acompanhe estes números</h3>
+<p>Ao final de cada semana, anote quantas mensagens enviou, quantas pessoas responderam, quantas prévias mandou e quantos clientes fechou. Se muita gente responde mas poucos veem a prévia, melhore a conversa do Capítulo 7. Se veem a prévia mas não fecham, melhore a prévia e o fechamento. Os números mostram onde ajustar.</p>
+
+<!-- Apêndice -->
+<h2><small>Apêndice</small>Checklists e modelos</h2>
+<h3>Checklist diário (1 a 2 horas)</h3>
+<ul class="check">
+  <li>Responder todas as conversas abertas.</li>
+  <li>Encontrar 20 a 30 negócios novos no Google Maps.</li>
+  <li>Enviar as primeiras mensagens.</li>
+  <li>Criar e enviar as prévias prometidas.</li>
+  <li>Mandar os acompanhamentos de 2 dias.</li>
+  <li>Atualizar a planilha.</li>
+</ul>
+<h3>Prompt para adaptar uma mensagem</h3>
+<div class="prompt">Reescreva esta mensagem de WhatsApp para o dono de uma {tipo de negócio} em {cidade}. Mantenha curta, educada e natural, como uma pessoa falaria, sem exageros nem promessas, terminando com uma pergunta simples:
+
+{cole a mensagem}</div>
+<h3>Prompt para criar a proposta</h3>
+<div class="prompt">Escreva uma proposta curta e profissional de criação de site para {nome do negócio}, {tipo de negócio} em {cidade}. Pacote Essencial: {o que inclui}, R$ {valor}. Pacote Completo: {o que inclui}, R$ {valor}. Manutenção opcional: R$ {valor}/mês. Prazo: {dias} dias após o envio das fotos. Pagamento: 50% de entrada e 50% na entrega, ou parcelado no cartão. Linguagem simples, sem termos técnicos, focada em receber mais clientes pelo Google.</div>
+<h3>Checklist antes de publicar um site</h3>
+<ul class="check">
+  <li>Funciona bem no celular.</li>
+  <li>Botão de WhatsApp com o número correto.</li>
+  <li>Nome, endereço, telefone e horário iguais aos do Google.</li>
+  <li>Fotos aprovadas pelo cliente.</li>
+  <li>Avaliações reais, sem nada inventado.</li>
+  <li>Título da página com o tipo de negócio e a cidade.</li>
+  <li>Domínio registrado no nome do cliente.</li>
+</ul>
+<div class="box"><strong>Último conselho.</strong> O primeiro cliente é o mais difícil. Depois dele você tem um site real no portfólio, um depoimento de verdade e a confiança de quem já fez. Comece hoje, com as primeiras 20 mensagens.</div>
+
+</body>
+</html>
