@@ -42,6 +42,12 @@ const NAO_E_SITE = [
   "wa.link",
   // páginas de agendamento (comuns em salões e estética)
   "booksy.com",
+  "booking.com",
+  "airbnb.com",
+  "airbnb.pt",
+  "airbnb.es",
+  "airbnb.co.uk",
+  "airbnb.com.br",
   "fresha.com",
   "treatwell.es",
   "treatwell.co.uk",
