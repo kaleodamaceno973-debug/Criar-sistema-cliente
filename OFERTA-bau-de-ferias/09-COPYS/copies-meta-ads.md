@@ -80,3 +80,8 @@ Preço único nos anúncios: R$ 19,90 (sem "de/por", sem desconto inventado).
 - Página: Baú de Férias (1452259747978064). Sem Instagram vinculado, então os anúncios rodam só no Facebook (feed, stories, reels, marketplace, busca).
 - Anúncios: AD1 120251914489160269 · AD2 120251914489410269 · AD3 120251914489610269 · AD4 120251914489900269
 - PUBLICADO em 2026-12-20: campanha e conjunto ACTIVE, anúncios em análise da Meta (IN_PROCESS).
+
+### Troca de preço para R$ 19,90 (2026-12-20)
+- Anúncios antigos (R$ 27) PAUSADOS: 120251914489160269 · 120251914489410269 · 120251914489610269 · 120251914489900269
+- Anúncios novos (R$ 19,90) publicados, em análise: AD1 120251914595700269 · AD2 120251914595730269 · AD3 120251914596040269 · AD4 120251914596120269
+- Imagens novas (hash): ad1 62f2329c…/7d373d27… · ad2 5d835860…/8f4184a2… · ad3 52c81396…/164be9ef… · ad4 76e54bc6…/72204412…
