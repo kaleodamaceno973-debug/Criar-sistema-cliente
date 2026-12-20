@@ -1,0 +1,80 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><title>Módulo 4 · 10 hábitos</title><style>
+@font-face{font-family:Poppins;font-weight:400;src:url(../fonts/poppins-latin-400-normal.woff2)}
+@font-face{font-family:Poppins;font-weight:500;src:url(../fonts/poppins-latin-500-normal.woff2)}
+@font-face{font-family:Poppins;font-weight:600;src:url(../fonts/poppins-latin-600-normal.woff2)}
+@font-face{font-family:Poppins;font-weight:700;src:url(../fonts/poppins-latin-700-normal.woff2)}
+@font-face{font-family:Poppins;font-weight:800;src:url(../fonts/poppins-latin-800-normal.woff2)}
+@page{size:A4;margin:0}
+*{box-sizing:border-box}
+body{margin:0;font:10.4pt/1.55 Poppins,sans-serif;color:#0B3D2E}
+h1,h2,h3,h4{line-height:1.12;margin:0;font-weight:700}
+b{font-weight:700}
+.pg{width:210mm;height:297mm;padding:12mm 15mm 10mm;position:relative;overflow:hidden;break-after:page;display:flex;flex-direction:column;background:#F8FAF8}
+.top{display:flex;align-items:center;gap:2.5mm;padding-bottom:3mm;margin-bottom:4mm;border-bottom:1.5px solid #D9EDE2}
+.top b{font-size:10.5pt;font-weight:700}
+.top span{margin-left:auto;font:600 8.5pt Poppins;color:#fff;padding:1.2mm 3.6mm;border-radius:20mm;background:var(--c)}
+.rod{margin-top:auto;font-size:7.8pt;color:#6B8A7E;display:flex;justify-content:space-between;border-top:1px solid #D9EDE2;padding-top:2mm}
+h2.t{font-size:22pt;font-weight:800;margin:1mm 0 2.5mm;letter-spacing:-.3pt}
+h3{font-size:13pt;margin:3.5mm 0 1.5mm}
+p{margin:1.1mm 0}
+ul,ol{margin:1mm 0;padding-left:5.5mm}
+li{margin:.7mm 0}
+.box{background:#ECFDF5;border-radius:4mm;padding:3.5mm 5mm;margin:2.5mm 0;border-left:4px solid var(--c)}
+.aviso{font-size:8pt;color:#4B6B5F;background:#EEF3F0;border-radius:3mm;padding:3mm 4mm}
+.capa{color:#fff;justify-content:space-between;padding:18mm 17mm;background:radial-gradient(120mm 120mm at 85% 12%,rgba(251,191,36,.55),transparent 60%),linear-gradient(160deg,var(--c),#0B3D2E 120%)}
+.capa .k{font:600 12pt Poppins;letter-spacing:2pt;text-transform:uppercase;opacity:.85}
+.capa h1{font-size:50pt;font-weight:800;line-height:1;letter-spacing:-1pt;margin-top:4mm}
+.capa .sub{font:500 15pt/1.4 Poppins;max-width:150mm;margin-top:6mm;opacity:.95}
+.capa .big{font:800 190pt/0.8 Poppins;opacity:.18;position:absolute;right:10mm;bottom:22mm}
+.selo{display:inline-block;background:#FBBF24;color:#0B3D2E;font:700 12pt Poppins;padding:2.5mm 6mm;border-radius:20mm;margin-top:7mm}
+.rec-h{background:var(--c);color:#fff;border-radius:5mm;padding:6mm 7mm;position:relative;overflow:hidden}
+.rec-h .n{position:absolute;right:5mm;top:-6mm;font:800 70pt Poppins;opacity:.2}
+.rec-h h2{font-size:21pt;font-weight:800;max-width:140mm}
+.chips{display:flex;gap:2.5mm;margin-top:3mm}
+.chip{background:rgba(255,255,255,.2);border-radius:20mm;padding:1mm 3.5mm;font-size:9pt;font-weight:600}
+.g2{display:grid;grid-template-columns:66mm 1fr;gap:6mm;margin-top:4mm}
+.ing li{list-style:none;margin-left:-5.5mm;padding-left:7mm;position:relative}
+.ing li:before{content:"";position:absolute;left:0;top:1.4mm;width:3.4mm;height:3.4mm;border:1.6px solid var(--c);border-radius:1mm}
+.modo{counter-reset:p;padding:0;list-style:none}
+.modo li{counter-increment:p;position:relative;padding-left:10mm;margin:2.2mm 0}
+.modo li:before{content:counter(p);position:absolute;left:0;top:0;width:7mm;height:7mm;border-radius:50%;background:var(--c);color:#fff;font:700 9.5pt Poppins;display:grid;place-content:center}
+.card{background:#fff;border:1.5px solid #D9EDE2;border-radius:5mm;padding:5mm 6mm;break-inside:avoid;box-shadow:0 2mm 5mm rgba(11,61,46,.05)}
+.card h3{margin:0 0 1.5mm;color:var(--c)}
+.tag{display:inline-block;background:#ECFDF5;color:#0B3D2E;border-radius:20mm;padding:.6mm 3mm;font-size:8.5pt;font-weight:600}
+.stack{display:flex;flex-direction:column;gap:5mm}
+.ex{display:grid;grid-template-columns:22mm 1fr;gap:5mm;align-items:start}
+.ex .num{font:800 34pt/1 Poppins;color:var(--c)}
+.facil{background:#FFF7E6;border-radius:3mm;padding:2mm 3mm;font-size:9pt;margin-top:2mm}
+.cal{display:grid;grid-template-columns:repeat(5,1fr);gap:2.5mm}
+.cal div{background:#fff;border:1.5px solid #D9EDE2;border-radius:3mm;padding:2mm 2.5mm;height:37mm;font-size:8pt;line-height:1.35;position:relative}
+.cal b{font:800 13pt Poppins;color:#0B3D2E}
+.cal i{font-style:normal;font-size:7pt;font-weight:700;text-transform:uppercase;letter-spacing:.4pt;color:#fff;background:var(--c);border-radius:10mm;padding:.3mm 2mm;margin-left:1.5mm;vertical-align:middle}
+.cal div:after{content:"";position:absolute;right:2mm;bottom:2mm;width:4.5mm;height:4.5mm;border:1.5px solid #0B3D2E;border-radius:1mm}
+.tab{width:100%;border-collapse:collapse;font-size:9.6pt;margin-top:2mm}
+.tab th,.tab td{border:1px solid #D9EDE2;padding:2.2mm 3mm;text-align:left}
+.tab th{background:#ECFDF5;font-weight:600}
+.tab td{height:9mm;background:#fff}
+.big{font-size:12.6pt}.big h3{font-size:15.5pt;margin-top:5mm}.big .rec-h h2{font-size:25pt}.big .rec-h{padding:9mm 8mm}
+.big .g2{grid-template-columns:74mm 1fr;gap:8mm}.big li{margin:1.6mm 0}.big .modo li{margin:3.4mm 0}.big .box{padding:5mm 6mm;margin:4mm 0}
+.big .card{padding:7mm 8mm}.big .stack{gap:7mm}.big .ex .num{font-size:44pt}.big .facil{font-size:11pt;padding:3mm 4mm}
+.dias{display:flex;gap:2mm;margin-top:3mm;align-items:center;font-size:9pt;font-weight:600}
+.dias span{width:9mm;height:9mm;border:1.6px solid #0B3D2E;border-radius:2mm;display:grid;place-content:center;font-size:7.5pt;color:#6B8A7E}
+.passo{display:flex;gap:4mm;margin:3mm 0;align-items:flex-start}
+.passo b.n{min-width:11mm;height:11mm;border-radius:50%;background:#16A34A;color:#fff;display:grid;place-content:center;font:800 14pt Poppins}
+.passo h4{font-size:12.5pt;margin:.6mm 0 .6mm}
+</style></head><body><section class="pg capa" style="--c:#0891B2"><div><svg viewBox="0 0 64 64" width="64"><circle cx="32" cy="32" r="30" fill="#0B3D2E"/>
+<circle cx="32" cy="27" r="11" fill="#FBBF24"/>
+<g stroke="#FBBF24" stroke-width="3.5" stroke-linecap="round"><path d="M32 8v5M14 27h5M45 27h5M19 14l3.5 3.5M45 14l-3.5 3.5"/></g>
+<path d="M14 44c10-8 26-8 36 0-10 8-26 8-36 0z" fill="#16A34A"/><path d="M18 44h28" stroke="#0B3D2E" stroke-width="2"/></svg><p class="k" style="margin-top:12mm">Módulo 4</p><h1>10 hábitos que<br>ajudam a perder peso</h1><p class="sub">Pequenas mudanças que somam. Um hábito novo a cada 3 dias, sem virar a vida de cabeça para baixo.</p><span class="selo">Simples · diário · sustentável</span></div><div class="big">04</div><p style="font-size:9pt;opacity:.8">Seca Rápido Verão 2027</p></section><section class="pg big" style="--c:#0891B2"><div class="top"><svg viewBox="0 0 64 64" width="24"><circle cx="32" cy="32" r="30" fill="#0B3D2E"/>
+<circle cx="32" cy="27" r="11" fill="#FBBF24"/>
+<g stroke="#FBBF24" stroke-width="3.5" stroke-linecap="round"><path d="M32 8v5M14 27h5M45 27h5M19 14l3.5 3.5M45 14l-3.5 3.5"/></g>
+<path d="M14 44c10-8 26-8 36 0-10 8-26 8-36 0z" fill="#16A34A"/><path d="M18 44h28" stroke="#0B3D2E" stroke-width="2"/></svg><b>Seca Rápido Verão 2027</b><span>Módulo 4</span></div><h2 class="t">Os 10 hábitos</h2><div class="stack"><div class="card" style="--c:#0891B2"><p style="margin:0;font-size:8.5pt;font-weight:700;color:#0891B2">HÁBITO 1</p><h3 style="font-size:15pt">Beba água antes de cada refeição</h3><p>Muita gente confunde sede com fome. Um copo antes do café, do almoço e do jantar ajuda a comer na medida certa.</p><div class="facil" style="background:#E6F6FA"><b>Como aplicar:</b> Deixe uma garrafa de 1 litro à vista na mesa ou na bolsa e acabe com ela até o almoço.</div><div class="dias">Marque 7 dias:<span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span></div></div><div class="card" style="--c:#0891B2"><p style="margin:0;font-size:8.5pt;font-weight:700;color:#0891B2">HÁBITO 2</p><h3 style="font-size:15pt">Proteína em toda refeição</h3><p>Ovo, frango, carne, peixe, iogurte ou feijão. A proteína é o que mais segura a fome.</p><div class="facil" style="background:#E6F6FA"><b>Como aplicar:</b> Antes de montar o prato, pergunte: onde está a proteína?</div><div class="dias">Marque 7 dias:<span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span></div></div><div class="card" style="--c:#0891B2"><p style="margin:0;font-size:8.5pt;font-weight:700;color:#0891B2">HÁBITO 3</p><h3 style="font-size:15pt">Metade do prato com legumes</h3><p>Legumes e verduras dão volume, fibra e saciedade com pouca caloria.</p><div class="facil" style="background:#E6F6FA"><b>Como aplicar:</b> Comece a refeição pela salada. Quando chegar no resto, a fome já diminuiu.</div><div class="dias">Marque 7 dias:<span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span></div></div></div><div class="rod"><span>Seca Rápido Verão 2027</span><span>Uso pessoal. Proibida a revenda.</span></div></section><section class="pg big" style="--c:#0891B2"><div class="top"><svg viewBox="0 0 64 64" width="24"><circle cx="32" cy="32" r="30" fill="#0B3D2E"/>
+<circle cx="32" cy="27" r="11" fill="#FBBF24"/>
+<g stroke="#FBBF24" stroke-width="3.5" stroke-linecap="round"><path d="M32 8v5M14 27h5M45 27h5M19 14l3.5 3.5M45 14l-3.5 3.5"/></g>
+<path d="M14 44c10-8 26-8 36 0-10 8-26 8-36 0z" fill="#16A34A"/><path d="M18 44h28" stroke="#0B3D2E" stroke-width="2"/></svg><b>Seca Rápido Verão 2027</b><span>Módulo 4</span></div><h2 class="t">Os 10 hábitos (continuação)</h2><div class="stack"><div class="card" style="--c:#0891B2"><p style="margin:0;font-size:8.5pt;font-weight:700;color:#0891B2">HÁBITO 4</p><h3 style="font-size:15pt">Durma pelo menos 7 horas</h3><p>Quem dorme pouco sente mais fome e mais vontade de doce no dia seguinte.</p><div class="facil" style="background:#E6F6FA"><b>Como aplicar:</b> Celular longe da cama e um horário fixo para deitar, inclusive no fim de semana.</div><div class="dias">Marque 7 dias:<span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span></div></div><div class="card" style="--c:#0891B2"><p style="margin:0;font-size:8.5pt;font-weight:700;color:#0891B2">HÁBITO 5</p><h3 style="font-size:15pt">Ande todos os dias</h3><p>Caminhar não cansa e gasta energia todos os dias. Some passos aos poucos até chegar perto de 7 a 8 mil.</p><div class="facil" style="background:#E6F6FA"><b>Como aplicar:</b> 10 minutos de caminhada depois do almoço e do jantar.</div><div class="dias">Marque 7 dias:<span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span></div></div><div class="card" style="--c:#0891B2"><p style="margin:0;font-size:8.5pt;font-weight:700;color:#0891B2">HÁBITO 6</p><h3 style="font-size:15pt">Coma sem tela e devagar</h3><p>O corpo leva uns 20 minutos para avisar que está satisfeito. Comendo rápido e distraído, você passa do ponto.</p><div class="facil" style="background:#E6F6FA"><b>Como aplicar:</b> Garfo no prato entre uma garfada e outra. Nada de comer em pé ou na frente da TV.</div><div class="dias">Marque 7 dias:<span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span></div></div></div><div class="rod"><span>Seca Rápido Verão 2027</span><span>Uso pessoal. Proibida a revenda.</span></div></section><section class="pg big" style="--c:#0891B2"><div class="top"><svg viewBox="0 0 64 64" width="24"><circle cx="32" cy="32" r="30" fill="#0B3D2E"/>
+<circle cx="32" cy="27" r="11" fill="#FBBF24"/>
+<g stroke="#FBBF24" stroke-width="3.5" stroke-linecap="round"><path d="M32 8v5M14 27h5M45 27h5M19 14l3.5 3.5M45 14l-3.5 3.5"/></g>
+<path d="M14 44c10-8 26-8 36 0-10 8-26 8-36 0z" fill="#16A34A"/><path d="M18 44h28" stroke="#0B3D2E" stroke-width="2"/></svg><b>Seca Rápido Verão 2027</b><span>Módulo 4</span></div><h2 class="t">Os 10 hábitos (continuação)</h2><div class="stack"><div class="card" style="--c:#0891B2"><p style="margin:0;font-size:8.5pt;font-weight:700;color:#0891B2">HÁBITO 7</p><h3 style="font-size:15pt">Planeje a semana no domingo</h3><p>Quem decide o que vai comer com fome escolhe pior.</p><div class="facil" style="background:#E6F6FA"><b>Como aplicar:</b> Reserve 2 horas no domingo para comprar e deixar 3 receitas do Módulo 1 prontas.</div><div class="dias">Marque 7 dias:<span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span></div></div><div class="card" style="--c:#0891B2"><p style="margin:0;font-size:8.5pt;font-weight:700;color:#0891B2">HÁBITO 8</p><h3 style="font-size:15pt">Corte as calorias que você bebe</h3><p>Refrigerante, suco de caixinha, café adoçado e álcool somam muito sem tirar a fome.</p><div class="facil" style="background:#E6F6FA"><b>Como aplicar:</b> Troque por água com gás e limão, chá gelado sem açúcar ou café puro.</div><div class="dias">Marque 7 dias:<span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span></div></div><div class="card" style="--c:#0891B2"><p style="margin:0;font-size:8.5pt;font-weight:700;color:#0891B2">HÁBITO 9</p><h3 style="font-size:15pt">Tenha um lanche pronto</h3><p>Fome sem plano vira biscoito, salgado ou fast-food.</p><div class="facil" style="background:#E6F6FA"><b>Como aplicar:</b> Deixe na bolsa uma fruta, um iogurte ou um punhado de amendoim.</div><div class="dias">Marque 7 dias:<span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span></div></div></div><div class="rod"><span>Seca Rápido Verão 2027</span><span>Uso pessoal. Proibida a revenda.</span></div></section><section class="pg big" style="--c:#0891B2"><div class="top"><svg viewBox="0 0 64 64" width="24"><circle cx="32" cy="32" r="30" fill="#0B3D2E"/>
+<circle cx="32" cy="27" r="11" fill="#FBBF24"/>
+<g stroke="#FBBF24" stroke-width="3.5" stroke-linecap="round"><path d="M32 8v5M14 27h5M45 27h5M19 14l3.5 3.5M45 14l-3.5 3.5"/></g>
+<path d="M14 44c10-8 26-8 36 0-10 8-26 8-36 0z" fill="#16A34A"/><path d="M18 44h28" stroke="#0B3D2E" stroke-width="2"/></svg><b>Seca Rápido Verão 2027</b><span>Módulo 4</span></div><h2 class="t">Os 10 hábitos (continuação)</h2><div class="stack"><div class="card" style="--c:#0891B2"><p style="margin:0;font-size:8.5pt;font-weight:700;color:#0891B2">HÁBITO 10</p><h3 style="font-size:15pt">Regra dos 80/20</h3><p>Ninguém mantém nada perfeito. Se 80% das suas refeições seguirem o plano, você evolui.</p><div class="facil" style="background:#E6F6FA"><b>Como aplicar:</b> Escolha uma refeição livre na semana, sem culpa, e volte ao plano na seguinte.</div><div class="dias">Marque 7 dias:<span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span></div></div></div><div class="rod"><span>Seca Rápido Verão 2027</span><span>Uso pessoal. Proibida a revenda.</span></div></section></body></html>

@@ -1,0 +1,90 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><title>Módulo 2 · 10 exercícios em casa</title><style>
+@font-face{font-family:Poppins;font-weight:400;src:url(../fonts/poppins-latin-400-normal.woff2)}
+@font-face{font-family:Poppins;font-weight:500;src:url(../fonts/poppins-latin-500-normal.woff2)}
+@font-face{font-family:Poppins;font-weight:600;src:url(../fonts/poppins-latin-600-normal.woff2)}
+@font-face{font-family:Poppins;font-weight:700;src:url(../fonts/poppins-latin-700-normal.woff2)}
+@font-face{font-family:Poppins;font-weight:800;src:url(../fonts/poppins-latin-800-normal.woff2)}
+@page{size:A4;margin:0}
+*{box-sizing:border-box}
+body{margin:0;font:10.4pt/1.55 Poppins,sans-serif;color:#0B3D2E}
+h1,h2,h3,h4{line-height:1.12;margin:0;font-weight:700}
+b{font-weight:700}
+.pg{width:210mm;height:297mm;padding:12mm 15mm 10mm;position:relative;overflow:hidden;break-after:page;display:flex;flex-direction:column;background:#F8FAF8}
+.top{display:flex;align-items:center;gap:2.5mm;padding-bottom:3mm;margin-bottom:4mm;border-bottom:1.5px solid #D9EDE2}
+.top b{font-size:10.5pt;font-weight:700}
+.top span{margin-left:auto;font:600 8.5pt Poppins;color:#fff;padding:1.2mm 3.6mm;border-radius:20mm;background:var(--c)}
+.rod{margin-top:auto;font-size:7.8pt;color:#6B8A7E;display:flex;justify-content:space-between;border-top:1px solid #D9EDE2;padding-top:2mm}
+h2.t{font-size:22pt;font-weight:800;margin:1mm 0 2.5mm;letter-spacing:-.3pt}
+h3{font-size:13pt;margin:3.5mm 0 1.5mm}
+p{margin:1.1mm 0}
+ul,ol{margin:1mm 0;padding-left:5.5mm}
+li{margin:.7mm 0}
+.box{background:#ECFDF5;border-radius:4mm;padding:3.5mm 5mm;margin:2.5mm 0;border-left:4px solid var(--c)}
+.aviso{font-size:8pt;color:#4B6B5F;background:#EEF3F0;border-radius:3mm;padding:3mm 4mm}
+.capa{color:#fff;justify-content:space-between;padding:18mm 17mm;background:radial-gradient(120mm 120mm at 85% 12%,rgba(251,191,36,.55),transparent 60%),linear-gradient(160deg,var(--c),#0B3D2E 120%)}
+.capa .k{font:600 12pt Poppins;letter-spacing:2pt;text-transform:uppercase;opacity:.85}
+.capa h1{font-size:50pt;font-weight:800;line-height:1;letter-spacing:-1pt;margin-top:4mm}
+.capa .sub{font:500 15pt/1.4 Poppins;max-width:150mm;margin-top:6mm;opacity:.95}
+.capa .big{font:800 190pt/0.8 Poppins;opacity:.18;position:absolute;right:10mm;bottom:22mm}
+.selo{display:inline-block;background:#FBBF24;color:#0B3D2E;font:700 12pt Poppins;padding:2.5mm 6mm;border-radius:20mm;margin-top:7mm}
+.rec-h{background:var(--c);color:#fff;border-radius:5mm;padding:6mm 7mm;position:relative;overflow:hidden}
+.rec-h .n{position:absolute;right:5mm;top:-6mm;font:800 70pt Poppins;opacity:.2}
+.rec-h h2{font-size:21pt;font-weight:800;max-width:140mm}
+.chips{display:flex;gap:2.5mm;margin-top:3mm}
+.chip{background:rgba(255,255,255,.2);border-radius:20mm;padding:1mm 3.5mm;font-size:9pt;font-weight:600}
+.g2{display:grid;grid-template-columns:66mm 1fr;gap:6mm;margin-top:4mm}
+.ing li{list-style:none;margin-left:-5.5mm;padding-left:7mm;position:relative}
+.ing li:before{content:"";position:absolute;left:0;top:1.4mm;width:3.4mm;height:3.4mm;border:1.6px solid var(--c);border-radius:1mm}
+.modo{counter-reset:p;padding:0;list-style:none}
+.modo li{counter-increment:p;position:relative;padding-left:10mm;margin:2.2mm 0}
+.modo li:before{content:counter(p);position:absolute;left:0;top:0;width:7mm;height:7mm;border-radius:50%;background:var(--c);color:#fff;font:700 9.5pt Poppins;display:grid;place-content:center}
+.card{background:#fff;border:1.5px solid #D9EDE2;border-radius:5mm;padding:5mm 6mm;break-inside:avoid;box-shadow:0 2mm 5mm rgba(11,61,46,.05)}
+.card h3{margin:0 0 1.5mm;color:var(--c)}
+.tag{display:inline-block;background:#ECFDF5;color:#0B3D2E;border-radius:20mm;padding:.6mm 3mm;font-size:8.5pt;font-weight:600}
+.stack{display:flex;flex-direction:column;gap:5mm}
+.ex{display:grid;grid-template-columns:22mm 1fr;gap:5mm;align-items:start}
+.ex .num{font:800 34pt/1 Poppins;color:var(--c)}
+.facil{background:#FFF7E6;border-radius:3mm;padding:2mm 3mm;font-size:9pt;margin-top:2mm}
+.cal{display:grid;grid-template-columns:repeat(5,1fr);gap:2.5mm}
+.cal div{background:#fff;border:1.5px solid #D9EDE2;border-radius:3mm;padding:2mm 2.5mm;height:37mm;font-size:8pt;line-height:1.35;position:relative}
+.cal b{font:800 13pt Poppins;color:#0B3D2E}
+.cal i{font-style:normal;font-size:7pt;font-weight:700;text-transform:uppercase;letter-spacing:.4pt;color:#fff;background:var(--c);border-radius:10mm;padding:.3mm 2mm;margin-left:1.5mm;vertical-align:middle}
+.cal div:after{content:"";position:absolute;right:2mm;bottom:2mm;width:4.5mm;height:4.5mm;border:1.5px solid #0B3D2E;border-radius:1mm}
+.tab{width:100%;border-collapse:collapse;font-size:9.6pt;margin-top:2mm}
+.tab th,.tab td{border:1px solid #D9EDE2;padding:2.2mm 3mm;text-align:left}
+.tab th{background:#ECFDF5;font-weight:600}
+.tab td{height:9mm;background:#fff}
+.big{font-size:12.6pt}.big h3{font-size:15.5pt;margin-top:5mm}.big .rec-h h2{font-size:25pt}.big .rec-h{padding:9mm 8mm}
+.big .g2{grid-template-columns:74mm 1fr;gap:8mm}.big li{margin:1.6mm 0}.big .modo li{margin:3.4mm 0}.big .box{padding:5mm 6mm;margin:4mm 0}
+.big .card{padding:7mm 8mm}.big .stack{gap:7mm}.big .ex .num{font-size:44pt}.big .facil{font-size:11pt;padding:3mm 4mm}
+.dias{display:flex;gap:2mm;margin-top:3mm;align-items:center;font-size:9pt;font-weight:600}
+.dias span{width:9mm;height:9mm;border:1.6px solid #0B3D2E;border-radius:2mm;display:grid;place-content:center;font-size:7.5pt;color:#6B8A7E}
+.passo{display:flex;gap:4mm;margin:3mm 0;align-items:flex-start}
+.passo b.n{min-width:11mm;height:11mm;border-radius:50%;background:#16A34A;color:#fff;display:grid;place-content:center;font:800 14pt Poppins}
+.passo h4{font-size:12.5pt;margin:.6mm 0 .6mm}
+</style></head><body><section class="pg capa" style="--c:#F97316"><div><svg viewBox="0 0 64 64" width="64"><circle cx="32" cy="32" r="30" fill="#0B3D2E"/>
+<circle cx="32" cy="27" r="11" fill="#FBBF24"/>
+<g stroke="#FBBF24" stroke-width="3.5" stroke-linecap="round"><path d="M32 8v5M14 27h5M45 27h5M19 14l3.5 3.5M45 14l-3.5 3.5"/></g>
+<path d="M14 44c10-8 26-8 36 0-10 8-26 8-36 0z" fill="#16A34A"/><path d="M18 44h28" stroke="#0B3D2E" stroke-width="2"/></svg><p class="k" style="margin-top:12mm">Módulo 2</p><h1>10 exercícios<br>em casa para secar</h1><p class="sub">Um circuito sem equipamento, que você faz na sala, em 20 a 30 minutos. Três níveis para evoluir até o verão.</p><span class="selo">Sem academia · sem equipamento</span></div><div class="big">02</div><p style="font-size:9pt;opacity:.8">Seca Rápido Verão 2027</p></section><section class="pg" style="--c:#F97316"><div class="top"><svg viewBox="0 0 64 64" width="24"><circle cx="32" cy="32" r="30" fill="#0B3D2E"/>
+<circle cx="32" cy="27" r="11" fill="#FBBF24"/>
+<g stroke="#FBBF24" stroke-width="3.5" stroke-linecap="round"><path d="M32 8v5M14 27h5M45 27h5M19 14l3.5 3.5M45 14l-3.5 3.5"/></g>
+<path d="M14 44c10-8 26-8 36 0-10 8-26 8-36 0z" fill="#16A34A"/><path d="M18 44h28" stroke="#0B3D2E" stroke-width="2"/></svg><b>Seca Rápido Verão 2027</b><span>Módulo 2</span></div><h2 class="t">Como treinar</h2>
+<p>Faça o circuito <b>3 a 4 vezes por semana</b>, com 1 dia de descanso entre os treinos. Nos outros dias, caminhe.</p>
+<div class="stack"><div class="card"><h3>Nível 1 · Começando</h3><span class="tag">Semanas 1 e 2</span><p style="margin-top:2mm">30 segundos de exercício e 30 de descanso. Faça os 10 exercícios em sequência: isso é 1 volta (10 min). Faça 2 voltas.</p></div><div class="card"><h3>Nível 2 · Pegando ritmo</h3><span class="tag">Semanas 3 e 4</span><p style="margin-top:2mm">40 segundos de exercício e 20 de descanso. 2 voltas (20 min). Use a versão normal de todos os exercícios.</p></div><div class="card"><h3>Nível 3 · Até o verão</h3><span class="tag">Semana 5 em diante</span><p style="margin-top:2mm">45 segundos de exercício e 15 de descanso. 3 voltas (30 min). Use mochila mais pesada na remada e no agachamento.</p></div></div>
+<h3>Antes de começar</h3>
+<ul class=""><li>Aqueça 3 minutos: marcha no lugar, giros de braço e 10 agachamentos leves.</li><li>Técnica antes de velocidade. Se o movimento perder a forma, faça a versão mais fácil.</li><li>Use um timer de intervalo no celular (procure por 'timer HIIT' na loja de apps).</li><li>Tenha água por perto. Pare se sentir dor no peito, tontura ou dor na articulação.</li></ul><div class="rod"><span>Seca Rápido Verão 2027</span><span>Uso pessoal. Proibida a revenda.</span></div></section><section class="pg big" style="--c:#F97316"><div class="top"><svg viewBox="0 0 64 64" width="24"><circle cx="32" cy="32" r="30" fill="#0B3D2E"/>
+<circle cx="32" cy="27" r="11" fill="#FBBF24"/>
+<g stroke="#FBBF24" stroke-width="3.5" stroke-linecap="round"><path d="M32 8v5M14 27h5M45 27h5M19 14l3.5 3.5M45 14l-3.5 3.5"/></g>
+<path d="M14 44c10-8 26-8 36 0-10 8-26 8-36 0z" fill="#16A34A"/><path d="M18 44h28" stroke="#0B3D2E" stroke-width="2"/></svg><b>Seca Rápido Verão 2027</b><span>Módulo 2</span></div><h2 class="t">Os exercícios</h2><div class="stack"><div class="card ex" style="--c:#F97316"><div class="num">01</div><div><h3>Agachamento</h3><span class="tag">Pernas e glúteos</span><ol class="modo"><li>Pés na largura dos ombros.</li><li>Desça como se fosse sentar numa cadeira, peito aberto.</li><li>Suba empurrando o chão com o pé inteiro.</li></ol><div class="facil"><b>Versão mais fácil:</b> Sente e levante de uma cadeira.</div></div></div><div class="card ex" style="--c:#F97316"><div class="num">02</div><div><h3>Afundo para trás</h3><span class="tag">Pernas e glúteos</span><ol class="modo"><li>Dê um passo grande para trás.</li><li>Desça o joelho de trás em direção ao chão.</li><li>Volte e troque de perna.</li></ol><div class="facil"><b>Versão mais fácil:</b> Apoie a mão numa parede.</div></div></div></div><div class="rod"><span>Seca Rápido Verão 2027</span><span>Uso pessoal. Proibida a revenda.</span></div></section><section class="pg big" style="--c:#F97316"><div class="top"><svg viewBox="0 0 64 64" width="24"><circle cx="32" cy="32" r="30" fill="#0B3D2E"/>
+<circle cx="32" cy="27" r="11" fill="#FBBF24"/>
+<g stroke="#FBBF24" stroke-width="3.5" stroke-linecap="round"><path d="M32 8v5M14 27h5M45 27h5M19 14l3.5 3.5M45 14l-3.5 3.5"/></g>
+<path d="M14 44c10-8 26-8 36 0-10 8-26 8-36 0z" fill="#16A34A"/><path d="M18 44h28" stroke="#0B3D2E" stroke-width="2"/></svg><b>Seca Rápido Verão 2027</b><span>Módulo 2</span></div><h2 class="t">Os exercícios</h2><div class="stack"><div class="card ex" style="--c:#F97316"><div class="num">03</div><div><h3>Elevação de quadril (ponte)</h3><span class="tag">Glúteos e posterior</span><ol class="modo"><li>Deitado, joelhos dobrados.</li><li>Suba o quadril apertando o glúteo.</li><li>Segure 2 segundos e desça devagar.</li></ol><div class="facil"><b>Versão mais fácil:</b> Suba menos, sem pausa.</div></div></div><div class="card ex" style="--c:#F97316"><div class="num">04</div><div><h3>Flexão de braço</h3><span class="tag">Peito, ombros e braços</span><ol class="modo"><li>Corpo reto como uma tábua.</li><li>Desça o peito em direção ao chão.</li><li>Empurre para subir sem deixar o quadril cair.</li></ol><div class="facil"><b>Versão mais fácil:</b> Mãos na parede ou joelhos no chão.</div></div></div></div><div class="rod"><span>Seca Rápido Verão 2027</span><span>Uso pessoal. Proibida a revenda.</span></div></section><section class="pg big" style="--c:#F97316"><div class="top"><svg viewBox="0 0 64 64" width="24"><circle cx="32" cy="32" r="30" fill="#0B3D2E"/>
+<circle cx="32" cy="27" r="11" fill="#FBBF24"/>
+<g stroke="#FBBF24" stroke-width="3.5" stroke-linecap="round"><path d="M32 8v5M14 27h5M45 27h5M19 14l3.5 3.5M45 14l-3.5 3.5"/></g>
+<path d="M14 44c10-8 26-8 36 0-10 8-26 8-36 0z" fill="#16A34A"/><path d="M18 44h28" stroke="#0B3D2E" stroke-width="2"/></svg><b>Seca Rápido Verão 2027</b><span>Módulo 2</span></div><h2 class="t">Os exercícios</h2><div class="stack"><div class="card ex" style="--c:#F97316"><div class="num">05</div><div><h3>Remada com mochila</h3><span class="tag">Costas e postura</span><ol class="modo"><li>Tronco inclinado à frente, costas retas.</li><li>Puxe a mochila até o umbigo.</li><li>Desça devagar.</li></ol><div class="facil"><b>Versão mais fácil:</b> Mochila mais leve.</div></div></div><div class="card ex" style="--c:#F97316"><div class="num">06</div><div><h3>Prancha</h3><span class="tag">Abdômen e lombar</span><ol class="modo"><li>Antebraços no chão, corpo reto.</li><li>Aperte glúteo e abdômen.</li><li>Respire normal. Pare se o quadril cair.</li></ol><div class="facil"><b>Versão mais fácil:</b> Joelhos no chão.</div></div></div></div><div class="rod"><span>Seca Rápido Verão 2027</span><span>Uso pessoal. Proibida a revenda.</span></div></section><section class="pg big" style="--c:#F97316"><div class="top"><svg viewBox="0 0 64 64" width="24"><circle cx="32" cy="32" r="30" fill="#0B3D2E"/>
+<circle cx="32" cy="27" r="11" fill="#FBBF24"/>
+<g stroke="#FBBF24" stroke-width="3.5" stroke-linecap="round"><path d="M32 8v5M14 27h5M45 27h5M19 14l3.5 3.5M45 14l-3.5 3.5"/></g>
+<path d="M14 44c10-8 26-8 36 0-10 8-26 8-36 0z" fill="#16A34A"/><path d="M18 44h28" stroke="#0B3D2E" stroke-width="2"/></svg><b>Seca Rápido Verão 2027</b><span>Módulo 2</span></div><h2 class="t">Os exercícios</h2><div class="stack"><div class="card ex" style="--c:#F97316"><div class="num">07</div><div><h3>Escalador</h3><span class="tag">Corpo todo e cardio</span><ol class="modo"><li>Posição de flexão, braços esticados.</li><li>Traga um joelho ao peito e troque.</li><li>Quadril baixo e firme.</li></ol><div class="facil"><b>Versão mais fácil:</b> Devagar, um joelho de cada vez.</div></div></div><div class="card ex" style="--c:#F97316"><div class="num">08</div><div><h3>Polichinelo</h3><span class="tag">Cardio</span><ol class="modo"><li>Pule abrindo pernas e braços.</li><li>Volte fechando.</li><li>Aterrisse com joelhos levemente dobrados.</li></ol><div class="facil"><b>Versão mais fácil:</b> Sem pular: abra uma perna de cada vez.</div></div></div></div><div class="rod"><span>Seca Rápido Verão 2027</span><span>Uso pessoal. Proibida a revenda.</span></div></section><section class="pg big" style="--c:#F97316"><div class="top"><svg viewBox="0 0 64 64" width="24"><circle cx="32" cy="32" r="30" fill="#0B3D2E"/>
+<circle cx="32" cy="27" r="11" fill="#FBBF24"/>
+<g stroke="#FBBF24" stroke-width="3.5" stroke-linecap="round"><path d="M32 8v5M14 27h5M45 27h5M19 14l3.5 3.5M45 14l-3.5 3.5"/></g>
+<path d="M14 44c10-8 26-8 36 0-10 8-26 8-36 0z" fill="#16A34A"/><path d="M18 44h28" stroke="#0B3D2E" stroke-width="2"/></svg><b>Seca Rápido Verão 2027</b><span>Módulo 2</span></div><h2 class="t">Os exercícios</h2><div class="stack"><div class="card ex" style="--c:#F97316"><div class="num">09</div><div><h3>Inseto morto (dead bug)</h3><span class="tag">Abdômen</span><ol class="modo"><li>Deitado, braços para o teto, joelhos dobrados no ar.</li><li>Estique braço e perna opostos sem tirar a lombar do chão.</li><li>Volte e troque o lado.</li></ol><div class="facil"><b>Versão mais fácil:</b> Mexa só as pernas.</div></div></div><div class="card ex" style="--c:#F97316"><div class="num">10</div><div><h3>Burpee adaptado</h3><span class="tag">Corpo todo e cardio</span><ol class="modo"><li>Agache e apoie as mãos no chão.</li><li>Leve os pés para trás um de cada vez, volte e fique em pé.</li><li>Ritmo constante.</li></ol><div class="facil"><b>Versão mais fácil:</b> Sem pulo e sem flexão.</div></div></div></div><div class="rod"><span>Seca Rápido Verão 2027</span><span>Uso pessoal. Proibida a revenda.</span></div></section></body></html>
