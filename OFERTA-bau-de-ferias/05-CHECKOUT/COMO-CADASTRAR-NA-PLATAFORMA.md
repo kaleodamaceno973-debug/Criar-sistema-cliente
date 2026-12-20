@@ -1,7 +1,7 @@
-# Como criar o checkout do Baú de Férias na Cakto (passo a passo)
+# Como criar o checkout do Baú de Férias (Lowify, Cakto, Kiwify ou similar)
 
-> Você faz isso sozinho(a) na sua conta. Eu não acesso a Cakto.
-> Os nomes dos menus podem variar um pouco: procure pelo equivalente.
+> Você usa a **Lowify**. Os campos são os mesmos em qualquer plataforma; só os nomes dos menus mudam.
+> Você faz isso na sua conta. Eu não acesso a plataforma. Se travar, mande print da tela.
 
 ## 0. Antes de começar (separe estes arquivos)
 
@@ -12,11 +12,11 @@
 | `05-CHECKOUT/entrega/Bau-de-Ferias-Completo.zip` | O que o cliente recebe (6 PDFs) |
 
 ## 1. Criar a conta
-1. Entre em **cakto.com.br** e crie a conta de produtor.
-2. Complete o cadastro (CPF ou CNPJ, dados bancários para receber). Sem isso a Cakto não libera as vendas.
+1. Entre na Lowify e crie/complete sua conta de produtor.
+2. Complete o cadastro (CPF ou CNPJ, dados bancários para receber). Sem isso a plataforma não libera as vendas.
 
 ## 2. Criar o produto
-Menu **Produtos → Criar produto → Produto digital**.
+Procure **Produtos → Novo produto** (tipo: produto digital / e-book / PDF).
 
 | Campo | O que colocar |
 |---|---|
@@ -33,7 +33,7 @@ Menu **Produtos → Criar produto → Produto digital**.
 ## 3. Entrega do produto (o que o cliente recebe)
 Escolha **uma** das opções:
 
-- **A) Área de membros da Cakto (recomendado):** crie um conteúdo/módulo "Baú de Férias" e suba os 6 PDFs (ou o ZIP). O cliente recebe o acesso por e-mail automaticamente.
+- **A) Área de membros da plataforma (recomendado, se existir):** crie um conteúdo/módulo "Baú de Férias" e suba os 6 PDFs (ou o ZIP). O cliente recebe o acesso por e-mail automaticamente.
 - **B) Link externo:** suba o `Bau-de-Ferias-Completo.zip` no Google Drive, deixe como "Qualquer pessoa com o link pode ver" e cole esse link no campo de entrega/obrigado.
 
 ## 4. Personalizar o checkout
@@ -52,7 +52,7 @@ Escolha **uma** das opções:
 No produto, procure **Pixel / Rastreamento → Facebook** e cole o ID do seu Pixel.
 
 ## 6. Pegue o link e me mande
-Copie o **link do checkout** (algo como `pay.cakto.com.br/xxxx`) e me envie.
+Copie o **link do checkout** (o link de pagamento que a Lowify gerar) e me envie.
 Eu coloco o link nos botões da página (`bau-de-ferias.vercel.app`) e publico de novo.
 Se tiver o ID do Pixel, me mande também.
 
