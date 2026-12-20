@@ -1,0 +1,70 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><title>Bônus 2 · Planner de 8 semanas</title><style>
+@font-face{font-family:Fredoka;font-weight:500;src:url(../fonts/Fredoka-500.ttf)}
+@font-face{font-family:Fredoka;font-weight:600;src:url(../fonts/Fredoka-600.ttf)}
+@font-face{font-family:Fredoka;font-weight:700;src:url(../fonts/Fredoka-700.ttf)}
+@font-face{font-family:Nunito;font-weight:400;src:url(../fonts/Nunito-400.ttf)}
+@font-face{font-family:Nunito;font-weight:700;src:url(../fonts/Nunito-700.ttf)}
+@font-face{font-family:Nunito;font-weight:800;src:url(../fonts/Nunito-800.ttf)}
+@page{size:A4;margin:0}
+*{box-sizing:border-box}
+body{margin:0;font:10.5pt/1.48 Nunito,sans-serif;color:#16181D}
+h1,h2,h3,h4{font-family:Fredoka;line-height:1.1;margin:0}
+b{font-weight:800}
+.pg{width:210mm;height:297mm;padding:12mm 14mm 10mm;position:relative;overflow:hidden;break-after:page;display:flex;flex-direction:column}
+.top{display:flex;align-items:center;gap:2.5mm;border-bottom:2px solid #E9EAEE;padding-bottom:2.5mm;margin-bottom:4mm}
+.top b{font-family:Fredoka;font-weight:700;font-size:12pt}
+.top span{margin-left:auto;font:600 9.5pt Fredoka;color:#fff;padding:1.2mm 3.5mm;border-radius:20mm;background:var(--c,#16181D)}
+.rod{margin-top:auto;font-size:8pt;color:#80838C;display:flex;justify-content:space-between;border-top:1px solid #E9EAEE;padding-top:2mm}
+h2.t{font-size:23pt;margin:1mm 0 2.5mm}
+h3{font-size:13.5pt;margin:3.5mm 0 1.5mm}
+p{margin:1.1mm 0}
+ul,ol{margin:1mm 0;padding-left:5.5mm}
+li{margin:.5mm 0}
+.box{background:#F3F4F7;border-radius:4mm;padding:3.5mm 5mm;margin:2.5mm 0}
+.box.l{background:#F4FBD9}
+.box.r{background:#FFECEC}
+.box.b{background:#E9F0FF}
+.aviso{font-size:8.5pt;color:#55585F;background:#F3F4F7;border-radius:3mm;padding:3mm 4mm}
+.capa{background:#16181D;color:#fff;padding:18mm 17mm;justify-content:space-between}
+.capa h1{font-size:66pt;font-weight:700;line-height:.95}
+.capa h1 em{font-style:normal;color:#D7F75B}
+.capa .sub{font:500 18pt/1.3 Fredoka;max-width:155mm;margin-top:6mm;color:#E6E7EA}
+.chips{display:flex;gap:3mm;flex-wrap:wrap;margin-top:7mm}
+.chip{font:700 12.5pt Fredoka;padding:2.5mm 5mm;border-radius:20mm;background:#fff;color:#16181D}
+.chip.r{background:#FF5A5F;color:#fff}.chip.b{background:#2F6BFF;color:#fff}.chip.l{background:#D7F75B}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:4mm}
+.c4{display:grid;grid-template-columns:1fr 1fr;gap:4mm}
+.card{border:2px solid #16181D;border-radius:4mm;padding:3.5mm 4.5mm;break-inside:avoid}
+.card h4{font-size:12.5pt;margin-bottom:1.5mm}
+.tab{width:100%;border-collapse:collapse;font-size:10pt;margin-top:2mm}
+.tab th,.tab td{border:1px solid #E1E3E8;padding:2mm 2.6mm;text-align:left;vertical-align:top}
+.tab th{background:#F3F4F7;font-family:Fredoka;font-weight:600}
+.tr{background:#FFECEC!important}.tb{background:#E9F0FF!important}
+.treino{border:2px solid #16181D;border-radius:4mm;overflow:hidden;break-inside:avoid}
+.treino .h{background:var(--c);color:#fff;padding:2.2mm 4mm;display:flex;gap:3mm;align-items:center}
+.treino .h b{font:700 18pt Fredoka;background:#fff;color:var(--c);width:9mm;height:9mm;border-radius:2.5mm;display:grid;place-content:center}
+.treino .h span{font:600 12pt Fredoka}
+.treino ol{margin:0;padding:2.5mm 4mm 3mm 9mm;font-size:10pt}
+.treino li{margin:.9mm 0}
+.treino li i{font-style:normal;color:#80838C;float:right;font-size:9pt}
+.ex{border:1.5px solid #E1E3E8;border-radius:3.5mm;padding:2.6mm 3.8mm;break-inside:avoid;font-size:9.4pt}
+.ex h4{font-size:11.5pt;margin-bottom:1mm}
+.ex ol{padding-left:4.5mm;margin:0}
+.ex .fd{display:flex;gap:3mm;margin-top:1.5mm;font-size:8.6pt}
+.ex .fd div{flex:1;border-radius:2mm;padding:1.2mm 2mm}
+.ex .f{background:#F4FBD9}.ex .d{background:#FFF1E0}
+.grid-ex{display:grid;grid-template-columns:1fr 1fr;gap:3mm}
+.num{display:flex;gap:4mm;align-items:flex-start;margin:2.6mm 0}
+.num b.n{font:700 20pt Fredoka;background:#D7F75B;border:2px solid #16181D;border-radius:3mm;min-width:12mm;height:12mm;display:grid;place-content:center}
+.num h4{font-size:13pt;margin:.5mm 0 .8mm}
+.cam{display:grid;grid-template-columns:1fr 1fr;gap:4mm;margin-top:3mm}
+.cam div{border-radius:4mm;padding:4mm 5mm;color:#fff}
+.cam h4{font-size:15pt}
+.check li{list-style:none;margin-left:-5.5mm;padding-left:8mm;position:relative}
+.check li:before{content:"";position:absolute;left:0;top:1mm;width:4mm;height:4mm;border:1.5px solid #16181D;border-radius:1mm}
+.plan th,.plan td{text-align:center;padding:1mm 1mm;height:6.3mm}
+.plan td:first-child,.plan th:first-child{text-align:left;padding-left:2.5mm;width:42mm}
+.med td{height:9mm}
+</style></head><body><section class="pg" style="--c:#16181D"><div class="top"><svg viewBox="0 0 64 64" width="26"><rect width="64" height="64" rx="16" fill="#16181D"/>
+<path d="M36 8 18 36h12l-4 20 20-30H34z" fill="#D7F75B" stroke="#16181D" stroke-width="2" stroke-linejoin="round"/></svg><b>Seca & Define</b><span>Bônus 2</span></div><h2 class="t" style="font-size:19pt;margin-bottom:0">Planner · semanas 1 a 4</h2><h3 style="margin-top:2.5mm">Semana 1</h3><table class="tab plan" style="font-size:9pt;margin-top:1mm"><tr><th>Hábito</th><th>Seg</th><th>Ter</th><th>Qua</th><th>Qui</th><th>Sex</th><th>Sáb</th><th>Dom</th></tr><tr><td>Treino feito</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>Passos (meta do dia)</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>Água (6 a 8 copos)</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>Proteína em toda refeição</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>Prato com legumes</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>Dormi 7 horas</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr></table><h3 style="margin-top:2.5mm">Semana 2</h3><table class="tab plan" style="font-size:9pt;margin-top:1mm"><tr><th>Hábito</th><th>Seg</th><th>Ter</th><th>Qua</th><th>Qui</th><th>Sex</th><th>Sáb</th><th>Dom</th></tr><tr><td>Treino feito</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>Passos (meta do dia)</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>Água (6 a 8 copos)</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>Proteína em toda refeição</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>Prato com legumes</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>Dormi 7 horas</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr></table><h3 style="margin-top:2.5mm">Semana 3</h3><table class="tab plan" style="font-size:9pt;margin-top:1mm"><tr><th>Hábito</th><th>Seg</th><th>Ter</th><th>Qua</th><th>Qui</th><th>Sex</th><th>Sáb</th><th>Dom</th></tr><tr><td>Treino feito</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>Passos (meta do dia)</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>Água (6 a 8 copos)</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>Proteína em toda refeição</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>Prato com legumes</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>Dormi 7 horas</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr></table><h3 style="margin-top:2.5mm">Semana 4</h3><table class="tab plan" style="font-size:9pt;margin-top:1mm"><tr><th>Hábito</th><th>Seg</th><th>Ter</th><th>Qua</th><th>Qui</th><th>Sex</th><th>Sáb</th><th>Dom</th></tr><tr><td>Treino feito</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>Passos (meta do dia)</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>Água (6 a 8 copos)</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>Proteína em toda refeição</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>Prato com legumes</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>Dormi 7 horas</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr></table><div class="rod"><span>Seca & Define</span><span>Uso pessoal. Proibida a revenda.</span></div></section><section class="pg" style="--c:#16181D"><div class="top"><svg viewBox="0 0 64 64" width="26"><rect width="64" height="64" rx="16" fill="#16181D"/>
+<path d="M36 8 18 36h12l-4 20 20-30H34z" fill="#D7F75B" stroke="#16181D" stroke-width="2" stroke-linejoin="round"/></svg><b>Seca & Define</b><span>Bônus 2</span></div><h2 class="t" style="font-size:19pt;margin-bottom:0">Planner · semanas 5 a 8</h2><h3 style="margin-top:2.5mm">Semana 5</h3><table class="tab plan" style="font-size:9pt;margin-top:1mm"><tr><th>Hábito</th><th>Seg</th><th>Ter</th><th>Qua</th><th>Qui</th><th>Sex</th><th>Sáb</th><th>Dom</th></tr><tr><td>Treino feito</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>Passos (meta do dia)</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>Água (6 a 8 copos)</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>Proteína em toda refeição</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>Prato com legumes</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>Dormi 7 horas</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr></table><h3 style="margin-top:2.5mm">Semana 6</h3><table class="tab plan" style="font-size:9pt;margin-top:1mm"><tr><th>Hábito</th><th>Seg</th><th>Ter</th><th>Qua</th><th>Qui</th><th>Sex</th><th>Sáb</th><th>Dom</th></tr><tr><td>Treino feito</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>Passos (meta do dia)</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>Água (6 a 8 copos)</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>Proteína em toda refeição</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>Prato com legumes</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>Dormi 7 horas</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr></table><h3 style="margin-top:2.5mm">Semana 7</h3><table class="tab plan" style="font-size:9pt;margin-top:1mm"><tr><th>Hábito</th><th>Seg</th><th>Ter</th><th>Qua</th><th>Qui</th><th>Sex</th><th>Sáb</th><th>Dom</th></tr><tr><td>Treino feito</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>Passos (meta do dia)</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>Água (6 a 8 copos)</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>Proteína em toda refeição</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>Prato com legumes</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>Dormi 7 horas</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr></table><h3 style="margin-top:2.5mm">Semana 8</h3><table class="tab plan" style="font-size:9pt;margin-top:1mm"><tr><th>Hábito</th><th>Seg</th><th>Ter</th><th>Qua</th><th>Qui</th><th>Sex</th><th>Sáb</th><th>Dom</th></tr><tr><td>Treino feito</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>Passos (meta do dia)</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>Água (6 a 8 copos)</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>Proteína em toda refeição</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>Prato com legumes</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>Dormi 7 horas</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr></table><div class="rod"><span>Seca & Define</span><span>Uso pessoal. Proibida a revenda.</span></div></section></body></html>
