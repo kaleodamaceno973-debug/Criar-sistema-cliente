@@ -1,0 +1,41 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><link rel="stylesheet" href="common.css"></head><body>
+<div class="sc" id="a" style="background:linear-gradient(160deg,#FDE68A,#FBBF24)">
+ <p class="big a1" style="top:440px;font-size:112px">O que você<br>recebe por<br><span style="color:#fff;-webkit-text-stroke:5px #0B3D2E;font-size:180px">R$ 27?</span></p>
+ <p class="mid a2" style="top:1240px">👇 olha só</p></div>
+<div class="sc dark" id="b"><div class="ray"></div>
+ <div class="card cv cv0" style="left:330px;top:250px;width:420px"><img src="../../04-PAGINA-DE-VENDAS/site/assets/img/c.webp"></div>
+ <div class="card cv cv1" style="left:330px;top:250px;width:420px"><img src="../../04-PAGINA-DE-VENDAS/site/assets/img/m1.webp"></div>
+ <div class="card cv cv2" style="left:330px;top:250px;width:420px"><img src="../../04-PAGINA-DE-VENDAS/site/assets/img/m2.webp"></div>
+ <div class="card cv cv3" style="left:330px;top:250px;width:420px"><img src="../../04-PAGINA-DE-VENDAS/site/assets/img/m3.webp"></div>
+ <div class="card cv cv4" style="left:330px;top:250px;width:420px"><img src="../../04-PAGINA-DE-VENDAS/site/assets/img/m4.webp"></div>
+ <div class="card cv cv5" style="left:330px;top:250px;width:420px"><img src="../../04-PAGINA-DE-VENDAS/site/assets/img/b1.webp"></div>
+ <div class="abs" style="left:0;right:0;top:960px;bottom:0;background:linear-gradient(transparent,#062319 18%)"></div>
+ <div class="row r0" style="font-size:46px;top:1010px;color:#fff"><span class="chk">✔</span>10 receitas de comida de verdade</div>
+ <div class="row r1" style="font-size:46px;top:1120px;color:#fff"><span class="chk">✔</span>10 exercícios em casa, 3 níveis</div>
+ <div class="row r2" style="font-size:46px;top:1230px;color:#fff"><span class="chk">✔</span>10 doces leves, sem culpa</div>
+ <div class="row r3" style="font-size:46px;top:1340px;color:#fff"><span class="chk">✔</span>10 hábitos simples do dia a dia</div>
+ <div class="row r4" style="font-size:46px;top:1450px;color:#FBBF24"><span class="chk" style="background:#FBBF24;color:#0B3D2E">★</span>Bônus: plano de 30 dias</div>
+ <div class="row r5" style="font-size:46px;top:1560px;color:#fff"><span class="chk">✔</span>Comece aqui: guia rápido</div></div>
+<div class="sc mint" id="c">
+ <p class="big c0" style="top:330px;font-size:100px">Pagamento<br><span class="hg">uma vez só.</span></p>
+ <p class="mid c1" style="top:680px">Sem mensalidade.<br>Acesso na hora<br>no celular. 📱</p>
+ <div class="pill c2" style="left:220px;top:1180px;font-size:46px">🛡️ 7 dias de garantia</div>
+ <p class="sm c3" style="top:1340px">Não gostou? Pede o dinheiro<br>de volta em até 7 dias.</p></div>
+<div class="sc" id="end" style="background:radial-gradient(120% 80% at 50% 35%,#14593F 0,#0B3D2E 60%,#062319 100%)"></div>
+<div class="bar" style="z-index:50"></div><div id="flash" class="abs" style="inset:0;background:#fff;opacity:0;z-index:40"></div>
+<script src="../../04-PAGINA-DE-VENDAS/site/assets/vendor/gsap.min.js"></script><script src="common.js"></script><script>
+show("#a",0); words("#a .a1",.1,.1); tl.from("#a .a2",{y:60,opacity:0,duration:.4},1.4);
+tl.to("#a .a1",{scale:1.06,duration:.3,yoyo:true,repeat:3,ease:"sine.inOut"},1.6);
+hide("#a",2.8); show("#b",2.8); flash(2.8);
+tl.from("#b .ray",{rotation:-40,duration:7.4,ease:"none"},2.8);
+var X=[-330,-200,-70,70,200,330],R=[-15,-9,-3,3,9,15];
+for(var i=0;i<6;i++){ tl.from("#b .cv"+i,{y:1500,rotation:R[i]*3,duration:.5,ease:"expo.out"},3.0+i*.9);
+  tl.to("#b .cv"+i,{x:X[i]*.9,y:Math.abs(X[i])*.25,rotation:R[i],scale:.8,duration:.5,ease:"power2.inOut"},3.55+i*.9);
+  tl.from("#b .r"+i,{x:-900,opacity:0,duration:.45,ease:"back.out(1.6)"},3.1+i*.9);
+  tl.from("#b .r"+i+" .chk",{scale:0,duration:.3,ease:"back.out(3)"},3.4+i*.9); }
+hide("#b",9.8); show("#c",9.8); flash(9.8);
+words("#c .c0",9.85,.08); words("#c .c1",10.4,.05); tl.from("#c .c2",{scale:0,duration:.5,ease:"back.out(2.5)"},11.2);
+tl.from("#c .c3",{opacity:0,y:30,duration:.4},11.6);
+hide("#c",12.9); flash(12.9); endCard(12.9,5.6);
+finish(18.5);
+</script></body></html>

@@ -5,3 +5,7 @@ node_modules
 next-env.d.ts
 *.tsbuildinfo
 leads/
+OFERTA-seca-rapido-verao/_render/out/
+OFERTA-seca-rapido-verao/_render/prev/
+OFERTA-seca-rapido-verao/_render/frames/
+OFERTA-seca-rapido-verao/_render/render.log

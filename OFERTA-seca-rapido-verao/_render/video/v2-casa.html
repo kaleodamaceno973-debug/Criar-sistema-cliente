@@ -1,0 +1,42 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><link rel="stylesheet" href="common.css"></head><body>
+<div class="sc dark" id="a"><div class="ray z"></div>
+ <p class="big a1" style="top:330px;color:#fff;font-size:110px">Sem academia.</p>
+ <p class="big a2" style="top:500px;color:#fff;font-size:110px">Sem equipamento.</p>
+ <p class="big a3" style="top:860px;font-size:118px"><span class="hl">Só a sala<br>da sua casa.</span></p></div>
+<div class="sc light" id="b">
+ <div class="pill b0" style="left:70px;top:200px">Exercício 01</div>
+ <p class="mid b1" style="top:320px;text-align:left;left:70px">Agachamento<br><span class="hg">passo a passo, com 3 níveis</span></p>
+ <div class="card b2 z" style="left:150px;top:560px;width:780px"><img src="../../04-PAGINA-DE-VENDAS/site/assets/img/e1.webp"></div></div>
+<div class="sc" id="c" style="background:linear-gradient(170deg,#16A34A,#0B3D2E)">
+ <p class="mid c0" style="top:230px;color:#fff">Circuito completo em</p>
+ <svg class="abs" style="left:190px;top:470px" width="700" height="700" viewBox="0 0 100 100"><circle cx="50" cy="50" r="44" fill="none" stroke="rgba(255,255,255,.18)" stroke-width="8"/><circle class="ring" cx="50" cy="50" r="44" fill="none" stroke="#FBBF24" stroke-width="8" stroke-linecap="round" stroke-dasharray="276.5" stroke-dashoffset="276.5" transform="rotate(-90 50 50)"/></svg>
+ <p class="abs c1" style="left:0;right:0;top:700px;text-align:center;color:#fff;font-weight:800;font-size:160px;letter-spacing:-.05em;line-height:1">20-30<br><span style="font-size:80px;font-weight:700">minutos</span></p>
+ <div class="pill y c2" style="left:240px;top:1310px">Dá pra fazer na novela 📺</div></div>
+<div class="sc mint" id="d">
+ <p class="big d1" style="top:200px;font-size:96px">+ 10 hábitos<br><span class="hg">que somam</span></p>
+ <div class="card d2 z" style="left:170px;top:560px;width:740px;transform:rotate(-2deg)"><img src="../../04-PAGINA-DE-VENDAS/site/assets/img/h1.webp"></div></div>
+<div class="sc light" id="e">
+ <p class="mid e0" style="top:190px">Marque cada dia<br><span class="hg">e veja sua evolução</span></p>
+ <div class="card e1 z" style="left:120px;top:500px;width:840px"><img src="../../04-PAGINA-DE-VENDAS/site/assets/img/b2.webp"></div>
+ <div class="abs e2" style="left:140px;top:1500px;right:140px;display:flex;justify-content:space-between">
+  <span class="chk ck">✔</span><span class="chk ck">✔</span><span class="chk ck">✔</span><span class="chk ck">✔</span><span class="chk ck">✔</span><span class="chk ck">✔</span><span class="chk ck">✔</span></div>
+ <p class="sm e3" style="top:1620px;font-weight:700">1 semana · 2 semanas · 30 dias 💪</p></div>
+<div class="sc" id="end" style="background:radial-gradient(120% 80% at 50% 35%,#14593F 0,#0B3D2E 60%,#062319 100%)"></div>
+<div class="bar" style="z-index:50"></div><div id="flash" class="abs" style="inset:0;background:#fff;opacity:0;z-index:40"></div>
+<script src="../../04-PAGINA-DE-VENDAS/site/assets/vendor/gsap.min.js"></script><script src="common.js"></script><script>
+show("#a",0); words("#a .a1",.1,.08); words("#a .a2",.8,.08); words("#a .a3",1.5,.08); drift("#a",0,2.8);
+hide("#a",2.8); show("#b",2.8); flash(2.8);
+tl.from("#b .b0",{x:-500,duration:.4,ease:"back.out(1.6)"},2.85); words("#b .b1",2.9,.05);
+tl.from("#b .b2",{y:900,rotation:-8,duration:.7,ease:"expo.out"},2.9); tl.to("#b .b2",{scale:1.14,y:-80,duration:1.9,ease:"power1.inOut"},3.6);
+hide("#b",5.5); show("#c",5.5); flash(5.5);
+words("#c .c0",5.55,.06); tl.to("#c .ring",{attr:{"stroke-dashoffset":0},duration:2,ease:"power2.inOut"},5.7);
+tl.from("#c .c1",{scale:.3,opacity:0,duration:.6,ease:"back.out(2)"},5.8); tl.from("#c .c2",{y:300,opacity:0,duration:.5,ease:"back.out(2)"},6.8);
+tl.to("#c .c1",{scale:1.05,duration:.25,yoyo:true,repeat:3,ease:"sine.inOut"},7.4);
+hide("#c",8.3); show("#d",8.3); flash(8.3);
+words("#d .d1",8.35,.08); tl.from("#d .d2",{x:-1000,rotation:-20,duration:.7,ease:"expo.out"},8.5); drift("#d",9.2,1.5);
+hide("#d",10.7); show("#e",10.7); flash(10.7);
+words("#e .e0",10.75,.05); tl.from("#e .e1",{y:900,duration:.7,ease:"expo.out"},10.8);
+tl.from("#e .ck",{scale:0,rotation:-90,duration:.35,stagger:.15,ease:"back.out(3)"},11.5); tl.from("#e .e3",{opacity:0,y:30,duration:.4},12.6);
+hide("#e",13.6); flash(13.6); endCard(13.6,5.4);
+finish(19);
+</script></body></html>

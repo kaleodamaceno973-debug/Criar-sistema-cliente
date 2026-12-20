@@ -1,0 +1,53 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><link rel="stylesheet" href="common.css"></head><body>
+<div class="sc dark" id="a"><div class="ray z"></div>
+ <p class="big a1" style="top:520px;color:#fff">Você <span class="hl">NÃO</span> precisa<br>passar fome<br>pra secar até<br>o verão.</p>
+ <div class="pill y a2" style="left:290px;top:1240px">Comida de verdade ✔</div></div>
+<div class="sc light" id="b">
+ <div class="pill b0" style="left:70px;top:200px">Receita 01</div>
+ <p class="mid b1" style="top:320px;text-align:left;left:70px">Escondidinho de frango<br><span class="hg">com purê de abóbora</span></p>
+ <div class="card b2 z" style="left:150px;top:560px;width:780px"><img src="../../04-PAGINA-DE-VENDAS/site/assets/img/r1.webp"></div></div>
+<div class="sc mint" id="c">
+ <div class="pill c0" style="left:70px;top:200px">Receita 09</div>
+ <p class="mid c1" style="top:320px;text-align:left;left:70px">Strogonoff leve<br><span class="hg">de frango 😋</span></p>
+ <div class="card c2 z" style="left:150px;top:560px;width:780px"><img src="../../04-PAGINA-DE-VENDAS/site/assets/img/r9.webp"></div></div>
+<div class="sc" id="d" style="background:linear-gradient(160deg,#FDE68A,#FBBF24)">
+ <p class="big d1" style="top:200px;font-size:110px">E até <span style="color:#fff;-webkit-text-stroke:4px #0B3D2E">doce</span><br>entra 🍫</p>
+ <div class="card d2" style="left:170px;top:560px;width:740px;transform:rotate(3deg)"><img src="../../04-PAGINA-DE-VENDAS/site/assets/img/d1.webp"></div></div>
+<div class="sc dark" id="e"><div class="ray"></div>
+ <p class="mid e0" style="top:170px;color:#fff">Tudo num guia só:</p>
+ <div class="card ec ec0" style="left:350px;top:520px;width:380px"><img src="../../04-PAGINA-DE-VENDAS/site/assets/img/m1.webp"></div>
+ <div class="card ec ec1" style="left:350px;top:520px;width:380px"><img src="../../04-PAGINA-DE-VENDAS/site/assets/img/m2.webp"></div>
+ <div class="card ec ec2" style="left:350px;top:520px;width:380px"><img src="../../04-PAGINA-DE-VENDAS/site/assets/img/m3.webp"></div>
+ <div class="card ec ec3" style="left:350px;top:520px;width:380px"><img src="../../04-PAGINA-DE-VENDAS/site/assets/img/m4.webp"></div>
+ <p class="sm e5" style="top:1380px;color:#fff;font-size:46px;font-weight:700">10 receitas · 10 exercícios<br>10 doces · 10 hábitos</p></div>
+<div class="sc light" id="f">
+ <div class="pill y f0" style="left:330px;top:190px">+ BÔNUS</div>
+ <p class="mid f1" style="top:310px">Plano de 30 dias<br><span class="hg">pra colar na geladeira</span></p>
+ <div class="card f2 z" style="left:180px;top:620px;width:720px;transform:rotate(-2deg)"><img src="../../04-PAGINA-DE-VENDAS/site/assets/img/b2.webp"></div></div>
+<div class="sc" id="end" style="background:radial-gradient(120% 80% at 50% 35%,#14593F 0,#0B3D2E 60%,#062319 100%)"></div>
+<div class="bar" style="z-index:50"></div><div id="flash" class="abs" style="inset:0;background:#fff;opacity:0;z-index:40"></div>
+<script src="../../04-PAGINA-DE-VENDAS/site/assets/vendor/gsap.min.js"></script><script src="common.js"></script><script>
+show("#a",0); words("#a .a1",.1,.09); tl.from("#a .a2",{scale:0,duration:.5,ease:"back.out(2.5)"},1.5); drift("#a",0,2.5);
+hide("#a",2.5); show("#b",2.5); flash(2.5);
+tl.from("#b .b0",{x:-500,duration:.4,ease:"back.out(1.6)"},2.55); words("#b .b1",2.6,.05);
+tl.from("#b .b2",{y:900,rotation:8,duration:.7,ease:"expo.out"},2.6); tl.to("#b .b2",{scale:1.12,y:-60,duration:1.6,ease:"power1.inOut"},3.3);
+hide("#b",4.7); show("#c",4.7); flash(4.7);
+tl.from("#c .c0",{x:-500,duration:.4,ease:"back.out(1.6)"},4.75); words("#c .c1",4.8,.05);
+tl.from("#c .c2",{x:1000,rotation:-8,duration:.7,ease:"expo.out"},4.8); tl.to("#c .c2",{scale:1.12,y:-60,duration:1.6,ease:"power1.inOut"},5.5);
+hide("#c",6.9); show("#d",6.9); flash(6.9);
+words("#d .d1",6.95,.08); tl.from("#d .d2",{scale:.3,rotation:-30,opacity:0,duration:.7,ease:"back.out(1.6)"},7.2);
+tl.to("#d .d2",{rotation:-2,duration:.25,yoyo:true,repeat:5,ease:"sine.inOut"},8);
+hide("#d",9.1); show("#e",9.1); flash(9.1);
+tl.from("#e .e0",{y:-60,opacity:0,duration:.4},9.15);
+tl.from("#e .ec",{y:1200,duration:.6,stagger:.12,ease:"expo.out"},9.2);
+tl.to("#e .ec0",{x:-300,y:-40,rotation:-14,duration:.6,ease:"back.out(1.5)"},10);
+tl.to("#e .ec1",{x:-100,y:-90,rotation:-5,duration:.6,ease:"back.out(1.5)"},10.05);
+tl.to("#e .ec2",{x:100,y:-90,rotation:5,duration:.6,ease:"back.out(1.5)"},10.1);
+tl.to("#e .ec3",{x:300,y:-40,rotation:14,duration:.6,ease:"back.out(1.5)"},10.15);
+tl.from("#e .e5",{scale:.5,opacity:0,duration:.5,ease:"back.out(2)"},10.5); tl.from("#e .ray",{rotation:-30,duration:2.6,ease:"none"},9.1);
+hide("#e",11.7); show("#f",11.7); flash(11.7);
+tl.from("#f .f0",{scale:0,duration:.4,ease:"back.out(3)"},11.75); words("#f .f1",11.8,.05);
+tl.from("#f .f2",{y:900,duration:.7,ease:"expo.out"},11.9); drift("#f",12.4,1.7);
+hide("#f",14.1); flash(14.1); endCard(14.1,5.4);
+finish(19.5);
+</script></body></html>
