@@ -85,3 +85,7 @@ Preço único nos anúncios: R$ 19,90 (sem "de/por", sem desconto inventado).
 - Anúncios antigos (R$ 27) PAUSADOS: 120251914489160269 · 120251914489410269 · 120251914489610269 · 120251914489900269
 - Anúncios novos (R$ 19,90) publicados, em análise: AD1 120251914595700269 · AD2 120251914595730269 · AD3 120251914596040269 · AD4 120251914596120269
 - Imagens novas (hash): ad1 62f2329c…/7d373d27… · ad2 5d835860…/8f4184a2… · ad3 52c81396…/164be9ef… · ad4 76e54bc6…/72204412…
+
+### Instagram incluído (2026-12-20)
+- Conjunto passou a rodar em Facebook + Instagram (feed, stories, reels, explorar, perfil). Instagram dos anúncios: 17841413576104532 (definido automaticamente pela Meta).
+- Nos stories e reels do Instagram aparece a imagem 4:5 (as versões verticais estão configuradas só para o Facebook).
