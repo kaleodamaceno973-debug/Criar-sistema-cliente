@@ -21,7 +21,31 @@ export const MENSAGENS_PADRAO: Record<CodigoPais, string> = {
 
 Por gentileza, poderia me informar quem é o responsável pela empresa ou pelas decisões sobre o site e a presença dela na internet?
 
-Desde já, agradeço!`,
+Desde já, agradeço!
+
+---
+
+{saudacao}! Tudo bem?
+
+Poderia me dizer, por favor, quem cuida da parte de site e internet da empresa? Queria falar com a pessoa responsável.
+
+Obrigado!
+
+---
+
+Olá, {saudacao}!
+
+Com quem eu poderia falar sobre o site e a divulgação da empresa na internet? Seria com o dono ou com o gerente?
+
+Agradeço desde já!
+
+---
+
+{saudacao}, tudo certo?
+
+Gostaria de falar com o responsável pela empresa sobre a presença dela na internet. Seria com você mesmo?
+
+Obrigado!`,
 
   PT: `{saudacao}, tudo bem? Uma pergunta rápida: têm site ou trabalham só pelo Instagram?
 
@@ -38,6 +62,22 @@ Olá, tudo bem? Só uma dúvida: {nome} tem site ou está só no Instagram?`,
 
 ¿Podrías decirme quién es la persona encargada del negocio o de decidir sobre su página web y su presencia en internet?
 
+¡Muchas gracias!
+
+---
+
+¡{saudacao}! ¿Qué tal?
+
+¿Con quién podría hablar sobre la web y la presencia en internet del negocio? ¿Con el encargado o con el dueño?
+
+¡Gracias de antemano!
+
+---
+
+¡Hola!
+
+Me gustaría hablar con la persona responsable del negocio sobre su presencia en internet. ¿Eres tú?
+
 ¡Muchas gracias!`,
 
   // Reino Unido: só descobre quem decide. A oferta vem depois, nas respostas prontas.
@@ -45,7 +85,23 @@ Olá, tudo bem? Só uma dúvida: {nome} tem site ou está só no Instagram?`,
 
 Could you please tell me who is responsible for managing the business or making decisions about its website and online presence?
 
-Thank you!`,
+Thank you!
+
+---
+
+{saudacao}!
+
+Could you let me know who looks after the business's website and online presence? I'd like to speak with the person in charge.
+
+Many thanks!
+
+---
+
+Hi there!
+
+Who would be the best person to speak to about the business's website and online presence? Is it the owner or the manager?
+
+Thanks a lot!`,
 };
 
 function saudacao(pais: CodigoPais): string {
@@ -184,6 +240,7 @@ export function semEspanhaAntiga(json: string | null): string | null {
     const m = JSON.parse(json);
     delete m.ES;
     delete m.BR;
+    delete m.GB;
     return JSON.stringify(m);
   } catch {
     return null;
@@ -197,6 +254,22 @@ export const ABORDAGEM_GERENTE: Record<CodigoPais, string> = {
   PT: `Olá! Tudo bem?
 
 Poderia dizer-me quem é a pessoa responsável pelo negócio ou por decidir sobre o site e a presença online?
+
+Muito obrigado!
+
+---
+
+{saudacao}! Tudo bem?
+
+Com quem posso falar sobre o site e a presença online da empresa? Seria com o responsável ou com o gerente?
+
+Obrigado desde já!
+
+---
+
+Olá, {saudacao}!
+
+Gostaria de falar com a pessoa responsável pela empresa sobre a presença dela na internet. Seria consigo?
 
 Muito obrigado!`,
   ES: MENSAGENS_PADRAO.ES,
