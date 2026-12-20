@@ -89,3 +89,12 @@ Preço único nos anúncios: R$ 19,90 (sem "de/por", sem desconto inventado).
 ### Instagram incluído (2026-12-20)
 - Conjunto passou a rodar em Facebook + Instagram (feed, stories, reels, explorar, perfil). Instagram dos anúncios: 17841413576104532 (definido automaticamente pela Meta).
 - Nos stories e reels do Instagram aparece a imagem 4:5 (as versões verticais estão configuradas só para o Facebook).
+
+### Anúncios em vídeo publicados (2026-12-20)
+Mesmo conjunto (120251914410050269), mesmo orçamento de R$ 20/dia. Botão "Saiba mais" → https://bau-de-ferias.vercel.app/
+| Anúncio | ID | Vídeo | utm_content |
+|---|---|---|---|
+| VID1 Dor \| 19,90 | 120251916723020269 | criativo-01/video1-dor-9x16.mp4 | vid1_dor_1990 |
+| VID2 Desejo \| 19,90 | 120251916724240269 | criativo-02/video2-desejo-9x16.mp4 | vid2_desejo_1990 |
+| VID3 Valor \| 19,90 | 120251916724470269 | criativo-03/video3-produto-valor-9x16.mp4 | vid3_valor_1990 |
+Status na publicação: ACTIVE / em análise (IN_PROCESS).
