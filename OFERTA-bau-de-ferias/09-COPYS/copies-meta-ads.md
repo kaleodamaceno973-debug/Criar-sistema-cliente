@@ -66,3 +66,15 @@ Preço único nos anúncios: R$ 27 (sem "de/por", sem desconto inventado).
 - 1 campanha · 1 conjunto · R$ 20/dia · Brasil · Mulheres 25–45 · Advantage+ (público aberto)
 - 4 anúncios (AD1–AD4), feed 4:5 + stories 9:16
 - Regra: deixar rodar 3 dias sem mexer. Pausar anúncio com gasto > R$ 27 e 0 vendas após o 3º dia.
+
+---
+
+## Status no Meta Ads (conta hihitoxw · 984037973422385)
+- Campanha (rascunho): 120251914407520269 · Vendas · CBO R$ 20/dia
+- Conjunto (rascunho): 120251914410050269 · BR · mulheres 25–45 como sugestão · Advantage+ · Compra no pixel 793822392938320
+- Imagens na biblioteca (hash):
+  - ad1 feed 7c052d1819d7a90d3739df74224fc247 · stories fec3e72c7fbd306916ff3031a685ea45
+  - ad2 feed 5bab2fe5898e75df2293a5e6f52506d5 · stories cd9f00b45a0e401558e8970546b0ff1e
+  - ad3 feed eb4bf93b312b36e8d3ad59cc8089e468 · stories 1c528215551b6191d1079d58e3b831fb
+  - ad4 feed 8007d21e7d2d7972349b0acfa498593d · stories 1a8b01272fc86f2cc204997fad577160
+- Falta: Página "Baú de Férias" → criar os 4 anúncios → publicar.
