@@ -22,7 +22,9 @@ def tone(f,d,vol=.2,wave_='saw',r=.25):
     elif wave_=='sq': s=sum(np.sin(2*np.pi*f*k*t)/k for k in (1,3,5))
     else: s=np.sin(2*np.pi*f*t)
     return s*env(n,.01,r)*vol
-n2f=lambda m:440*2**((m-69)/12)
+SH=int(sys.argv[3]) if len(sys.argv)>3 else 0
+np.random.seed(SH+7)
+n2f=lambda m:440*2**((m+SH-69)/12)
 # progressão I–V–vi–IV em Dó (C G Am F), animada
 prog=[[60,64,67],[55,59,62,67],[57,60,64],[53,57,60,65]]
 bass=[36,43,45,41]

@@ -1,0 +1,38 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><link rel="stylesheet" href="common.css"></head><body>
+<div class="sc" id="a" style="background:linear-gradient(165deg,#3B1F14,#1C0F0A)"><div class="ray z" style="opacity:.6"></div>
+ <p class="big a1" style="top:520px;color:#fff;font-size:112px">Bateu aquela<br><span class="hl">vontade de doce</span><br>à noite? 🍫</p>
+ <p class="mid a2" style="top:1180px;color:#fff;opacity:.85">Calma. Não precisa<br>abrir mão. 👇</p></div>
+<div class="sc" id="b" style="background:linear-gradient(160deg,#FDE68A,#FBBF24)">
+ <div class="pill b0" style="left:70px;top:200px;background:#0B3D2E">Doce 01</div>
+ <p class="mid b1" style="top:320px;text-align:left;left:70px">Brigadeiro de<br><span style="color:#7C2D12">banana e cacau</span> 🍌</p>
+ <div class="card b2 z" style="left:150px;top:600px;width:780px"><img src="../../04-PAGINA-DE-VENDAS/site/assets/img/d1.webp"></div></div>
+<div class="sc mint" id="c">
+ <p class="big c1" style="top:330px;font-size:96px">Só 3 a 4<br>ingredientes</p>
+ <div class="abs" style="left:100px;right:100px;top:740px;display:flex;flex-wrap:wrap;gap:30px;justify-content:center">
+  <span class="pill w ci" style="position:relative;font-size:56px">🍌 Banana</span><span class="pill w ci" style="position:relative;font-size:56px">🍫 Cacau</span><span class="pill w ci" style="position:relative;font-size:56px">🥛 Leite em pó</span><span class="pill w ci" style="position:relative;font-size:56px">🥥 Coco</span></div>
+ <p class="mid c2" style="top:1180px">Panela, 10 minutos<br><span class="hg">e pronto.</span></p></div>
+<div class="sc light" id="d">
+ <div class="pill d0" style="left:70px;top:200px">Doce 02</div>
+ <p class="mid d1" style="top:320px;text-align:left;left:70px">Mousse de<br><span style="color:#CA8A04">maracujá com iogurte</span></p>
+ <div class="card d2 z" style="left:150px;top:600px;width:780px"><img src="../../04-PAGINA-DE-VENDAS/site/assets/img/d1.webp" style="margin-top:-44%"></div></div>
+<div class="sc dark" id="e"><div class="ray"></div>
+ <p class="big e0" style="top:230px;color:#fff;font-size:100px">São <span class="hl">10 doces</span><br>leves no guia</p>
+ <div class="card e1" style="left:330px;top:640px;width:420px;transform:rotate(-6deg)"><img src="../../04-PAGINA-DE-VENDAS/site/assets/img/m3.webp"></div>
+ <p class="sm e2" style="top:1420px;color:#fff;font-weight:700">Na porção certa, sem culpa. 💛</p></div>
+<div class="sc" id="end" style="background:radial-gradient(120% 80% at 50% 35%,#14593F 0,#0B3D2E 60%,#062319 100%)"></div>
+<div class="bar" style="z-index:50"></div><div id="flash" class="abs" style="inset:0;background:#fff;opacity:0;z-index:40"></div>
+<script src="../../04-PAGINA-DE-VENDAS/site/assets/vendor/gsap.min.js"></script><script src="common.js"></script><script>
+show("#a",0); words("#a .a1",.1,.09); words("#a .a2",1.6,.06); drift("#a",0,2.9);
+hide("#a",2.9); show("#b",2.9); flash(2.9);
+tl.from("#b .b0",{x:-500,duration:.4,ease:"back.out(1.6)"},2.95); words("#b .b1",3.0,.06);
+tl.from("#b .b2",{y:900,rotation:6,duration:.7,ease:"expo.out"},3.0); tl.to("#b .b2",{scale:1.15,y:-80,duration:1.8,ease:"power1.inOut"},3.7);
+hide("#b",5.6); show("#c",5.6); flash(5.6);
+words("#c .c1",5.65,.08); tl.from("#c .ci",{scale:0,rotation:-20,duration:.35,stagger:.16,ease:"back.out(2.6)"},6.1); words("#c .c2",7.0,.06);
+hide("#c",8.3); show("#d",8.3); flash(8.3);
+tl.from("#d .d0",{x:-500,duration:.4,ease:"back.out(1.6)"},8.35); words("#d .d1",8.4,.06);
+tl.from("#d .d2",{x:1000,rotation:-6,duration:.7,ease:"expo.out"},8.4); tl.to("#d .d2",{scale:1.12,y:-60,duration:1.6,ease:"power1.inOut"},9.1);
+hide("#d",10.8); show("#e",10.8); flash(10.8);
+words("#e .e0",10.85,.07); tl.from("#e .e1",{scale:.2,rotation:-40,opacity:0,duration:.7,ease:"back.out(1.6)"},11.1); tl.from("#e .e2",{opacity:0,y:30,duration:.4},11.8); tl.from("#e .ray",{rotation:-20,duration:2.4,ease:"none"},10.8);
+hide("#e",13.2); flash(13.2); endCard(13.2,5.4);
+finish(18.6);
+</script></body></html>

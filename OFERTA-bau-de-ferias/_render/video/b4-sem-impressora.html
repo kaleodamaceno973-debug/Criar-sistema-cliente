@@ -1,0 +1,33 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><link rel="stylesheet" href="bcommon.css"></head><body>
+<div class="sc" id="a" style="background:#CDEBFA"><div class="dots z"></div>
+ <p class="big a1" style="top:520px;font-size:120px">"Mas eu não<br>tenho <mark>impressora</mark>…"</p>
+ <p class="mid a2" style="top:1020px">🤔 Tudo bem. Olha só 👇</p></div>
+<div class="sc" id="b" style="background:#3DBE7A"><div class="dots"></div>
+ <div class="pill b0" style="left:70px;top:200px;background:#FFC531">Bônus 1</div>
+ <p class="mid b1" style="top:330px;color:#fff;text-align:left;left:70px;font-size:70px">50 brincadeiras<br>sem tela e <span style="color:#1D2433">sem impressora</span></p>
+ <div class="pg b2 z" style="left:200px;top:640px;width:680px;transform:rotate(-3deg)"><img src="../pages/b1.jpg"></div></div>
+<div class="sc" id="c" style="background:#FFF4D6"><div class="dots"></div>
+ <p class="big c1" style="top:300px;font-size:96px">Só com o que<br>já tem em casa</p>
+ <div class="abs" style="left:90px;right:90px;top:720px;display:flex;flex-wrap:wrap;gap:34px;justify-content:center">
+  <span class="pill ci" style="position:relative;font-size:58px">🧦 meia</span><span class="pill ci" style="position:relative;font-size:58px;background:#FFC531">📦 caixa</span><span class="pill ci" style="position:relative;font-size:58px">🥄 colher</span><span class="pill ci" style="position:relative;font-size:58px;background:#CDEBFA">🧻 papel</span><span class="pill ci" style="position:relative;font-size:58px">🛋️ almofada</span></div>
+ <p class="mid c2" style="top:1240px">e muita imaginação ✨</p></div>
+<div class="sc" id="d" style="background:#E9F8F0"><div class="dots"></div>
+ <p class="mid d1" style="top:240px;font-size:70px">E as 180 folhas?<br><mark>Preto e branco</mark> serve.</p>
+ <div class="pg d2" style="left:150px;top:620px;width:420px;transform:rotate(-7deg);filter:grayscale(1)"><img src="../pages/labirinto.jpg"></div>
+ <div class="pg d3" style="left:520px;top:660px;width:420px;transform:rotate(6deg);filter:grayscale(1)"><img src="../pages/sudoku.jpg"></div>
+ <p class="sm d4" style="top:1360px">Dá pra imprimir só o dia<br>na papelaria do bairro 🖨️</p></div>
+<div class="sc" id="end" style="background:radial-gradient(circle at 50% 40%,#FFE48A 0,#FFC531 55%,#F7B20F 100%)"></div>
+<div class="bar" style="z-index:50"></div><div id="flash" class="abs" style="inset:0;background:#fff;opacity:0;z-index:40"></div>
+<script src="../../04-PAGINA-DE-VENDAS/site/assets/js/gsap.min.js"></script><script src="bcommon.js"></script><script>
+show("#a",0); words("#a .a1",.1,.09); tl.from("#a .a2",{y:60,opacity:0,duration:.4},1.6); drift("#a",0,2.7);
+hide("#a",2.7); show("#b",2.7); flash(2.7);
+tl.from("#b .b0",{x:-500,duration:.4,ease:"back.out(1.6)"},2.75); words("#b .b1",2.8,.06);
+tl.from("#b .b2",{y:1000,rotation:10,duration:.7,ease:"expo.out"},2.9); tl.to("#b .b2",{scale:1.1,y:-40,duration:1.9,ease:"power1.inOut"},3.6);
+hide("#b",5.6); show("#c",5.6); flash(5.6);
+words("#c .c1",5.65,.07); tl.from("#c .ci",{scale:0,rotation:-25,duration:.35,stagger:.16,ease:"back.out(2.6)"},6.1); tl.from("#c .c2",{y:40,opacity:0,duration:.4},7.1);
+hide("#c",8.4); show("#d",8.4); flash(8.4);
+words("#d .d1",8.45,.06); tl.from("#d .d2",{x:-900,rotation:-30,duration:.6,ease:"back.out(1.4)"},8.7); tl.from("#d .d3",{x:900,rotation:30,duration:.6,ease:"back.out(1.4)"},8.9);
+tl.from("#d .d4",{opacity:0,y:30,duration:.4},9.6);
+hide("#d",11.2); flash(11.2); endCard(11.2,5.6);
+finish(16.8);
+</script></body></html>

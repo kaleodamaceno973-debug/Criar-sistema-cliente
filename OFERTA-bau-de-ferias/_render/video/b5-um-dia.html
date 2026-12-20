@@ -1,0 +1,40 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><link rel="stylesheet" href="bcommon.css"></head><body>
+<div class="sc" id="a" style="background:#FFC531"><div class="dots z"></div>
+ <p class="big a1" style="top:520px;font-size:116px">Como é<br>um dia com o<br><span style="color:#fff;-webkit-text-stroke:5px #1D2433">Baú de Férias</span></p>
+ <p class="mid a2" style="top:1180px">⏱️ em 15 segundos</p></div>
+<div class="sc" id="b" style="background:#CDEBFA"><div class="dots"></div>
+ <div class="pill b0" style="left:70px;top:200px;background:#FFC531">☀️ Dia 7</div>
+ <p class="mid b1" style="top:330px;text-align:left;left:70px">Você abre o dia<br>no calendário</p>
+ <div class="pg b2 z" style="left:110px;top:580px;width:860px"><img src="../pages/calendario.jpg"></div>
+ <div class="abs ring" style="left:440px;top:770px;width:200px;height:190px;border:12px solid #FF5A5F;border-radius:30px"></div></div>
+<div class="sc" id="c" style="background:#FFF4D6"><div class="dots"></div>
+ <p class="mid c0" style="top:200px">Lá estão as 3 folhas do dia:</p>
+ <div class="pg cf cf0" style="left:90px;top:520px;width:340px;transform:rotate(-8deg)"><img src="../pages/codigo.jpg"></div>
+ <div class="pg cf cf1" style="left:370px;top:470px;width:340px"><img src="../pages/completa.jpg"></div>
+ <div class="pg cf cf2" style="left:650px;top:520px;width:340px;transform:rotate(8deg)"><img src="../pages/ligue.jpg"></div>
+ <div class="pill cl cl0" style="left:90px;top:1130px;font-size:40px;background:#FFC531">🧠 raciocínio</div>
+ <div class="pill cl cl1" style="left:330px;top:1250px;font-size:40px;background:#CDEBFA">✏️ coordenação</div>
+ <div class="pill cl cl2" style="left:620px;top:1130px;font-size:40px;background:#FFD1D2">🎨 criatividade</div>
+ <p class="mid c3" style="top:1440px;font-size:58px">+ 1 brincadeira sem papel 🤸</p></div>
+<div class="sc" id="d" style="background:#3DBE7A"><div class="dots"></div>
+ <p class="big d1" style="top:440px;color:#fff;font-size:108px">Imprime,<br>entrega e…</p>
+ <p class="big d2" style="top:820px;font-size:120px">pronto! ☕</p>
+ <p class="mid d3" style="top:1150px;color:#fff;font-size:60px">5 minutinhos de preparo.<br>Amanhã tem o dia 8.</p></div>
+<div class="sc" id="end" style="background:radial-gradient(circle at 50% 40%,#FFE48A 0,#FFC531 55%,#F7B20F 100%)"></div>
+<div class="bar" style="z-index:50"></div><div id="flash" class="abs" style="inset:0;background:#fff;opacity:0;z-index:40"></div>
+<script src="../../04-PAGINA-DE-VENDAS/site/assets/js/gsap.min.js"></script><script src="bcommon.js"></script><script>
+show("#a",0); words("#a .a1",.1,.09); tl.from("#a .a2",{scale:0,duration:.45,ease:"back.out(2.5)"},1.6); drift("#a",0,2.6);
+hide("#a",2.6); show("#b",2.6); flash(2.6);
+tl.from("#b .b0",{x:-500,duration:.4,ease:"back.out(1.6)"},2.65); words("#b .b1",2.7,.06);
+tl.from("#b .b2",{y:1000,duration:.7,ease:"expo.out"},2.8); tl.from("#b .ring",{scale:2.4,opacity:0,duration:.5,ease:"back.out(2)"},3.6);
+tl.to("#b .b2",{scale:1.25,x:-60,y:80,duration:1.2,ease:"power2.inOut"},4.2); tl.to("#b .ring",{opacity:0,duration:.3},4.2);
+hide("#b",5.5); show("#c",5.5); flash(5.5);
+words("#c .c0",5.55,.05);
+tl.from("#c .cf",{y:-1300,rotation:30,duration:.6,stagger:.3,ease:"back.out(1.2)"},5.8);
+tl.from("#c .cl",{scale:0,duration:.35,stagger:.3,ease:"back.out(2.5)"},6.2);
+tl.from("#c .c3",{y:60,opacity:0,duration:.45,ease:"back.out(2)"},7.6);
+hide("#c",9.2); show("#d",9.2); flash(9.2);
+words("#d .d1",9.25,.08); tl.from("#d .d2",{scale:2.5,opacity:0,duration:.5,ease:"expo.out"},10.0); tl.from("#d .d3",{opacity:0,y:40,duration:.4},10.6);
+hide("#d",12.2); flash(12.2); endCard(12.2,5.6);
+finish(17.8);
+</script></body></html>

@@ -1,0 +1,36 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><link rel="stylesheet" href="bcommon.css"></head><body>
+<div class="sc" id="a" style="background:#FF5A5F"><div class="dots z"></div>
+ <p class="big a1" style="top:520px;color:#fff;font-size:112px">Além dos<br>30 dias, vem<br><span style="color:#FFC531;-webkit-text-stroke:4px #1D2433">4 bônus</span> 🎁</p></div>
+<div class="sc" id="b" style="background:#FFF4D6"><div class="dots"></div><p class="mid bh" style="top:200px;font-size:72px">Os 4 bônus 🎁</p>
+ <div class="pg bk bk0" style="left:330px;top:380px;width:420px"><img src="../pages/b1.jpg"></div>
+ <div class="pg bk bk1" style="left:330px;top:380px;width:420px"><img src="../pages/b2.jpg"></div>
+ <div class="pg bk bk2" style="left:330px;top:380px;width:420px"><img src="../pages/b3.jpg"></div>
+ <div class="pg bk bk3" style="left:330px;top:380px;width:420px"><img src="../pages/b4.jpg"></div>
+ <div class="pill bt bt0" style="left:0;right:0;margin:auto;width:fit-content;top:1110px;background:#3DBE7A;color:#fff">1 · 50 brincadeiras sem tela</div>
+ <div class="pill bt bt1" style="left:0;right:0;margin:auto;width:fit-content;top:1110px;background:#1E9BD7;color:#fff">2 · Diário de Férias</div>
+ <div class="pill bt bt2" style="left:0;right:0;margin:auto;width:fit-content;top:1110px;background:#FFC531">3 · Quadro de conquistas + certificado</div>
+ <div class="pill bt bt3" style="left:0;right:0;margin:auto;width:fit-content;top:1110px;background:#FF5A5F;color:#fff">4 · Jogos pra família</div></div>
+<div class="sc" id="c" style="background:#CDEBFA"><div class="dots"></div>
+ <p class="big c0" style="top:230px;font-size:96px">Tudo junto,<br>num só lugar:</p>
+ <div class="row r0" style="top:620px"><span class="chk">✔</span>Calendário de 30 dias</div>
+ <div class="row r1" style="top:740px"><span class="chk">✔</span>180 atividades, 2 turmas</div>
+ <div class="row r2" style="top:860px"><span class="chk">✔</span>Gabarito</div>
+ <div class="row r3" style="top:980px"><span class="chk" style="background:#FFC531;color:#1D2433">★</span>4 bônus</div>
+ <p class="mid c1" style="top:1200px">Por menos de<br><mark>R$ 0,70 por dia</mark> de férias</p></div>
+<div class="sc" id="end" style="background:radial-gradient(circle at 50% 40%,#FFE48A 0,#FFC531 55%,#F7B20F 100%)"></div>
+<div class="bar" style="z-index:50"></div><div id="flash" class="abs" style="inset:0;background:#fff;opacity:0;z-index:40"></div>
+<script src="../../04-PAGINA-DE-VENDAS/site/assets/js/gsap.min.js"></script><script src="bcommon.js"></script><script>
+show("#a",0); words("#a .a1",.1,.1); tl.to("#a .a1",{rotation:-2,duration:.12,yoyo:true,repeat:5,ease:"none"},1.6); drift("#a",0,2.5);
+hide("#a",2.5); show("#b",2.5); flash(2.5);
+for(var i=0;i<4;i++){ var t=2.6+i*1.4;
+  tl.from("#b .bk"+i,{y:1400,rotation:(i%2?20:-20),duration:.55,ease:"expo.out"},t);
+  tl.from("#b .bt"+i,{scale:0,duration:.35,ease:"back.out(2.5)"},t+.25);
+  if(i<3){ tl.to("#b .bk"+i,{x:(i-1.5)*240,y:640,rotation:(i-1.5)*12,scale:.45,duration:.5,ease:"power2.inOut"},t+1.15); tl.to("#b .bt"+i,{opacity:0,duration:.2},t+1.15); } }
+tl.to("#b .bk3",{x:1.5*240,y:640,rotation:18,scale:.45,duration:.5,ease:"power2.inOut"},2.6+3*1.4+1.15);
+hide("#b",8.4); show("#c",8.4); flash(8.4);
+words("#c .c0",8.45,.07);
+tl.from("#c .row",{x:-900,duration:.4,stagger:.22,ease:"back.out(1.6)"},8.9); tl.from("#c .chk",{scale:0,duration:.3,stagger:.22,ease:"back.out(3)"},9.1);
+words("#c .c1",10.0,.06);
+hide("#c",11.8); flash(11.8); endCard(11.8,5.6);
+finish(17.4);
+</script></body></html>

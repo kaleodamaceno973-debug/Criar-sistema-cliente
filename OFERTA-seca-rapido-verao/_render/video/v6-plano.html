@@ -1,0 +1,38 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><link rel="stylesheet" href="common.css"></head><body>
+<div class="sc" id="a" style="background:linear-gradient(160deg,#16A34A,#0B3D2E)"><div class="ray z"></div>
+ <p class="big a1" style="top:470px;color:#fff;font-size:110px">Não sabe<br>por onde<br><span class="hl">começar?</span></p>
+ <p class="mid a2" style="top:1150px;color:#fff">Te mostro em 15 segundos 👇</p></div>
+<div class="sc light" id="b">
+ <div class="pill b0" style="left:70px;top:190px">Passo 1</div>
+ <p class="mid b1" style="top:310px;text-align:left;left:70px">Abra o <span class="hg">Comece aqui</span><br>e leia em 5 minutos</p>
+ <div class="card b2 z" style="left:170px;top:580px;width:740px"><img src="../../04-PAGINA-DE-VENDAS/site/assets/img/c.webp"></div></div>
+<div class="sc mint" id="c">
+ <div class="pill c0" style="left:70px;top:190px">Passo 2</div>
+ <p class="mid c1" style="top:310px;text-align:left;left:70px">Imprima o <span class="hg">plano de 30 dias</span><br>e cole na geladeira</p>
+ <div class="card c2 z" style="left:120px;top:580px;width:840px"><img src="../../04-PAGINA-DE-VENDAS/site/assets/img/b2.webp"></div>
+ <div class="abs" style="left:236px;top:842px;display:grid;grid-template-columns:repeat(5,128px);gap:0">
+  <span class="chk ck" style="width:56px;height:56px;font-size:32px;margin:0 0 0 64px">✔</span><span class="chk ck" style="width:56px;height:56px;font-size:32px;margin:0 0 0 64px">✔</span><span class="chk ck" style="width:56px;height:56px;font-size:32px;margin:0 0 0 64px">✔</span></div></div>
+<div class="sc light" id="d">
+ <div class="pill d0" style="left:70px;top:190px">Passo 3</div>
+ <p class="mid d1" style="top:310px;text-align:left;left:70px">Cada dia: <span class="hg">1 receita,</span><br><span class="hg">1 treino e 1 hábito</span></p>
+ <div class="card dc dc0" style="left:90px;top:700px;width:300px;transform:rotate(-8deg)"><img src="../../04-PAGINA-DE-VENDAS/site/assets/img/r1.webp"></div>
+ <div class="card dc dc1" style="left:390px;top:660px;width:300px"><img src="../../04-PAGINA-DE-VENDAS/site/assets/img/e1.webp"></div>
+ <div class="card dc dc2" style="left:690px;top:700px;width:300px;transform:rotate(8deg)"><img src="../../04-PAGINA-DE-VENDAS/site/assets/img/h1.webp"></div>
+ <p class="sm d2" style="top:1280px;font-weight:700">Sem dieta maluca. Sem academia.<br>Um passo por dia. ✅</p></div>
+<div class="sc" id="end" style="background:radial-gradient(120% 80% at 50% 35%,#14593F 0,#0B3D2E 60%,#062319 100%)"></div>
+<div class="bar" style="z-index:50"></div><div id="flash" class="abs" style="inset:0;background:#fff;opacity:0;z-index:40"></div>
+<script src="../../04-PAGINA-DE-VENDAS/site/assets/vendor/gsap.min.js"></script><script src="common.js"></script><script>
+show("#a",0); words("#a .a1",.1,.1); tl.from("#a .a2",{y:60,opacity:0,duration:.4},1.4); drift("#a",0,2.6);
+hide("#a",2.6); show("#b",2.6); flash(2.6);
+tl.from("#b .b0",{x:-500,duration:.4,ease:"back.out(1.6)"},2.65); words("#b .b1",2.7,.05);
+tl.from("#b .b2",{y:900,rotation:-6,duration:.7,ease:"expo.out"},2.7); drift("#b",3.4,2);
+hide("#b",5.4); show("#c",5.4); flash(5.4);
+tl.from("#c .c0",{x:-500,duration:.4,ease:"back.out(1.6)"},5.45); words("#c .c1",5.5,.05);
+tl.from("#c .c2",{y:900,duration:.7,ease:"expo.out"},5.5); tl.from("#c .ck",{scale:0,rotation:-90,duration:.35,stagger:.3,ease:"back.out(3)"},6.6);
+hide("#c",8.3); show("#d",8.3); flash(8.3);
+tl.from("#d .d0",{x:-500,duration:.4,ease:"back.out(1.6)"},8.35); words("#d .d1",8.4,.05);
+tl.from("#d .dc",{y:1200,duration:.6,stagger:.18,ease:"expo.out"},8.7); tl.from("#d .d2",{opacity:0,y:30,duration:.4},9.8);
+tl.to("#d .dc1",{y:-30,duration:.4,yoyo:true,repeat:3,ease:"sine.inOut"},10.2);
+hide("#d",11.6); flash(11.6); endCard(11.6,5.4);
+finish(17);
+</script></body></html>
