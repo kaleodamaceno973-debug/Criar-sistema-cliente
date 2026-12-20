@@ -70,11 +70,13 @@ Preço único nos anúncios: R$ 27 (sem "de/por", sem desconto inventado).
 ---
 
 ## Status no Meta Ads (conta hihitoxw · 984037973422385)
-- Campanha (rascunho): 120251914407520269 · Vendas · CBO R$ 20/dia
-- Conjunto (rascunho): 120251914410050269 · BR · mulheres 25–45 como sugestão · Advantage+ · Compra no pixel 793822392938320
+- Campanha: 120251914407520269 · Vendas · CBO R$ 20/dia
+- Conjunto: 120251914410050269 · BR · mulheres 25–45 como sugestão · Advantage+ · Compra no pixel 793822392938320
 - Imagens na biblioteca (hash):
   - ad1 feed 7c052d1819d7a90d3739df74224fc247 · stories fec3e72c7fbd306916ff3031a685ea45
   - ad2 feed 5bab2fe5898e75df2293a5e6f52506d5 · stories cd9f00b45a0e401558e8970546b0ff1e
   - ad3 feed eb4bf93b312b36e8d3ad59cc8089e468 · stories 1c528215551b6191d1079d58e3b831fb
   - ad4 feed 8007d21e7d2d7972349b0acfa498593d · stories 1a8b01272fc86f2cc204997fad577160
-- Falta: Página "Baú de Férias" → criar os 4 anúncios → publicar.
+- Página: Baú de Férias (1452259747978064). Sem Instagram vinculado, então os anúncios rodam só no Facebook (feed, stories, reels, marketplace, busca).
+- Anúncios: AD1 120251914489160269 · AD2 120251914489410269 · AD3 120251914489610269 · AD4 120251914489900269
+- PUBLICADO em 2026-12-20: campanha e conjunto ACTIVE, anúncios em análise da Meta (IN_PROCESS).
