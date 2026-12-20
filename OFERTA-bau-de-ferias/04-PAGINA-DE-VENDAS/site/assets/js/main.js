@@ -32,7 +32,7 @@
     a.addEventListener("click", function (e) {
       if (CFG.CHECKOUT) {
         e.preventDefault();
-        if (window.fbq) fbq("track", "InitiateCheckout", { value: 27.0, currency: "BRL" });
+        if (window.fbq) fbq("track", "InitiateCheckout", { value: 19.9, currency: "BRL" });
         location.href = checkoutUrl();
       } else {
         e.preventDefault();
