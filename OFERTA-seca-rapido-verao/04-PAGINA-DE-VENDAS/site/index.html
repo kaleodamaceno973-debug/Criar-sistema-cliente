@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Seca Rápido Verão 2027 · 10 receitas, 10 exercícios, 10 doces e 10 hábitos em 30 dias</title>
+<meta name="description" content="Chegue ao verão de 2027 mais leve com comida de verdade e treino de 20 minutos em casa. 10 receitas para secar, 10 exercícios, 10 doces, 10 hábitos e um plano de 30 dias. R$ 27, acesso imediato.">
+<meta name="theme-color" content="#0B3D2E">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Seca Rápido Verão 2027">
+<meta property="og:description" content="10 receitas para secar, 10 exercícios em casa, 10 doces e 10 hábitos num plano de 30 dias. R$ 27.">
+<meta property="og:image" content="https://seca-rapido-verao.vercel.app/assets/img/og.jpg">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/poppins-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/poppins-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/style.css">
+<script>
+  /* ================= CONFIGURAÇÃO (edite só aqui) =================
+     CHECKOUT: link do checkout da Kiwify. Vazio = botões mostram "em breve".
+     PIXEL_ID: Pixel da Meta.
+     DEPOIMENTOS: só depoimentos REAIS, com autorização. Vazio = seção escondida.
+       Formato: { nome: "Ana, 34", texto: "...", foto: "assets/img/dep-ana.webp" }  (foto opcional) */
+  window.SR_CONFIG = {
+    CHECKOUT: "",
+    PIXEL_ID: "793822392938320",
+    PRECO: 27,
+    DEPOIMENTOS: []
+  };
+  document.documentElement.classList.add("js");
+</script>
+</head>
+<body>
+
+<div class="loader" id="loader" aria-hidden="true"><div class="loader-sun"></div><span>Seca Rápido</span></div>
+
+<header class="topo">
+  <div class="oferta-bar"><b>Oferta de lançamento</b><span>R$ 27 · acesso imediato · garantia de 7 dias</span></div>
+  <a class="logo" href="#inicio" aria-label="Seca Rápido Verão 2027">
+    <svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="#0B3D2E"/><circle cx="32" cy="27" r="11" fill="#FBBF24"/><g stroke="#FBBF24" stroke-width="3.5" stroke-linecap="round"><path d="M32 8v5M14 27h5M45 27h5M19 14l3.5 3.5M45 14l-3.5 3.5"/></g><path d="M14 44c10-8 26-8 36 0-10 8-26 8-36 0z" fill="#16A34A"/></svg>
+    <span>Seca Rápido <em>Verão 2027</em></span>
+  </a>
+</header>
+
+<main id="inicio">
+
+<!-- 1-4 · HERO -->
+<section class="hero" id="hero">
+  <canvas class="hero-3d" id="hero3d" aria-hidden="true"></canvas>
+  <div class="hero-fallback" aria-hidden="true">
+    <img src="assets/img/m2.webp" alt="" class="hf hf1"><img src="assets/img/m1.webp" alt="" class="hf hf2"><img src="assets/img/m3.webp" alt="" class="hf hf3">
+  </div>
+  <div class="hero-grain" aria-hidden="true"></div>
+  <div class="wrap hero-in">
+    <p class="kicker" data-rise>Plano de 30 dias · comida de verdade · treino em casa</p>
+    <h1 class="hero-h" data-split>Chegue ao <strong>verão de 2027</strong> mais <strong>leve</strong>, comendo <strong>comida de verdade</strong> e treinando <strong>20 minutos</strong> em casa.</h1>
+    <p class="hero-sub" data-rise>10 receitas para secar, 10 exercícios, 10 doces e 10 hábitos, organizados num plano de 30 dias. Sem dieta maluca, sem academia e sem passar fome.</p>
+    <div class="hero-cta" data-rise>
+      <svg class="seta" viewBox="0 0 60 60" aria-hidden="true"><path d="M8 10c22 2 34 14 36 36" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-dasharray="4 7"/><path d="M34 40l10 8 4-12" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <a href="#oferta" class="btn pulse" data-checkout><span>Quero começar agora</span><b>R$ 27</b></a>
+      <p class="seguro"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l8 3v6c0 5-3.5 9.5-8 11-4.5-1.5-8-6-8-11V5z" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8.5 12l2.5 2.5 4.5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Compra segura • Acesso imediato</p>
+    </div>
+  </div>
+  <a href="#marquee" class="scroll-hint" aria-label="Rolar para baixo"><span></span></a>
+</section>
+
+<div class="marquee" id="marquee" aria-hidden="true">
+  <div class="marquee-track">
+    <span>10 receitas para secar</span><i>✦</i><span>10 exercícios em casa</span><i>✦</i><span>10 doces sem culpa</span><i>✦</i><span>10 hábitos</span><i>✦</i><span>Plano de 30 dias</span><i>✦</i><span>Acesso imediato</span><i>✦</i>
+    <span>10 receitas para secar</span><i>✦</i><span>10 exercícios em casa</span><i>✦</i><span>10 doces sem culpa</span><i>✦</i><span>10 hábitos</span><i>✦</i><span>Plano de 30 dias</span><i>✦</i><span>Acesso imediato</span><i>✦</i>
+  </div>
+</div>
+
+<!-- 5 · DOR -->
+<section class="dor sec" id="dor">
+  <div class="wrap">
+    <p class="eyebrow" data-rise>Você se reconhece?</p>
+    <h2 data-split>Todo ano o verão chega e a promessa de <strong>"agora vai"</strong> fica para o ano seguinte.</h2>
+    <div class="dor-grid">
+      <article class="dcard tilt" data-rise><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="18"/><path d="M24 14v10l7 5"/></svg><h3>Falta de tempo</h3><p>Chega cansado, sem nada pronto, e a janta vira lanche.</p></article>
+      <article class="dcard tilt" data-rise><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M10 34l9-9 7 7 12-14"/><path d="M30 18h8v8"/></svg><h3>Dieta que não dura</h3><p>Começa na segunda cortando tudo e desiste na quarta.</p></article>
+      <article class="dcard tilt" data-rise><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M14 20h20l-2 18H16z"/><path d="M18 20c0-5 3-8 6-8s6 3 6 8"/></svg><h3>Vontade de doce</h3><p>Fica o dia inteiro na linha e à noite ataca o pote de doce.</p></article>
+      <article class="dcard tilt" data-rise><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="10" y="14" width="28" height="22" rx="3"/><path d="M10 20h28M18 10v6M30 10v6"/></svg><h3>Sem academia</h3><p>Mensalidade cara, horário difícil, vergonha de começar.</p></article>
+      <article class="dcard tilt" data-rise><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 8v8M24 32v8M8 24h8M32 24h8"/><circle cx="24" cy="24" r="6"/></svg><h3>Informação demais</h3><p>Cada vídeo diz uma coisa e você não sabe por onde começar.</p></article>
+      <article class="dcard tilt" data-rise><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M12 30c3-8 21-8 24 0"/><circle cx="18" cy="20" r="2"/><circle cx="30" cy="20" r="2"/><path d="M14 38h20"/></svg><h3>Roupa apertando</h3><p>Aquela roupa de verão que você gosta ficou esquecida no armário.</p></article>
+    </div>
+    <p class="vira" data-rise>Não falta força de vontade. Falta <strong>um plano simples, pronto para seguir.</strong></p>
+  </div>
+</section>
+
+<!-- DESCOBERTA POR SCROLL -->
+<section class="reveal-sec" id="descobrir" aria-label="Conheça o que tem dentro">
+  <div class="reveal-pin">
+    <div class="wrap reveal-grid">
+      <div class="reveal-copy">
+        <p class="eyebrow light">Abra o Seca Rápido</p>
+        <div class="reveal-count"><span id="rcNum">01</span><i>/ 05</i></div>
+        <div class="reveal-steps">
+          <div class="rstep"><h3>10 receitas para secar</h3><p>Pratos completos que matam a fome: escondidinho de abóbora, strogonoff leve, tilápia no papelote e mais 7.</p></div>
+          <div class="rstep"><h3>10 exercícios em casa</h3><p>Um circuito de 20 a 30 minutos na sala, sem equipamento, em 3 níveis para você evoluir.</p></div>
+          <div class="rstep"><h3>10 doces para secar</h3><p>Brigadeiro de banana, mousse de maracujá com iogurte, nice cream. A vontade de doce deixa de ser inimiga.</p></div>
+          <div class="rstep"><h3>10 hábitos</h3><p>Mudanças pequenas que somam: um hábito novo a cada 3 dias, com check para marcar.</p></div>
+          <div class="rstep"><h3>Plano de 30 dias</h3><p>O roteiro dia a dia que junta tudo. Imprima, cole na geladeira e marque cada dia cumprido.</p></div>
+        </div>
+        <div class="reveal-bar"><span id="rcBar"></span></div>
+      </div>
+      <div class="reveal-stage" aria-hidden="true">
+        <div class="rcard"><div class="face f"><img src="assets/img/m1.webp" alt=""></div><div class="face b"><img src="assets/img/r1.webp" alt=""></div></div>
+        <div class="rcard"><div class="face f"><img src="assets/img/m2.webp" alt=""></div><div class="face b"><img src="assets/img/e1.webp" alt=""></div></div>
+        <div class="rcard"><div class="face f"><img src="assets/img/m3.webp" alt=""></div><div class="face b"><img src="assets/img/d1.webp" alt=""></div></div>
+        <div class="rcard"><div class="face f"><img src="assets/img/m4.webp" alt=""></div><div class="face b"><img src="assets/img/h1.webp" alt=""></div></div>
+        <div class="rcard"><div class="face f"><img src="assets/img/b1.webp" alt=""></div><div class="face b"><img src="assets/img/b2.webp" alt=""></div></div>
+        <div class="stage-glow"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 6 · COMO FUNCIONA -->
+<section class="como sec alt" id="como">
+  <div class="wrap">
+    <p class="eyebrow" data-rise>Como funciona</p>
+    <h2 data-split>Três passos. <strong>Trinta dias.</strong> Nenhuma complicação.</h2>
+    <div class="passos">
+      <svg class="passos-linha" viewBox="0 0 1000 40" preserveAspectRatio="none" aria-hidden="true"><path id="linhaPassos" d="M30 20 C 250 -10, 400 50, 500 20 S 800 -10, 970 20"/></svg>
+      <article class="passo" data-rise><b>1</b><h3>Receba e imprima</h3><p>Acesso na hora, pelo e-mail. Imprima o Plano de 30 dias e cole na geladeira.</p></article>
+      <article class="passo" data-rise><b>2</b><h3>Cozinhe no domingo</h3><p>Escolha 3 receitas, faça as compras e deixe a semana pronta em potes.</p></article>
+      <article class="passo" data-rise><b>3</b><h3>Siga o dia a dia</h3><p>Treino de 20 minutos, um hábito novo a cada 3 dias e um doce sem culpa quando bater a vontade.</p></article>
+    </div>
+  </div>
+</section>
+
+<!-- 7 · O QUE VOCÊ RECEBE -->
+<section class="recebe sec" id="recebe">
+  <div class="wrap">
+    <p class="eyebrow" data-rise>O que você recebe</p>
+    <h2 data-split>Tudo o que você precisa, <strong>num lugar só.</strong></h2>
+    <div class="nums">
+      <div data-rise><b data-count="40">0</b><span>conteúdos práticos</span></div>
+      <div data-rise><b data-count="30">0</b><span>dias de plano</span></div>
+      <div data-rise><b data-count="20">0</b><span>minutos de treino</span></div>
+    </div>
+    <div class="rec-grid">
+      <article class="rcv tilt" data-rise><img src="assets/img/m1.webp" alt="Capa do Módulo 1: 10 receitas para secar" loading="lazy"><div><h3>Módulo 1 · 10 receitas para secar</h3><ul class="ck"><li>Pratos completos de almoço e jantar</li><li>Ingredientes de mercado comum</li><li>Dicas para congelar e levar de marmita</li></ul></div></article>
+      <article class="rcv tilt" data-rise><img src="assets/img/m2.webp" alt="Capa do Módulo 2: 10 exercícios em casa" loading="lazy"><div><h3>Módulo 2 · 10 exercícios em casa</h3><ul class="ck"><li>Circuito sem equipamento</li><li>3 níveis, do iniciante ao avançado</li><li>Versão mais fácil de cada exercício</li></ul></div></article>
+      <article class="rcv tilt" data-rise><img src="assets/img/m3.webp" alt="Capa do Módulo 3: 10 doces para secar" loading="lazy"><div><h3>Módulo 3 · 10 doces para secar</h3><ul class="ck"><li>Fruta, cacau, iogurte e aveia</li><li>Porções prontas</li><li>De 2 a 10 minutos de preparo na maioria</li></ul></div></article>
+      <article class="rcv tilt" data-rise><img src="assets/img/m4.webp" alt="Capa do Módulo 4: 10 hábitos" loading="lazy"><div><h3>Módulo 4 · 10 hábitos que ajudam a perder peso</h3><ul class="ck"><li>Por que funciona e como aplicar</li><li>Check de 7 dias para cada hábito</li><li>Um hábito por vez, sem pressão</li></ul></div></article>
+    </div>
+  </div>
+</section>
+
+<!-- 8 · DEPOIMENTOS (aparece só com depoimentos reais na configuração) -->
+<section class="depo sec alt" id="depoimentos" hidden>
+  <div class="wrap">
+    <p class="eyebrow">Quem já usa</p>
+    <h2>O que estão dizendo</h2>
+    <div class="depo-track" id="depoTrack"></div>
+  </div>
+</section>
+
+<!-- 9 · BÔNUS -->
+<section class="bonus sec" id="bonus">
+  <div class="wrap bonus-in">
+    <div class="bonus-img tilt" data-rise><img src="assets/img/b1.webp" alt="Capa do bônus Plano de 30 dias até o verão" loading="lazy"><img src="assets/img/b2.webp" alt="" loading="lazy" class="b2"></div>
+    <div data-rise>
+      <p class="eyebrow">Bônus incluído</p>
+      <h2 class="left" data-split>Plano de <strong>30 dias</strong> até o verão</h2>
+      <p>O roteiro que junta os 4 módulos num calendário para imprimir: o que cozinhar, quando treinar, qual hábito começar e quando medir a evolução.</p>
+      <ul class="ck"><li>Calendário de 30 dias para colar na geladeira</li><li>Tabela de medidas: cintura, quadril, coxa e braço</li><li>Guia "Comece Aqui" para começar em 5 minutos</li></ul>
+    </div>
+  </div>
+</section>
+
+<!-- 10 · OFERTA -->
+<section class="oferta sec" id="oferta">
+  <div class="oferta-bg" aria-hidden="true"></div>
+  <div class="wrap narrow">
+    <div class="caixa" data-rise>
+      <span class="fita">Oferta de lançamento</span>
+      <h2>Seca Rápido Verão 2027</h2>
+      <ul class="ck">
+        <li>Módulo 1: 10 receitas para secar</li>
+        <li>Módulo 2: 10 exercícios em casa</li>
+        <li>Módulo 3: 10 doces para secar</li>
+        <li>Módulo 4: 10 hábitos que ajudam a perder peso</li>
+        <li>Bônus: Plano de 30 dias até o verão</li>
+        <li>Guia Comece Aqui</li>
+      </ul>
+      <p class="preco"><small>pagamento único</small><span class="valor">R$&nbsp;<b>27</b></span><small>ou em até 6x no cartão · Pix · acesso imediato</small></p>
+      <a href="#oferta" class="btn big pulse" data-checkout><span>Quero o Seca Rápido</span></a>
+      <div class="selos">
+        <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l8 3v6c0 5-3.5 9.5-8 11-4.5-1.5-8-6-8-11V5z"/></svg>Compra segura</span>
+        <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg>Acesso imediato</span>
+        <span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/></svg>Garantia de 7 dias</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 11 · GARANTIA -->
+<section class="garantia sec alt" id="garantia">
+  <div class="wrap narrow gar-in" data-rise>
+    <div class="gar-selo"><svg viewBox="0 0 120 120" aria-hidden="true"><defs><path id="gc" d="M60,60 m-44,0 a44,44 0 1,1 88,0 a44,44 0 1,1 -88,0"/></defs><text><textPath href="#gc">GARANTIA INCONDICIONAL • 7 DIAS • GARANTIA INCONDICIONAL • 7 DIAS •</textPath></text></svg><b>7<small>dias</small></b></div>
+    <div><h2 class="left">Garantia de 7 dias</h2><p>Acesse, leia, faça as receitas. Se achar que não é para você, peça o reembolso em até 7 dias direto pela Kiwify e recebe 100% do valor de volta. Sem perguntas.</p></div>
+  </div>
+</section>
+
+<!-- 12 · SOBRE -->
+<section class="sobre sec" id="sobre">
+  <div class="wrap sobre-in">
+    <div class="sobre-emblema tilt" data-rise aria-hidden="true">
+      <svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="30" fill="#0B3D2E"/><circle cx="32" cy="27" r="11" fill="#FBBF24"/><g stroke="#FBBF24" stroke-width="3.5" stroke-linecap="round"><path d="M32 8v5M14 27h5M45 27h5M19 14l3.5 3.5M45 14l-3.5 3.5"/></g><path d="M14 44c10-8 26-8 36 0-10 8-26 8-36 0z" fill="#16A34A"/></svg>
+    </div>
+    <div data-rise>
+      <p class="eyebrow">Sobre o Seca Rápido</p>
+      <h2 class="left" data-split>Feito para a <strong>vida real</strong>, não para a vida perfeita.</h2>
+      <p>O Seca Rápido nasceu de uma ideia simples: quem tem rotina corrida não precisa de mais informação, precisa de um plano pronto. Por isso tudo aqui é curto, prático e com ingrediente de mercado comum.</p>
+      <ul class="ck"><li>Comida de verdade, no formato de prato recomendado pelo Guia Alimentar do Ministério da Saúde</li><li>Treino que cabe na sala de casa</li><li>Sem promessa milagrosa: constância, um passo por vez</li></ul>
+    </div>
+  </div>
+</section>
+
+<!-- 13 · FAQ -->
+<section class="faq sec alt" id="faq">
+  <div class="wrap narrow">
+    <p class="eyebrow" data-rise>Dúvidas</p>
+    <h2 data-split>Perguntas <strong>frequentes</strong></h2>
+    <div class="faq-list">
+      <details data-rise><summary>Como recebo o material?</summary><div><p>Logo após a confirmação do pagamento, você recebe no e-mail o acesso à área de membros da Kiwify, com todos os PDFs para ler no celular ou imprimir. No Pix e no cartão, a liberação costuma ser em poucos minutos.</p></div></details>
+      <details data-rise><summary>Quantos quilos vou perder?</summary><div><p>Não prometemos números, porque cada corpo responde de um jeito. O que o Seca Rápido faz é tirar os maiores obstáculos: não ter comida boa pronta, não ter tempo de treinar e não saber por onde começar.</p></div></details>
+      <details data-rise><summary>Preciso de academia ou equipamento?</summary><div><p>Não. Os 10 exercícios são feitos em casa. Em dois deles, uma mochila com livros serve de peso.</p></div></details>
+      <details data-rise><summary>Serve para homem e para mulher?</summary><div><p>Sim. As receitas, os hábitos e o treino servem para os dois. Quem é maior ou mais ativo pode aumentar um pouco as porções.</p></div></details>
+      <details data-rise><summary>Quais as formas de pagamento?</summary><div><p>Pix e cartão de crédito, com opção de parcelar em até 6x. O pagamento é único: não tem mensalidade.</p></div></details>
+      <details data-rise><summary>E se eu não gostar?</summary><div><p>Você tem 7 dias de garantia. Peça o reembolso pela própria Kiwify e recebe o valor de volta, sem precisar explicar.</p></div></details>
+      <details data-rise><summary>Tenho um problema de saúde. Posso usar?</summary><div><p>Se você está grávida, amamentando, tem diabetes, pressão alta, problema no coração ou nos rins, ou usa remédio contínuo, converse com seu médico antes de mudar a alimentação ou começar a treinar.</p></div></details>
+    </div>
+  </div>
+</section>
+
+<!-- 14 · CTA FINAL -->
+<section class="final" id="final">
+  <div class="final-sun" aria-hidden="true"></div>
+  <div class="wrap narrow">
+    <h2 data-split>O verão de 2027 começa <strong>na sua próxima refeição.</strong></h2>
+    <p class="preco-final" data-rise>R$ 27 <small>ou em até 6x no cartão</small></p>
+    <a href="#oferta" class="btn big pulse" data-checkout data-rise><span>Quero começar hoje</span></a>
+  </div>
+</section>
+
+</main>
+
+<!-- 15 · RODAPÉ -->
+<footer class="rod">
+  <div class="wrap">
+    <p class="aviso">Este produto traz orientações gerais de alimentação e exercício para adultos saudáveis e não substitui o acompanhamento de médico, nutricionista ou profissional de educação física. Os resultados variam de pessoa para pessoa. Este site não é afiliado ao Facebook nem à Meta.</p>
+    <p class="links"><a href="termos.html">Termos de uso</a> · <a href="privacidade.html">Política de privacidade</a></p>
+    <p>© 2026 Seca Rápido Verão 2027 · Produto digital vendido e entregue pela Kiwify.</p>
+  </div>
+</footer>
+
+<div class="sticky" id="sticky"><div><b>R$ 27</b><span>ou em até 6x no cartão</span></div><a href="#oferta" class="btn sm" data-checkout><span>Quero</span></a></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="assets/vendor/gsap.min.js" defer></script>
+<script src="assets/vendor/ScrollTrigger.min.js" defer></script>
+<script src="assets/vendor/lenis.min.js" defer></script>
+<script src="assets/js/scene.min.js" defer></script>
+<script src="assets/js/main.js" defer></script>
+</body>
+</html>
