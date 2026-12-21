@@ -1,0 +1,37 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><link rel="stylesheet" href="bcommon.css"></head><body>
+<div class="sc" id="a" style="background:#1E9BD7"><div class="dots z"></div>
+ <p class="big a1" style="top:470px;color:#fff;font-size:116px">Seu filho tem<br>entre <span style="color:#FFC531">3 e 8 anos?</span></p>
+ <p class="mid a2" style="top:1120px;color:#fff">Tem atividade certa<br>para a idade dele 👇</p></div>
+<div class="sc" id="b" style="background:#FFD1D2"><div class="dots"></div>
+ <div class="pill b0" style="left:70px;top:190px;background:#FFC531">🧸 Turma Pequenos</div>
+ <p class="mid b1" style="top:320px">3 a 5 anos</p>
+ <div class="pg bf bf0" style="left:80px;top:520px;width:440px;transform:rotate(-6deg)"><img src="../pages/letra.jpg"></div>
+ <div class="pg bf bf1" style="left:560px;top:560px;width:440px;transform:rotate(5deg)"><img src="../pages/numero.jpg"></div>
+ <p class="mid b2" style="top:1330px;font-size:58px">Letras, números,<br>pintar e padrões 🎨</p></div>
+<div class="sc" id="c" style="background:#CDEBFA"><div class="dots"></div>
+ <div class="pill c0" style="left:70px;top:190px;background:#3DBE7A;color:#fff">🚀 Turma Grandes</div>
+ <p class="mid c1" style="top:320px">6 a 8 anos</p>
+ <div class="pg cf cf0" style="left:80px;top:520px;width:440px;transform:rotate(-6deg)"><img src="../pages/sudoku.jpg"></div>
+ <div class="pg cf cf1" style="left:560px;top:560px;width:440px;transform:rotate(5deg)"><img src="../pages/caca.jpg"></div>
+ <p class="mid c2" style="top:1330px;font-size:58px">Sudoku, caça-palavras,<br>labirintos e códigos 🧩</p></div>
+<div class="sc" id="d" style="background:#FFF4D6"><div class="dots"></div>
+ <p class="big d1" style="top:330px;font-size:100px">Tem 2 filhos?</p>
+ <p class="mid d2" style="top:560px">As <mark>duas turmas</mark><br>vêm no mesmo Baú ✅</p>
+ <div class="row d3" style="top:900px"><span class="chk">✓</span>30 dias para cada turma</div>
+ <div class="row d3" style="top:1040px"><span class="chk">✓</span>Imprime quantas vezes quiser</div>
+ <div class="row d3" style="top:1180px"><span class="chk">✓</span>Acesso na hora, em PDF</div></div>
+<div class="sc" id="end" style="background:radial-gradient(circle at 50% 40%,#FFE48A 0,#FFC531 55%,#F7B20F 100%)"></div>
+<div class="bar" style="z-index:50"></div><div id="flash" class="abs" style="inset:0;background:#fff;opacity:0;z-index:40"></div>
+<script src="../../04-PAGINA-DE-VENDAS/site/assets/js/gsap.min.js"></script><script src="bcommon.js"></script><script>
+show("#a",0); words("#a .a1",.1,.09); words("#a .a2",1.6,.06); drift("#a",0,2.8);
+hide("#a",2.8); show("#b",2.8); flash(2.8);
+tl.from("#b .b0",{x:-700,duration:.4,ease:"back.out(1.6)"},2.85); tl.from("#b .b1",{scale:0,duration:.4,ease:"back.out(2.5)"},3.1);
+tl.from("#b .bf",{y:1300,rotation:25,duration:.6,stagger:.25,ease:"back.out(1.2)"},3.3); words("#b .b2",4.3,.06);
+hide("#b",6.0); show("#c",6.0); flash(6.0);
+tl.from("#c .c0",{x:-700,duration:.4,ease:"back.out(1.6)"},6.05); tl.from("#c .c1",{scale:0,duration:.4,ease:"back.out(2.5)"},6.3);
+tl.from("#c .cf",{y:1300,rotation:-25,duration:.6,stagger:.25,ease:"back.out(1.2)"},6.5); words("#c .c2",7.5,.06);
+hide("#c",9.2); show("#d",9.2); flash(9.2);
+words("#d .d1",9.25,.08); words("#d .d2",9.8,.06); tl.from("#d .d3",{x:-1100,duration:.45,stagger:.35,ease:"back.out(1.5)"},10.6);
+hide("#d",12.8); flash(12.8); endCard(12.8,5.6);
+finish(18.4);
+</script></body></html>

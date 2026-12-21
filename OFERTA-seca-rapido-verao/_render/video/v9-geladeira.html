@@ -1,0 +1,48 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><link rel="stylesheet" href="common.css"></head><body>
+<div class="sc dark" id="a"><div class="ray z"></div>
+ <p class="big a1" style="top:470px;color:#fff;font-size:104px">Começa<br>segunda e<br><span class="hl">desiste na quarta?</span></p>
+ <p class="mid a2" style="top:1180px;color:#fff;opacity:.9">O problema não é você 👇</p></div>
+<div class="sc mint" id="b">
+ <p class="mid b1" style="top:300px;font-size:72px">É fazer <span class="hg">tudo de uma vez.</span><br>Aqui é um passo por dia.</p>
+ <div class="card b2 z" style="left:150px;top:700px;width:780px"><img src="../../04-PAGINA-DE-VENDAS/site/assets/img/b1.webp"></div></div>
+<div class="sc light" id="c">
+ <p class="mid c1" style="top:300px;font-size:76px">Imprime e cola<br>na <span class="hg">geladeira</span> 🧲</p>
+ <div class="card c2 z" style="left:240px;top:620px;width:600px;transform:rotate(-3deg)"><img src="../../04-PAGINA-DE-VENDAS/site/assets/img/b2.webp"></div></div>
+<div class="sc mint" id="d">
+ <p class="mid d1" style="top:300px;font-size:76px">Cumpriu o dia?<br><span class="hg">Marca um ✓</span></p>
+ <div class="abs" style="left:140px;right:140px;top:640px;display:grid;grid-template-columns:repeat(5,1fr);gap:22px">
+  <span class="pill w dc" style="position:relative;font-size:46px;text-align:center;padding:26px 0">1</span>
+<span class="pill w dc" style="position:relative;font-size:46px;text-align:center;padding:26px 0">2</span>
+<span class="pill w dc" style="position:relative;font-size:46px;text-align:center;padding:26px 0">3</span>
+<span class="pill w dc" style="position:relative;font-size:46px;text-align:center;padding:26px 0">4</span>
+<span class="pill w dc" style="position:relative;font-size:46px;text-align:center;padding:26px 0">5</span>
+<span class="pill w dc" style="position:relative;font-size:46px;text-align:center;padding:26px 0">6</span>
+<span class="pill w dc" style="position:relative;font-size:46px;text-align:center;padding:26px 0">7</span>
+<span class="pill w dc" style="position:relative;font-size:46px;text-align:center;padding:26px 0">8</span>
+<span class="pill w dc" style="position:relative;font-size:46px;text-align:center;padding:26px 0">9</span>
+<span class="pill w dc" style="position:relative;font-size:46px;text-align:center;padding:26px 0">10</span>
+<span class="pill w dc" style="position:relative;font-size:46px;text-align:center;padding:26px 0">11</span>
+<span class="pill w dc" style="position:relative;font-size:46px;text-align:center;padding:26px 0">12</span>
+<span class="pill w dc" style="position:relative;font-size:46px;text-align:center;padding:26px 0">13</span>
+<span class="pill w dc" style="position:relative;font-size:46px;text-align:center;padding:26px 0">14</span>
+<span class="pill w dc" style="position:relative;font-size:46px;text-align:center;padding:26px 0">15</span></div>
+ <p class="sm d2" style="top:1300px">Ver os dias marcados<br>dá vontade de continuar. 💚</p></div>
+<div class="sc dark" id="e"><div class="ray"></div>
+ <p class="big e0" style="top:330px;color:#fff;font-size:96px">Receita, treino,<br>doce e hábito:<br><span class="hl">tudo no plano.</span></p>
+ <p class="mid e1" style="top:1000px;color:#fff;font-size:58px">Sem dieta maluca.<br>Constância, um dia por vez.</p></div>
+<div class="sc" id="end" style="background:radial-gradient(120% 80% at 50% 35%,#14593F 0,#0B3D2E 60%,#062319 100%)"></div>
+<div class="bar" style="z-index:50"></div><div id="flash" class="abs" style="inset:0;background:#fff;opacity:0;z-index:40"></div>
+<script src="../../04-PAGINA-DE-VENDAS/site/assets/vendor/gsap.min.js"></script><script src="common.js"></script><script>
+show("#a",0); words("#a .a1",.1,.08); words("#a .a2",1.8,.06); drift("#a",0,2.9);
+hide("#a",2.9); show("#b",2.9); flash(2.9);
+words("#b .b1",2.95,.05); tl.from("#b .b2",{y:1000,duration:.7,ease:"expo.out"},3.4); tl.to("#b .b2",{scale:1.12,y:-60,duration:1.6,ease:"power1.inOut"},4.1);
+hide("#b",6.0); show("#c",6.0); flash(6.0);
+words("#c .c1",6.05,.06); tl.from("#c .c2",{y:-1300,rotation:20,duration:.6,ease:"bounce.out"},6.4); tl.to("#c .c2",{scale:1.08,duration:1.6,ease:"none"},7.0);
+hide("#c",8.7); show("#d",8.7); flash(8.7);
+words("#d .d1",8.75,.06); tl.from("#d .dc",{scale:0,duration:.25,stagger:.05,ease:"back.out(2.5)"},9.3);
+tl.to("#d .dc",{backgroundColor:"#16A34A",color:"#fff",duration:.15,stagger:.12},10.1); words("#d .d2",11.0,.05);
+hide("#d",12.4); show("#e",12.4); flash(12.4);
+words("#e .e0",12.45,.07); words("#e .e1",13.6,.05); tl.from("#e .ray",{rotation:-20,duration:2.8,ease:"none"},12.4);
+hide("#e",15.2); flash(15.2); endCard(15.2,5.4);
+finish(20.6);
+</script></body></html>

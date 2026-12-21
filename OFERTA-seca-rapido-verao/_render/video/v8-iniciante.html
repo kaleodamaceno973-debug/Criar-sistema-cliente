@@ -1,0 +1,35 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><link rel="stylesheet" href="common.css"></head><body>
+<div class="sc dark" id="a"><div class="ray z"></div>
+ <p class="big a1" style="top:470px;color:#fff;font-size:108px">Nunca treinou<br>e tem <span class="hl">vergonha</span><br>de academia?</p>
+ <p class="mid a2" style="top:1180px;color:#fff;opacity:.9">Esse é pra você 👇</p></div>
+<div class="sc light" id="b">
+ <p class="mid b1" style="top:300px;font-size:76px">Treino na <span class="hg">sala de casa</span> 🛋️</p>
+ <div class="card b2 z" style="left:150px;top:620px;width:780px"><img src="../../04-PAGINA-DE-VENDAS/site/assets/img/e1.webp"></div></div>
+<div class="sc mint" id="c">
+ <p class="big c1" style="top:300px;font-size:96px">3 níveis</p>
+ <div class="row c2" style="top:620px"><span class="chk">1</span>Iniciante</div>
+ <div class="row c2" style="top:780px"><span class="chk">2</span>Intermediário</div>
+ <div class="row c2" style="top:940px"><span class="chk">3</span>Avançado</div>
+ <p class="sm c3" style="top:1200px">Você começa no seu ritmo<br>e sobe quando estiver pronta. 💪</p></div>
+<div class="sc light" id="d">
+ <p class="mid d1" style="top:330px;font-size:72px">Achou difícil?<br>Tem a <span class="hg">versão mais fácil</span><br>de cada exercício ✅</p>
+ <div class="abs" style="left:100px;right:100px;top:900px;display:flex;flex-wrap:wrap;gap:30px;justify-content:center">
+  <span class="pill w di" style="position:relative;font-size:52px">🚫 Sem equipamento</span><span class="pill w di" style="position:relative;font-size:52px">⏱️ 20 a 30 min</span><span class="pill w di" style="position:relative;font-size:52px">🏠 Em casa</span></div></div>
+<div class="sc dark" id="e"><div class="ray"></div>
+ <p class="big e0" style="top:300px;color:#fff;font-size:96px">São <span class="hl">10 exercícios</span><br>explicados<br>passo a passo</p>
+ <div class="card e1" style="left:330px;top:900px;width:420px;transform:rotate(-6deg)"><img src="../../04-PAGINA-DE-VENDAS/site/assets/img/m2.webp"></div></div>
+<div class="sc" id="end" style="background:radial-gradient(120% 80% at 50% 35%,#14593F 0,#0B3D2E 60%,#062319 100%)"></div>
+<div class="bar" style="z-index:50"></div><div id="flash" class="abs" style="inset:0;background:#fff;opacity:0;z-index:40"></div>
+<script src="../../04-PAGINA-DE-VENDAS/site/assets/vendor/gsap.min.js"></script><script src="common.js"></script><script>
+show("#a",0); words("#a .a1",.1,.08); words("#a .a2",1.8,.08); drift("#a",0,2.8);
+hide("#a",2.8); show("#b",2.8); flash(2.8);
+words("#b .b1",2.85,.06); tl.from("#b .b2",{y:1000,rotation:-6,duration:.7,ease:"expo.out"},3.0); tl.to("#b .b2",{scale:1.14,y:-80,duration:1.9,ease:"power1.inOut"},3.7);
+hide("#b",5.7); show("#c",5.7); flash(5.7);
+words("#c .c1",5.75,.08); tl.from("#c .c2",{x:-1100,duration:.45,stagger:.35,ease:"back.out(1.5)"},6.1); words("#c .c3",7.4,.05);
+hide("#c",8.9); show("#d",8.9); flash(8.9);
+words("#d .d1",8.95,.05); tl.from("#d .di",{scale:0,rotation:-20,duration:.35,stagger:.2,ease:"back.out(2.6)"},10.0);
+hide("#d",11.8); show("#e",11.8); flash(11.8);
+words("#e .e0",11.85,.07); tl.from("#e .e1",{scale:.2,rotation:-40,opacity:0,duration:.7,ease:"back.out(1.6)"},12.4); tl.from("#e .ray",{rotation:-20,duration:2.6,ease:"none"},11.8);
+hide("#e",14.4); flash(14.4); endCard(14.4,5.4);
+finish(19.8);
+</script></body></html>

@@ -1,0 +1,35 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><link rel="stylesheet" href="bcommon.css"></head><body>
+<div class="sc" id="a" style="background:#1D2433"><div class="dots z" style="opacity:.4"></div>
+ <p class="big a1" style="top:480px;color:#fff;font-size:112px">E quando<br>acabar a folha?</p>
+ <p class="mid a2" style="top:980px;color:#FFC531">O Baú tem 4 bônus 🎁</p></div>
+<div class="sc" id="b" style="background:#3DBE7A"><div class="dots"></div>
+ <div class="pill b0" style="left:70px;top:190px">Bônus 1</div>
+ <p class="mid b1" style="top:320px;color:#fff">50 brincadeiras<br>sem tela 🤸</p>
+ <div class="pg b2 z" style="left:200px;top:640px;width:680px"><img src="../pages/b1.jpg"></div></div>
+<div class="sc" id="c" style="background:#1E9BD7"><div class="dots"></div>
+ <div class="pill c0" style="left:70px;top:190px">Bônus 2</div>
+ <p class="mid c1" style="top:320px;color:#fff">Diário de Férias 📔</p>
+ <div class="pg c2 z" style="left:200px;top:560px;width:680px"><img src="../pages/b2.jpg"></div></div>
+<div class="sc" id="d" style="background:#FFF4D6"><div class="dots"></div>
+ <div class="pill d0" style="left:70px;top:190px;background:#FFC531">Bônus 3</div>
+ <p class="mid d1" style="top:320px">Quadro de conquistas<br>+ certificado 🏆</p>
+ <div class="pg d2 z" style="left:200px;top:640px;width:680px"><img src="../pages/b3.jpg"></div></div>
+<div class="sc" id="e" style="background:#FFD1D2"><div class="dots"></div>
+ <div class="pill e0" style="left:70px;top:190px;background:#FF5A5F;color:#fff">Bônus 4</div>
+ <p class="mid e1" style="top:320px">Jogos para<br>a família 🎲</p>
+ <div class="pg e2 z" style="left:200px;top:640px;width:680px"><img src="../pages/b4.jpg"></div></div>
+<div class="sc" id="f" style="background:#FFC531"><div class="dots"></div>
+ <p class="big f1" style="top:520px;font-size:106px">Tudo incluso<br>no mesmo Baú ✅</p>
+ <p class="mid f2" style="top:1000px">Sem pagar nada a mais.</p></div>
+<div class="sc" id="end" style="background:radial-gradient(circle at 50% 40%,#FFE48A 0,#FFC531 55%,#F7B20F 100%)"></div>
+<div class="bar" style="z-index:50"></div><div id="flash" class="abs" style="inset:0;background:#fff;opacity:0;z-index:40"></div>
+<script src="../../04-PAGINA-DE-VENDAS/site/assets/js/gsap.min.js"></script><script src="bcommon.js"></script><script>
+show("#a",0); words("#a .a1",.1,.09); tl.from("#a .a2",{scale:0,duration:.45,ease:"back.out(2.5)"},1.4); drift("#a",0,2.6);
+var t=2.6; hide("#a",t);
+[["#b","b"],["#c","c"],["#d","d"],["#e","e"]].forEach(function(s,i){var id=s[0],k=s[1]; show(id,t); flash(t);
+ tl.from(id+" ."+k+"0",{x:-600,duration:.35,ease:"back.out(1.6)"},t+.05); words(id+" ."+k+"1",t+.1,.06);
+ tl.from(id+" ."+k+"2",{y:1300,rotation:i%2?-12:12,duration:.6,ease:"back.out(1.2)"},t+.3);
+ tl.to(id+" ."+k+"2",{scale:1.1,y:-40,duration:1.3,ease:"power1.inOut"},t+.9); t+=2.3; hide(id,t); });
+show("#f",t); flash(t); words("#f .f1",t+.05,.08); tl.from("#f .f2",{y:60,opacity:0,duration:.4},t+1.2); t+=2.6; hide("#f",t);
+flash(t); endCard(t,5.6); finish(t+5.6);
+</script></body></html>

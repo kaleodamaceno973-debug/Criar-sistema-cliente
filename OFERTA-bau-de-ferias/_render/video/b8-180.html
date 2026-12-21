@@ -1,0 +1,25 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><link rel="stylesheet" href="bcommon.css"></head><body>
+<div class="sc" id="a" style="background:#FF5A5F"><div class="dots z"></div>
+ <p class="big a1" style="top:520px;color:#fff;font-size:124px">180<br>atividades</p>
+ <p class="mid a2" style="top:1000px;color:#fff">Olha algumas 👀</p></div>
+<div class="sc" id="b1" style="background:#FFF4D6"><div class="dots"></div><div class="pill t" style="left:70px;top:200px;background:#FFC531">🌀 Labirinto</div><div class="pg p z" style="left:140px;top:380px;width:800px"><img src="../pages/labirinto.jpg"></div></div>
+<div class="sc" id="b2" style="background:#CDEBFA"><div class="dots"></div><div class="pill t" style="left:70px;top:200px;background:#3DBE7A;color:#fff">🔢 Sudoku</div><div class="pg p z" style="left:140px;top:380px;width:800px"><img src="../pages/sudoku.jpg"></div></div>
+<div class="sc" id="b3" style="background:#FFD1D2"><div class="dots"></div><div class="pill t" style="left:70px;top:200px">🔎 Caça-palavras</div><div class="pg p z" style="left:140px;top:380px;width:800px"><img src="../pages/caca.jpg"></div></div>
+<div class="sc" id="b4" style="background:#FFF4D6"><div class="dots"></div><div class="pill t" style="left:70px;top:200px;background:#1E9BD7;color:#fff">🔐 Código secreto</div><div class="pg p z" style="left:140px;top:380px;width:800px"><img src="../pages/codigo.jpg"></div></div>
+<div class="sc" id="b5" style="background:#CDEBFA"><div class="dots"></div><div class="pill t" style="left:70px;top:200px;background:#FFC531">✏️ Ligue os pontos</div><div class="pg p z" style="left:140px;top:380px;width:800px"><img src="../pages/ligue.jpg"></div></div>
+<div class="sc" id="b6" style="background:#FFD1D2"><div class="dots"></div><div class="pill t" style="left:70px;top:200px;background:#3DBE7A;color:#fff">🦋 Quem vem depois?</div><div class="pg p z" style="left:140px;top:380px;width:800px"><img src="../pages/sequencia.jpg"></div></div>
+<div class="sc" id="d" style="background:#3DBE7A"><div class="dots"></div>
+ <p class="big d1" style="top:420px;color:#fff;font-size:96px">3 folhas por dia,<br>30 dias,<br>2 turmas.</p>
+ <p class="mid d2" style="top:1060px">Nada de ficar<br>procurando na internet 🙌</p></div>
+<div class="sc" id="end" style="background:radial-gradient(circle at 50% 40%,#FFE48A 0,#FFC531 55%,#F7B20F 100%)"></div>
+<div class="bar" style="z-index:50"></div><div id="flash" class="abs" style="inset:0;background:#fff;opacity:0;z-index:40"></div>
+<script src="../../04-PAGINA-DE-VENDAS/site/assets/js/gsap.min.js"></script><script src="bcommon.js"></script><script>
+show("#a",0); words("#a .a1",.1,.12); tl.from("#a .a2",{scale:0,duration:.4,ease:"back.out(2.5)"},1.3); drift("#a",0,2.2);
+var t=2.2; hide("#a",t);
+["#b1","#b2","#b3","#b4","#b5","#b6"].forEach(function(id,i){ show(id,t); flash(t);
+ tl.from(id+" .t",{x:-800,duration:.35,ease:"back.out(1.6)"},t+.05);
+ tl.from(id+" .p",{y:1400,rotation:i%2?-10:10,duration:.5,ease:"expo.out"},t);
+ tl.to(id+" .p",{scale:1.12,duration:1.4,ease:"none"},t+.5); t+=1.55; hide(id,t); });
+show("#d",t); flash(t); words("#d .d1",t+.05,.09); words("#d .d2",t+1.4,.06); t+=3.2; hide("#d",t);
+flash(t); endCard(t,5.6); finish(t+5.6);
+</script></body></html>

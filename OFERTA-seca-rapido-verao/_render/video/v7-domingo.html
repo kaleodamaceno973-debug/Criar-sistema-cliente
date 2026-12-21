@@ -1,0 +1,36 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><link rel="stylesheet" href="common.css"></head><body>
+<div class="sc dark" id="a"><div class="ray z"></div>
+ <p class="big a1" style="top:480px;color:#fff;font-size:108px">Sem tempo<br>pra cozinhar<br><span class="hl">todo dia?</span> ⏰</p>
+ <p class="mid a2" style="top:1180px;color:#fff;opacity:.9">Faz assim 👇</p></div>
+<div class="sc light" id="b"><div class="num" style="left:40px;top:120px;color:rgba(22,163,74,.10)">1</div>
+ <p class="mid b1" style="top:360px;font-size:76px">Escolha <span class="hg">3 receitas</span><br>no domingo 📋</p>
+ <div class="card b2 z" style="left:150px;top:700px;width:780px"><img src="../../04-PAGINA-DE-VENDAS/site/assets/img/r1.webp"></div></div>
+<div class="sc mint" id="c"><div class="num" style="left:40px;top:120px;color:rgba(22,163,74,.12)">2</div>
+ <p class="mid c1" style="top:360px;font-size:76px">Cozinhe tudo<br>de uma vez 🍳</p>
+ <div class="abs" style="left:100px;right:100px;top:760px;display:flex;flex-wrap:wrap;gap:30px;justify-content:center">
+  <span class="pill w ci" style="position:relative;font-size:54px">🍗 Frango</span><span class="pill w ci" style="position:relative;font-size:54px">🎃 Abóbora</span><span class="pill w ci" style="position:relative;font-size:54px">🥦 Legumes</span><span class="pill w ci" style="position:relative;font-size:54px">🍚 Arroz</span></div>
+ <p class="sm c2" style="top:1220px">Ingredientes de<br>mercado comum.</p></div>
+<div class="sc light" id="d"><div class="num" style="left:40px;top:120px;color:rgba(22,163,74,.10)">3</div>
+ <p class="mid d1" style="top:360px;font-size:76px">Separe em<br><span class="hg">marmitas</span> 🥡</p>
+ <div class="abs d2" style="left:0;right:0;top:760px;display:flex;justify-content:center;gap:34px">
+  <span class="pill w di" style="position:relative;font-size:90px;padding:40px">🥡</span><span class="pill w di" style="position:relative;font-size:90px;padding:40px">🥡</span><span class="pill w di" style="position:relative;font-size:90px;padding:40px">🥡</span></div>
+ <p class="sm d3" style="top:1150px">Muitas congelam bem<br>por até 3 meses ❄️</p></div>
+<div class="sc dark" id="e"><div class="ray"></div>
+ <p class="big e0" style="top:300px;color:#fff;font-size:100px">Semana<br><span class="hl">resolvida.</span> ✅</p>
+ <p class="mid e1" style="top:760px;color:#fff;font-size:60px">São <span class="hl">10 receitas</span> no guia,<br>com modo de preparo<br>passo a passo.</p></div>
+<div class="sc" id="end" style="background:radial-gradient(120% 80% at 50% 35%,#14593F 0,#0B3D2E 60%,#062319 100%)"></div>
+<div class="bar" style="z-index:50"></div><div id="flash" class="abs" style="inset:0;background:#fff;opacity:0;z-index:40"></div>
+<script src="../../04-PAGINA-DE-VENDAS/site/assets/vendor/gsap.min.js"></script><script src="common.js"></script><script>
+show("#a",0); words("#a .a1",.1,.08); words("#a .a2",1.7,.08); drift("#a",0,2.7);
+hide("#a",2.7); show("#b",2.7); flash(2.7);
+tl.from("#b .num",{x:-300,opacity:0,duration:.5},2.7); words("#b .b1",2.8,.06);
+tl.from("#b .b2",{y:1000,rotation:6,duration:.7,ease:"expo.out"},3.0); tl.to("#b .b2",{scale:1.12,y:-60,duration:1.8,ease:"power1.inOut"},3.7);
+hide("#b",5.6); show("#c",5.6); flash(5.6);
+tl.from("#c .num",{x:-300,opacity:0,duration:.5},5.6); words("#c .c1",5.7,.06); tl.from("#c .ci",{scale:0,rotation:-20,duration:.35,stagger:.16,ease:"back.out(2.6)"},6.2); words("#c .c2",7.1,.06);
+hide("#c",8.4); show("#d",8.4); flash(8.4);
+tl.from("#d .num",{x:-300,opacity:0,duration:.5},8.4); words("#d .d1",8.5,.06); tl.from("#d .di",{y:-900,duration:.45,stagger:.2,ease:"bounce.out"},8.9); words("#d .d3",9.9,.06);
+hide("#d",11.2); show("#e",11.2); flash(11.2);
+words("#e .e0",11.25,.08); words("#e .e1",12.0,.05); tl.from("#e .ray",{rotation:-20,duration:2.8,ease:"none"},11.2);
+hide("#e",14.0); flash(14.0); endCard(14.0,5.4);
+finish(19.4);
+</script></body></html>
