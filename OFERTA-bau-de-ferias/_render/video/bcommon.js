@@ -25,7 +25,7 @@ function words(sel, t, gap) {
   });
   tl.from(sel + " .w", {y: 70, opacity: 0, scale: .6, duration: .35, stagger: gap || .07, ease: "back.out(2.2)"}, t);
 }
-// cartão final do Baú (preço real R$ 19,90, garantia, chamada)
+// cartão final do Baú (preço real R$ 27, garantia, chamada)
 var PG = "../pages/";
 function endCard(t, dur) {
   var s = document.getElementById("end"), cols = ["#FFC531","#FF5A5F","#1E9BD7","#3DBE7A","#fff"], c = "";
@@ -34,7 +34,7 @@ function endCard(t, dur) {
     '<p class="big e1" style="top:170px;font-size:124px">Baú de Férias</p>' +
     '<p class="mid e2" style="top:330px;font-size:50px">30 dias de atividades prontas<br>para imprimir · 3 a 8 anos</p>' +
     '<div class="pg e3" style="left:300px;top:540px;width:480px;transform:rotate(-4deg)"><img src="' + PG + 'capa.jpg"></div>' +
-    '<div class="seal e4" style="left:700px;top:500px;width:300px;height:300px"><span style="font-size:48px;line-height:1">só</span><span style="font-size:64px;line-height:1">R$19,90</span></div>' +
+    '<div class="seal e4" style="left:700px;top:500px;width:300px;height:300px"><span style="font-size:48px;line-height:1">só</span><span style="font-size:64px;line-height:1">R$27</span></div>' +
     '<div class="btnv e5" style="top:1360px">Toque em Saiba mais</div>' +
     '<p class="sm e6" style="top:1560px">Acesso na hora · Pix ou cartão<br>Garantia de 7 dias</p>';
   show("#end", t);
