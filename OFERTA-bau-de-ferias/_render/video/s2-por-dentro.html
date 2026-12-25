@@ -1,0 +1,18 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><link rel="stylesheet" href="bcommon.css"></head><body>
+<div class="sc" id="a" style="background:#FF5A5F"><div class="dots z"></div>
+ <p class="big a1" style="top:560px;color:#fff;font-size:116px">Olha por<br>dentro 👀</p></div>
+<div class="sc" id="b1" style="background:#FFF4D6"><div class="dots"></div><div class="pill t" style="left:70px;top:200px;background:#FFC531">🌀 Labirinto</div><div class="pg p" style="left:140px;top:380px;width:800px"><img src="../pages/labirinto.jpg"></div></div>
+<div class="sc" id="b2" style="background:#CDEBFA"><div class="dots"></div><div class="pill t" style="left:70px;top:200px;background:#3DBE7A;color:#fff">🔐 Código secreto</div><div class="pg p" style="left:140px;top:380px;width:800px"><img src="../pages/codigo.jpg"></div></div>
+<div class="sc" id="b3" style="background:#FFD1D2"><div class="dots"></div><div class="pill t" style="left:70px;top:200px">🔎 Caça-palavras</div><div class="pg p" style="left:140px;top:380px;width:800px"><img src="../pages/caca.jpg"></div></div>
+<div class="sc" id="b4" style="background:#FFF4D6"><div class="dots"></div><div class="pill t" style="left:70px;top:200px;background:#1E9BD7;color:#fff">📅 Calendário das férias</div><div class="pg p" style="left:140px;top:380px;width:800px"><img src="../pages/calendario.jpg"></div></div>
+<div class="sc" id="end" style="background:radial-gradient(circle at 50% 40%,#FFE48A 0,#FFC531 55%,#F7B20F 100%)"></div>
+<div class="bar" style="z-index:50"></div><div id="flash" class="abs" style="inset:0;background:#fff;opacity:0;z-index:40"></div>
+<script src="../../04-PAGINA-DE-VENDAS/site/assets/js/gsap.min.js"></script><script>window.CTA="Toque no link 👆"</script><script src="bcommon.js"></script><script>
+show("#a",0); words("#a .a1",.1,.14); drift("#a",0,1.8);
+var t=1.8; hide("#a",t);
+["#b1","#b2","#b3","#b4"].forEach(function(id,i){ show(id,t); flash(t);
+ tl.from(id+" .t",{x:-800,duration:.35,ease:"back.out(1.6)"},t+.05);
+ tl.from(id+" .p",{y:1400,rotation:i%2?-10:10,duration:.5,ease:"expo.out"},t);
+ tl.to(id+" .p",{scale:1.1,duration:1.3,ease:"none"},t+.5); t+=1.7; hide(id,t); });
+flash(t); endCard(t,5.2); finish(t+5.2);
+</script></body></html>

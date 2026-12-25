@@ -1,0 +1,18 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><link rel="stylesheet" href="common.css"></head><body>
+<div class="sc dark" id="a"><div class="ray z"></div>
+ <p class="big a1" style="top:560px;color:#fff;font-size:110px">Uma das<br><span class="hl">receitas</span><br>do guia 👀</p></div>
+<div class="sc light" id="b">
+ <div class="card b1" style="left:110px;top:260px;width:860px"><img src="../../04-PAGINA-DE-VENDAS/site/assets/img/r1.webp"></div></div>
+<div class="sc mint" id="c">
+ <div class="card c1" style="left:110px;top:260px;width:860px"><img src="../../04-PAGINA-DE-VENDAS/site/assets/img/r9.webp"></div></div>
+<div class="sc light" id="d">
+ <p class="mid d1" style="top:520px;font-size:76px">Ingredientes de<br><span class="hg">mercado comum</span> 🛒<br>e passo a passo</p></div>
+<div class="sc" id="end" style="background:radial-gradient(120% 80% at 50% 35%,#14593F 0,#0B3D2E 60%,#062319 100%)"></div>
+<div class="bar" style="z-index:50"></div><div id="flash" class="abs" style="inset:0;background:#fff;opacity:0;z-index:40"></div>
+<script src="../../04-PAGINA-DE-VENDAS/site/assets/vendor/gsap.min.js"></script><script>window.CTA="Toque no link 👆"</script><script src="common.js"></script><script>
+show("#a",0); words("#a .a1",.1,.1); drift("#a",0,2);
+hide("#a",2); show("#b",2); flash(2); tl.from("#b .b1",{y:1300,rotation:-6,duration:.6,ease:"expo.out"},2); tl.to("#b .b1",{scale:1.08,duration:1.6,ease:"none"},2.6);
+hide("#b",4.3); show("#c",4.3); flash(4.3); tl.from("#c .c1",{y:1300,rotation:6,duration:.6,ease:"expo.out"},4.3); tl.to("#c .c1",{scale:1.08,duration:1.6,ease:"none"},4.9);
+hide("#c",6.6); show("#d",6.6); flash(6.6); words("#d .d1",6.65,.07);
+hide("#d",8.8); flash(8.8); endCard(8.8,5.4); finish(14.2);
+</script></body></html>

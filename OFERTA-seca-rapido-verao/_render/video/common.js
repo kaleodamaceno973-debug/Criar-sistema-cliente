@@ -35,7 +35,7 @@ function endCard(t, dur) {
     '<div class="card e2" style="left:330px;top:640px;width:420px;transform:rotate(-4deg)"><img src="' + IMG + 'c.webp"></div>' +
     '<div class="abs e3" style="left:0;right:0;top:1290px;text-align:center;color:#fff"><span style="font-size:44px;font-weight:600;opacity:.85">Tudo isso por só</span><br><span style="font-size:170px;font-weight:800;letter-spacing:-.05em;line-height:1">R$ 27</span></div>' +
     '<p class="sm e4" style="top:1530px;color:#fff">Pagamento único · acesso na hora<br>7 dias de garantia</p>' +
-    '<div class="btn e5" style="top:1690px">Toque em Comprar ➜</div>';
+    '<div class="btn e5" style="top:1690px">' + (window.CTA || 'Toque em Comprar ➜') + '</div>';
   show("#end", t);
   tl.from("#end .ray", {rotation: -40, duration: dur, ease: "none"}, t);
   tl.from("#end .e0", {scale: 0, rotation: -120, duration: .6, ease: "back.out(2)"}, t);

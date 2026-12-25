@@ -1,0 +1,16 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><link rel="stylesheet" href="common.css"></head><body>
+<div class="sc dark" id="a"><div class="ray z"></div>
+ <p class="big a1" style="top:580px;color:#fff;font-size:110px">Como<br><span class="hl">funciona</span>? 🤔</p></div>
+<div class="sc mint" id="b">
+ <div class="row b1" style="top:420px"><span class="chk">1</span>Você compra (Pix ou cartão)</div>
+ <div class="row b1" style="top:640px"><span class="chk">2</span>Recebe o acesso na hora</div>
+ <div class="row b1" style="top:860px"><span class="chk">3</span>Segue o dia 1 do plano</div>
+ <div class="row b1" style="top:1080px"><span class="chk">4</span>Marca ✓ e segue amanhã</div></div>
+<div class="sc" id="end" style="background:radial-gradient(120% 80% at 50% 35%,#14593F 0,#0B3D2E 60%,#062319 100%)"></div>
+<div class="bar" style="z-index:50"></div><div id="flash" class="abs" style="inset:0;background:#fff;opacity:0;z-index:40"></div>
+<script src="../../04-PAGINA-DE-VENDAS/site/assets/vendor/gsap.min.js"></script><script>window.CTA="Toque no link 👆"</script><script src="common.js"></script><script>
+show("#a",0); words("#a .a1",.1,.12); drift("#a",0,2);
+hide("#a",2); show("#b",2); flash(2);
+tl.from("#b .b1",{x:-1100,duration:.45,stagger:.6,ease:"back.out(1.5)"},2.2);
+hide("#b",6.6); flash(6.6); endCard(6.6,5.4); finish(12);
+</script></body></html>

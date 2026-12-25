@@ -35,7 +35,7 @@ function endCard(t, dur) {
     '<p class="mid e2" style="top:330px;font-size:50px">30 dias de atividades prontas<br>para imprimir · 3 a 8 anos</p>' +
     '<div class="pg e3" style="left:300px;top:540px;width:480px;transform:rotate(-4deg)"><img src="' + PG + 'capa.jpg"></div>' +
     '<div class="seal e4" style="left:700px;top:500px;width:300px;height:300px"><span style="font-size:48px;line-height:1">só</span><span style="font-size:64px;line-height:1">R$27</span></div>' +
-    '<div class="btnv e5" style="top:1360px">Toque em Saiba mais</div>' +
+    '<div class="btnv e5" style="top:1360px">' + (window.CTA || 'Toque em Saiba mais') + '</div>' +
     '<p class="sm e6" style="top:1560px">Acesso na hora · Pix ou cartão<br>Garantia de 7 dias</p>';
   show("#end", t);
   tl.from("#end .e1", {y: -120, opacity: 0, duration: .5}, t);

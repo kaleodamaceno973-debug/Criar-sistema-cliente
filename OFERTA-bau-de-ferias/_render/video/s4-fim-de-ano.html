@@ -1,0 +1,15 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><link rel="stylesheet" href="bcommon.css"></head><body>
+<div class="sc" id="a" style="background:#FF5A5F"><div class="dots z"></div>
+ <p class="big a1" style="top:480px;color:#fff;font-size:100px">Entre o Natal<br>e o Ano Novo,<br>criança em casa 🎄</p>
+ <p class="mid a2" style="top:1080px;color:#fff">E agora, o que fazer?</p></div>
+<div class="sc" id="b" style="background:#CDEBFA"><div class="dots"></div>
+ <p class="mid b1" style="top:300px">Uma folha nova por dia,<br>sem tela 📄✏️</p>
+ <div class="pg b2" style="left:140px;top:640px;width:800px;transform:rotate(-3deg)"><img src="../pages/sol.jpg"></div></div>
+<div class="sc" id="end" style="background:radial-gradient(circle at 50% 40%,#FFE48A 0,#FFC531 55%,#F7B20F 100%)"></div>
+<div class="bar" style="z-index:50"></div><div id="flash" class="abs" style="inset:0;background:#fff;opacity:0;z-index:40"></div>
+<script src="../../04-PAGINA-DE-VENDAS/site/assets/js/gsap.min.js"></script><script>window.CTA="Toque no link 👆"</script><script src="bcommon.js"></script><script>
+show("#a",0); words("#a .a1",.1,.1); words("#a .a2",1.9,.08); drift("#a",0,3.3);
+hide("#a",3.3); show("#b",3.3); flash(3.3); words("#b .b1",3.35,.07);
+tl.from("#b .b2",{y:1300,rotation:10,duration:.6,ease:"expo.out"},3.7); tl.to("#b .b2",{scale:1.08,duration:2,ease:"none"},4.3);
+hide("#b",6.8); flash(6.8); endCard(6.8,5.2); finish(12);
+</script></body></html>
